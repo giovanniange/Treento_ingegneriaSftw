@@ -45,7 +45,7 @@ Non sono attori il modulo di assistenza basato su IA, il database e il registro 
 
 | ID | Use Case | Attore principale | Attori secondari | Obiettivo |
 |---|---|---|---|---|
-| UC-05 | Visualizzare la schermata iniziale del proprio ruolo («include» da UC-01) | Personale comunale | – | Avere a disposizione le funzioni previste per il ruolo |
+| UC-05 | Visualizzare le funzionalità del proprio ruolo («include» da UC-01) | Personale comunale | – | Avere a disposizione le funzioni previste per il ruolo |
 
 Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme degli Use Case associati a ciascun attore (in particolare, per il RUP, dagli Use Case di sola consultazione di RF-07, RF-08, RF-12, RF-15, RF-19, RF-21, RF-22, RF-25).
 
@@ -396,6 +396,23 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 
 ---
 
+## Riepilogo delle modifiche rispetto alla versione precedente
+
+| UC | Modifica |
+|---|---|
+| Tutti | «Responsabile» → DEC; «Dirigente» → RUP. |
+| UC-36 | Il seguito del consiglio dipende dalla collocazione contrattuale (a corpo, a misura, non previsto). |
+| UC-58 … UC-61 | Da «approvazione della spesa» a richiesta di variante o nuovo affidamento decisa dal RUP. |
+| UC-63 … UC-66 | Da «richiesta alla ditta» a «ordine di lavoro»; UC-64 da «Selezionare la ditta» a «Individuare contratto e ditta». |
+| UC-72 … UC-76 | Da «verifica di fine lavori» a «controlli sui lavori»; UC-76 include il sollecito. |
+| UC-90 | Da «modelli di richiesta» a «modelli di ordine» (senza passaggi di approvazione). |
+| UC-92 | Da «Modificare i parametri operativi consentiti» a «Spostare la scadenza di una lavorazione a corpo». |
+| UC-93, UC-95, UC-96 | Estesi ai contratti. |
+| UC-62, UC-77 | Nuovi: associazione del contratto di affidamento e registrazione delle penali. |
+| UC-62 … UC-98 | Rinumerati per mantenere una numerazione continua nell'ordine dei requisiti: il nuovo UC-62 è inserito dopo UC-61 (RF-17) e il nuovo UC-77 dopo UC-76 (RF-20); gli Use Case successivi sono traslati di una o due posizioni. Tutti i riferimenti sono stati aggiornati. |
+
+---
+
 # 4. Descrizione testuale degli Use Case – Parte 1 (RF-01 … RF-08)
 
 Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternativi (A) descrivono scenari validi diversi da quello principale; le eccezioni (E) descrivono errori o condizioni che impediscono di completare lo Use Case. Gli Use Case inclusi/estesi senza identificatore sono sotto-funzionalità che verranno rappresentate nei relativi Use Case Diagram.
@@ -411,8 +428,8 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 |---|---|
 | **Obiettivo** | Accedere a Treento e alle funzionalità previste per il proprio ruolo. |
 | **Precondizioni** | L'utente possiede un account attivo creato dall'amministratore e non è autenticato. |
-| **Postcondizioni** | L'utente è autenticato, la sessione è avviata e il sistema mostra la schermata iniziale del suo ruolo. L'accesso è registrato nel registro delle azioni. |
-| **Use Case inclusi** | Verificare le credenziali; Verificare lo stato dell'account; UC-05 Visualizzare la schermata iniziale del proprio ruolo. |
+| **Postcondizioni** | L'utente è autenticato, la sessione è avviata e il sistema rende disponibili le funzionalità del suo ruolo. L'accesso è registrato nel registro delle azioni. |
+| **Use Case inclusi** | Verificare le credenziali; Verificare lo stato dell'account; UC-05 Visualizzare le funzionalità del proprio ruolo. |
 | **Use Case estesi** | UC-02 Cambiare la password temporanea; UC-03 Recuperare la password. |
 
 **Flusso principale**
@@ -420,16 +437,16 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Utente | Apre l'indirizzo di Treento dal browser. |
-| 2 | Sistema | Mostra la schermata di accesso con i campi nome utente e password e il collegamento «Password dimenticata». |
-| 3 | Utente | Inserisce nome utente e password e preme «Accedi». |
+| 2 | Sistema | Richiede nome utente e password e offre la possibilità di recuperare la password dimenticata. |
+| 3 | Utente | Inserisce nome utente e password e chiede di accedere. |
 | 4 | Sistema | Verifica che le credenziali siano corrette. |
 | 5 | Sistema | Verifica che l'account sia attivo e non bloccato. |
 | 6 | Sistema | Riconosce il ruolo associato all'account e avvia la sessione. |
-| 7 | Sistema | Mostra la schermata iniziale del ruolo (UC-05). |
+| 7 | Sistema | Rende disponibili le funzionalità previste per il ruolo (UC-05). |
 
 **Flussi alternativi**
 - **A1 – Primo accesso con password temporanea.** Al passo 6, se la password utilizzata è temporanea, il sistema avvia UC-02; al termine prosegue dal passo 7.
-- **A2 – Password dimenticata.** Al passo 3 l'utente seleziona «Password dimenticata»; si avvia UC-03 e lo Use Case termina.
+- **A2 – Password dimenticata.** Al passo 3 l'utente indica di aver dimenticato la password; si avvia UC-03 e lo Use Case termina.
 
 **Eccezioni**
 - **E1 – Credenziali errate.** Al passo 4, se nome utente o password non sono corretti, il sistema mostra un messaggio di errore generico (senza indicare quale dato è errato), registra il tentativo fallito e torna al passo 2.
@@ -457,10 +474,10 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 2 | Utente | Inserisce la nuova password e la conferma. |
 | 3 | Sistema | Verifica che la password rispetti i requisiti (RNF-07), che le due password coincidano e che sia diversa da quella temporanea. |
 | 4 | Sistema | Salva la nuova password, invalida quella temporanea e conferma l'operazione. |
-| 5 | Sistema | Restituisce il controllo a UC-01, che prosegue mostrando la schermata iniziale. |
+| 5 | Sistema | Restituisce il controllo a UC-01, che prosegue rendendo disponibili le funzionalità del ruolo. |
 
 **Flussi alternativi**
-- **A1 – Interruzione.** Se l'utente chiude la schermata senza completare il cambio, l'accesso non viene completato; al successivo login il sistema richiede di nuovo il cambio password.
+- **A1 – Interruzione.** Se l'utente abbandona l'operazione senza completare il cambio, l'accesso non viene completato; al successivo login il sistema richiede di nuovo il cambio password.
 
 **Eccezioni**
 - **E1 – Password non conforme.** Al passo 3, se la password non rispetta i requisiti o le due password non coincidono, il sistema indica il motivo e torna al passo 2.
@@ -483,15 +500,15 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Seleziona «Password dimenticata» nella schermata di accesso. |
+| 1 | Utente | Dichiara di aver dimenticato la password. |
 | 2 | Sistema | Chiede l'indirizzo email associato all'account. |
 | 3 | Utente | Inserisce l'indirizzo email e conferma. |
 | 4 | Sistema | Se l'indirizzo corrisponde a un account attivo, invia tramite la posta elettronica istituzionale un collegamento di ripristino con validità limitata. |
 | 5 | Sistema | Mostra un messaggio che conferma l'invio, senza rivelare se l'indirizzo è registrato. |
 | 6 | Utente | Apre il collegamento ricevuto. |
-| 7 | Sistema | Mostra la schermata per la nuova password. |
+| 7 | Sistema | Richiede la nuova password. |
 | 8 | Utente | Inserisce e conferma la nuova password. |
-| 9 | Sistema | Verifica i requisiti, salva la nuova password, invalida il collegamento e mostra la schermata di accesso. |
+| 9 | Sistema | Verifica i requisiti, salva la nuova password, invalida il collegamento e consente all'utente di accedere con la nuova password. |
 
 **Flussi alternativi**
 - **A1 – Indirizzo non registrato o account disattivato.** Al passo 4 il sistema non invia nulla ma, per sicurezza, mostra comunque il messaggio del passo 5. Lo Use Case termina.
@@ -518,14 +535,14 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Seleziona «Esci» dal menu. |
+| 1 | Utente | Richiede di uscire dal sistema. |
 | 2 | Sistema | Se ci sono modifiche non salvate, chiede conferma. |
 | 3 | Utente | Conferma l'uscita. |
-| 4 | Sistema | Chiude la sessione e mostra la schermata di accesso. |
+| 4 | Sistema | Chiude la sessione. |
 
 **Flussi alternativi**
-- **A1 – Uscita annullata.** Al passo 3 l'utente annulla; il sistema mantiene la sessione e la schermata corrente.
-- **A2 – Scadenza per inattività.** Se l'utente resta inattivo oltre il limite previsto (RNF-07), il sistema chiude automaticamente la sessione e alla successiva azione mostra la schermata di accesso con un messaggio informativo.
+- **A1 – Uscita annullata.** Al passo 3 l'utente annulla; il sistema mantiene la sessione aperta.
+- **A2 – Scadenza per inattività.** Se l'utente resta inattivo oltre il limite previsto (RNF-07), il sistema chiude automaticamente la sessione e alla successiva azione richiede un nuovo accesso, informando l'utente.
 
 **Eccezioni**
 - – 
@@ -534,14 +551,14 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 # RF-02 – Funzionalità disponibili per ruolo
 
-## UC-05 – Visualizzare la schermata iniziale del proprio ruolo
+## UC-05 – Visualizzare le funzionalità del proprio ruolo
 **Attore principale:** Personale comunale (DEC, RUP, Amministratore) · **Attori secondari:** – · **RF collegati:** RF-02, RF-07
 
 | | |
 |---|---|
 | **Obiettivo** | Avere a disposizione, dopo l'accesso, solo le funzionalità previste per il proprio ruolo. |
 | **Precondizioni** | L'utente si è autenticato con successo (UC-01). |
-| **Postcondizioni** | È visualizzata la schermata iniziale del ruolo con il menu delle sole funzioni consentite. |
+| **Postcondizioni** | All'utente sono disponibili soltanto le funzionalità consentite dal suo ruolo. |
 | **Use Case inclusi** | Determinare i permessi del ruolo. |
 | **Use Case estesi** | – (incluso in UC-01). |
 
@@ -550,12 +567,12 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Sistema | Determina i permessi associati al ruolo dell'utente. |
-| 2 | Sistema | Compone il menu con le sole funzionalità consentite. |
-| 3 | Sistema | Mostra la schermata iniziale del ruolo: per DEC e RUP la mappa delle zone (UC-24) con il riepilogo delle notifiche e delle scadenze; per l'Amministratore il pannello di amministrazione. |
-| 4 | Utente | Sceglie la funzionalità da utilizzare dal menu. |
+| 2 | Sistema | Rende disponibili all'utente le sole funzionalità consentite. |
+| 3 | Sistema | Presenta il punto di partenza del ruolo: per DEC e RUP la mappa delle zone (UC-24) con il riepilogo delle notifiche e delle scadenze; per l'Amministratore le funzioni di amministrazione. |
+| 4 | Utente | Sceglie la funzionalità da utilizzare. |
 
 **Flussi alternativi**
-- **A1 – RUP.** Al passo 2, per il RUP il sistema mostra le sezioni operative in modalità di sola consultazione (senza comandi di creazione, modifica o invio) e aggiunge le sezioni «Richieste al RUP» e «Registro delle azioni».
+- **A1 – RUP.** Al passo 2, per il RUP il sistema rende disponibili le funzionalità operative in sola consultazione, senza possibilità di creare, modificare o inviare, e in più la consultazione delle richieste a lui rivolte e del registro delle azioni.
 - **A2 – Notifiche ad alta priorità in attesa.** Al passo 3, se sono presenti notifiche ad alta priorità non lette, il sistema le mette in evidenza in apertura.
 
 **Eccezioni**
@@ -580,7 +597,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede alla sezione «Gestione account». |
+| 1 | Amministratore | Accede all'elenco degli account del personale. |
 | 2 | Sistema | Mostra l'elenco degli account con nome, cognome, email, ruolo, stato (attivo, disattivato, bloccato) e data dell'ultimo accesso. |
 | 3 | Amministratore | Seleziona un account. |
 | 4 | Sistema | Mostra il dettaglio dell'account con i comandi disponibili. |
@@ -609,8 +626,8 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Nuovo account». |
-| 2 | Sistema | Mostra il modulo con nome, cognome, email istituzionale e ruolo (DEC, RUP, Amministratore). |
+| 1 | Amministratore | Richiede la creazione di un nuovo account. |
+| 2 | Sistema | Richiede nome, cognome, email istituzionale e ruolo (DEC, RUP, Amministratore). |
 | 3 | Amministratore | Compila i campi e conferma. |
 | 4 | Sistema | Verifica che i campi obbligatori siano compilati e che l'email non sia già associata a un altro account. |
 | 5 | Sistema | Crea l'account, genera una password temporanea e la invia all'indirizzo indicato tramite la posta elettronica istituzionale. |
@@ -641,14 +658,14 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Modifica» nel dettaglio dell'account. |
+| 1 | Amministratore | Richiede la modifica dell'account selezionato. |
 | 2 | Sistema | Mostra i dati modificabili (nome, cognome, email, ruolo). |
 | 3 | Amministratore | Modifica i dati e conferma. |
 | 4 | Sistema | Verifica i dati e l'unicità dell'email. |
 | 5 | Sistema | Salva le modifiche, registra l'operazione e conferma. |
 
 **Flussi alternativi**
-- **A1 – Reimpostazione della password.** Al passo 1 l'amministratore seleziona «Reimposta password»; il sistema genera una nuova password temporanea, la invia all'utente e invalida quella precedente.
+- **A1 – Reimpostazione della password.** Al passo 1 l'amministratore richiede la reimpostazione della password; il sistema genera una nuova password temporanea, la invia all'utente e invalida quella precedente.
 - **A2 – Modifica del proprio account.** Se l'amministratore tenta di togliere a sé stesso il ruolo di amministratore ed è l'unico amministratore attivo, il sistema impedisce l'operazione e lo segnala.
 
 **Eccezioni**
@@ -672,13 +689,13 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Disattiva» nel dettaglio di un account attivo. |
+| 1 | Amministratore | Richiede la disattivazione di un account attivo. |
 | 2 | Sistema | Chiede conferma e la motivazione della disattivazione. |
 | 3 | Amministratore | Inserisce la motivazione e conferma. |
 | 4 | Sistema | Disattiva l'account, chiude le eventuali sessioni aperte, registra l'operazione e conferma. |
 
 **Flussi alternativi**
-- **A1 – Riattivazione.** Al passo 1, su un account disattivato o bloccato, l'amministratore seleziona «Riattiva»; il sistema riattiva l'account, gli assegna una nuova password temporanea e la invia all'utente.
+- **A1 – Riattivazione.** Al passo 1, per un account disattivato o bloccato, l'amministratore ne richiede la riattivazione; il sistema riattiva l'account, gli assegna una nuova password temporanea e la invia all'utente.
 - **A2 – DEC di riferimento.** Al passo 2, se l'utente è indicato come DEC di riferimento di contratti attivi o ha disposto interventi aperti, il sistema lo segnala, affinché i riferimenti vengano aggiornati (UC-95).
 
 **Eccezioni**
@@ -704,7 +721,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede alla sezione «Costruzione zone» e seleziona «Carica fonti». |
+| 1 | Amministratore | Richiede il caricamento delle fonti per la costruzione delle zone. |
 | 2 | Sistema | Acquisisce dal servizio cartografico le aree cartografate e gli elementi del censimento del verde pubblicati nella cartografia comunale, insieme alle basi cartografiche aperte (strade, piazze, toponimi). |
 | 3 | Sistema | Mostra i perimetri dei lotti già registrati con i contratti. |
 | 4 | Amministratore | Carica, se disponibili, i file esportati dal software gestionale con gli elementi e il loro storico. |
@@ -736,7 +753,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Genera proposta di zone». |
+| 1 | Amministratore | Richiede la generazione della proposta di zone. |
 | 2 | Sistema | Trasforma le aree verdi cartografate in zone candidate con il loro perimetro. |
 | 3 | Sistema | Raggruppa gli elementi puntuali non compresi in un'area (es. alberate) per prossimità e per appartenenza alla stessa via o piazza, creando ulteriori zone candidate. |
 | 4 | Sistema | Assegna ogni zona candidata al lotto in cui ricade; se una zona candidata attraversa il confine tra due lotti, la divide lungo il confine. |
@@ -770,7 +787,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Accede alla sezione «Validazione zone». |
+| 1 | DEC | Accede alle zone in attesa di validazione. |
 | 2 | Sistema | Mostra la mappa con i confini dei lotti e le zone proposte, distinte da quelle già approvate, e il relativo elenco. |
 | 3 | DEC | Seleziona una zona proposta. |
 | 4 | Sistema | Mostra perimetro, nome proposto, lotto, elementi assegnati o composizione sintetica, fonti da cui deriva e storico associato. |
@@ -803,10 +820,10 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona una zona e sceglie «Modifica». |
+| 1 | DEC | Seleziona una zona e ne richiede la modifica. |
 | 2 | Sistema | Mostra gli strumenti di modifica: unire, dividere, modificare perimetro, rinominare e classificare. |
 | 3 | DEC | Sceglie il tipo di modifica ed esegue l'operazione (vedi UC-14…UC-17). |
-| 4 | Sistema | Verifica che la zona risultante resti all'interno di un solo lotto e mostra un'anteprima con gli effetti (elementi spostati, interventi, controlli e segnalazioni collegati). |
+| 4 | Sistema | Verifica che la zona risultante resti all'interno di un solo lotto e mostra gli effetti della modifica (elementi spostati, interventi, controlli e segnalazioni collegati). |
 | 5 | DEC | Conferma. |
 | 6 | Sistema | Applica la modifica, riassegna gli elementi, registra l'operazione e conferma. |
 
@@ -835,10 +852,10 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona sulla mappa due o più zone confinanti e sceglie «Unisci». |
+| 1 | DEC | Seleziona due o più zone confinanti e ne richiede l'unione. |
 | 2 | Sistema | Verifica che le zone appartengano allo stesso lotto, calcola il perimetro unito e chiede nome e tipologia della nuova zona, proponendo quelli della zona più estesa. |
 | 3 | DEC | Conferma o modifica nome e tipologia. |
-| 4 | Sistema | Mostra l'anteprima con elementi, interventi, controlli e segnalazioni che confluiranno nella nuova zona. |
+| 4 | Sistema | Mostra elementi, interventi, controlli e segnalazioni che confluiranno nella nuova zona. |
 | 5 | DEC | Conferma l'unione. |
 | 6 | Sistema | Crea la zona unita, sposta elementi e collegamenti, archivia le zone di origine e registra l'operazione. |
 
@@ -866,7 +883,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona una zona e sceglie «Dividi». |
+| 1 | DEC | Seleziona una zona e ne richiede la divisione. |
 | 2 | Sistema | Permette di tracciare sulla mappa una o più linee di divisione. |
 | 3 | DEC | Traccia le linee di divisione. |
 | 4 | Sistema | Calcola le nuove zone, assegna a ciascuna gli elementi che vi ricadono (UC-20) e propone un nome per ognuna. |
@@ -896,10 +913,10 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona una zona e sceglie «Modifica perimetro». |
+| 1 | DEC | Seleziona una zona e ne richiede la modifica del perimetro. |
 | 2 | Sistema | Mostra il perimetro con i punti modificabili e il confine del lotto. |
 | 3 | DEC | Sposta, aggiunge o rimuove punti del perimetro. |
-| 4 | Sistema | Verifica che il perimetro resti nel lotto e mostra l'anteprima degli elementi che cambierebbero zona. |
+| 4 | Sistema | Verifica che il perimetro resti nel lotto e mostra gli elementi che cambierebbero zona. |
 | 5 | DEC | Conferma. |
 | 6 | Sistema | Salva il nuovo perimetro, riassegna gli elementi (UC-20) e registra l'operazione. |
 
@@ -927,7 +944,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona una zona e sceglie «Rinomina e classifica». |
+| 1 | DEC | Seleziona una zona e ne richiede la modifica di nome e classificazione. |
 | 2 | Sistema | Mostra nome, tipologia, quartiere e lotto correnti (il lotto non è modificabile da qui). |
 | 3 | DEC | Modifica nome, tipologia o quartiere e conferma. |
 | 4 | Sistema | Verifica che il nome non sia già usato da un'altra zona. |
@@ -956,7 +973,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona una zona proposta e sceglie «Approva». |
+| 1 | DEC | Seleziona una zona proposta e ne richiede l'approvazione. |
 | 2 | Sistema | Verifica che la zona abbia nome, perimetro, tipologia e lotto. |
 | 3 | Sistema | Chiede conferma mostrando un riepilogo della zona con i contratti attivi sul lotto. |
 | 4 | DEC | Conferma. |
@@ -989,8 +1006,8 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Nuovo elemento» dalla mappa o dalla scheda di una zona. |
-| 2 | Sistema | Mostra il modulo con categoria (albero, fontana, aiuola, panchina, gioco…), specie o tipologia, posizione e note. |
+| 1 | DEC | Richiede l'inserimento di un nuovo elemento, a partire dalla mappa o da una zona. |
+| 2 | Sistema | Richiede categoria (albero, fontana, aiuola, panchina, gioco…), specie o tipologia, posizione e note. |
 | 3 | DEC | Compila i dati e indica la posizione sulla mappa. |
 | 4 | Sistema | Verifica i campi obbligatori. |
 | 5 | Sistema | Assegna l'elemento a una zona secondo la regola a priorità (UC-20) e mostra la zona assegnata con il criterio utilizzato. |
@@ -1051,14 +1068,14 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona un elemento dalla mappa o dalla scheda zona e sceglie «Modifica». |
+| 1 | DEC | Seleziona un elemento e ne richiede la modifica. |
 | 2 | Sistema | Mostra i dati dell'elemento. |
 | 3 | DEC | Modifica i dati e conferma. |
 | 4 | Sistema | Verifica i dati; se la posizione è cambiata riesegue l'assegnazione alla zona (UC-20). |
 | 5 | Sistema | Salva le modifiche, aggiorna la composizione delle zone interessate e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Dismissione.** Al passo 1 il DEC sceglie «Dismetti» e indica motivo e data (es. abbattimento con riferimento all'intervento); il sistema marca l'elemento come dismesso e aggiorna la composizione della zona.
+- **A1 – Dismissione.** Al passo 1 il DEC richiede la dismissione dell'elemento e indica motivo e data (es. abbattimento con riferimento all'intervento); il sistema marca l'elemento come dismesso e aggiorna la composizione della zona.
 
 **Eccezioni**
 - **E1 – Dati non validi.** Al passo 4 il sistema evidenzia l'errore e torna al passo 3.
@@ -1081,7 +1098,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Cambia zona» nel dettaglio dell'elemento. |
+| 1 | DEC | Richiede di cambiare la zona di appartenenza dell'elemento. |
 | 2 | Sistema | Mostra la zona corrente con il criterio usato e l'elenco delle zone vicine. |
 | 3 | DEC | Sceglie la nuova zona e inserisce una motivazione. |
 | 4 | Sistema | Sposta l'elemento, aggiorna le composizioni delle zone e registra l'operazione. |
@@ -1109,14 +1126,14 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona un elemento e sceglie «Registra anomalia». |
-| 2 | Sistema | Mostra il modulo con tipo di anomalia, gravità, descrizione ed eventuali fotografie. |
+| 1 | DEC | Seleziona un elemento e richiede di registrare un'anomalia. |
+| 2 | Sistema | Richiede tipo di anomalia, gravità, descrizione ed eventuali fotografie. |
 | 3 | DEC | Compila e conferma. |
 | 4 | Sistema | Registra l'anomalia, aggiorna lo stato della zona (UC-30) e conferma. |
 
 **Flussi alternativi**
-- **A1 – Risoluzione dell'anomalia.** Su un elemento con anomalia aperta il DEC sceglie «Risolvi» indicando l'eventuale intervento che l'ha risolta; il sistema chiude l'anomalia e ricalcola lo stato.
-- **A2 – Creazione immediata di un intervento.** Al termine il DEC sceglie «Crea intervento»; si avvia UC-56 con elemento e anomalia precompilati.
+- **A1 – Risoluzione dell'anomalia.** Per un elemento con anomalia aperta il DEC dichiara risolta l'anomalia, indicando l'eventuale intervento che l'ha risolta; il sistema chiude l'anomalia e ricalcola lo stato.
+- **A2 – Creazione immediata di un intervento.** Al termine il DEC richiede di creare un intervento; si avvia UC-56 con elemento e anomalia precompilati.
 
 **Eccezioni**
 - **E1 – Dati mancanti.** Al passo 3, se mancano tipo o gravità, il sistema lo segnala e non registra l'anomalia.
@@ -1140,7 +1157,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Mappa» (schermata iniziale). |
+| 1 | Utente | Accede alla mappa delle zone. |
 | 2 | Sistema | Carica la base cartografica di Trento dal servizio cartografico. |
 | 3 | Sistema | Rappresenta ogni zona con il suo nome e con colore, icona e motivo del suo stato (verde, giallo, rosso, grigio). |
 | 4 | Sistema | Evidenzia in rosso, con il simbolo di emergenza, gli elementi o le posizioni in emergenza. |
@@ -1172,13 +1189,13 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Apre il pannello dei filtri. |
-| 2 | Sistema | Mostra i filtri: stato, lotto, quartiere, tipo di elemento, tipo di lavoro in corso. |
+| 1 | Utente | Richiede di filtrare la mappa. |
+| 2 | Sistema | Propone i criteri di filtro: stato, lotto, quartiere, tipo di elemento, tipo di lavoro in corso. |
 | 3 | Utente | Seleziona uno o più valori. |
 | 4 | Sistema | Aggiorna la mappa mostrando solo zone ed elementi corrispondenti e indica i filtri attivi. |
 
 **Flussi alternativi**
-- **A1 – Rimozione dei filtri.** L'utente seleziona «Azzera filtri»; il sistema torna alla vista completa.
+- **A1 – Rimozione dei filtri.** L'utente rimuove i filtri; il sistema torna a mostrare tutte le zone.
 
 **Eccezioni**
 - **E1 – Nessun risultato.** Al passo 4, se nessuna zona corrisponde, il sistema mostra un messaggio e propone di modificare i filtri.
@@ -1230,7 +1247,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 |---|---|---|
 | 1 | Utente | Seleziona una zona sulla mappa. |
 | 2 | Sistema | Mostra la scheda sintetica: nome, tipologia, lotto, stato con motivazione breve, composizione, ultimi interventi e controlli, prossime lavorazioni a corpo previste, segnalazioni aperte ed eventuali emergenze. |
-| 3 | Utente | Seleziona «Apri scheda completa». |
+| 3 | Utente | Richiede la scheda completa della zona. |
 | 4 | Sistema | Avvia UC-29. |
 
 **Flussi alternativi**
@@ -1258,7 +1275,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Aree verdi». |
+| 1 | Utente | Accede all'elenco delle aree verdi. |
 | 2 | Sistema | Mostra l'elenco delle zone con nome, lotto, quartiere, tipologia, stato (colore e icona) e data dell'ultimo intervento, ordinato per gravità. |
 | 3 | Utente | Sceglie un diverso ordinamento (lotto, quartiere, data dell'ultimo intervento) o cerca una zona per nome. |
 | 4 | Sistema | Aggiorna l'elenco. |
@@ -1290,9 +1307,9 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 |---|---|---|
 | 1 | Utente | Apre la scheda di una zona dall'elenco o dalla mappa. |
 | 2 | Sistema | Mostra in apertura stato, gravità e consigli di intervento correnti con la loro motivazione (UC-33). |
-| 3 | Sistema | Per il DEC, mostra sotto i consigli i comandi decisionali «Avvia lavori», «Rimanda», «Non necessario». |
+| 3 | Sistema | Per il DEC, rende disponibili accanto ai consigli le decisioni possibili: avviare i lavori, rimandarli o dichiararli non necessari. |
 | 4 | Sistema | Mostra il lotto e i contratti attivi sulla zona con le lavorazioni a corpo previste e le relative scadenze, la composizione completa con specie e quantità, lo storico degli interventi e dei controlli della zona, le segnalazioni della zona e gli altri elementi presenti. |
-| 5 | Utente | Consulta le sezioni di interesse. |
+| 5 | Utente | Consulta le informazioni di interesse. |
 
 **Flussi alternativi**
 - **A1 – RUP.** Al passo 3, per il RUP i comandi decisionali non sono mostrati.
@@ -1363,7 +1380,7 @@ L'aggiornamento è avviato dal sistema con la periodicità configurata o al veri
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Nella scheda zona seleziona «Perché questo stato?». |
+| 1 | Utente | Durante la consultazione di una zona chiede perché la zona si trova in quello stato. |
 | 2 | Sistema | Mostra il punteggio di criticità, la soglia raggiunta e il contributo di ciascun fattore (tempo dall'ultimo intervento rispetto alle tempistiche del contratto o alla frequenza configurata, lavorazioni a corpo scadute, controlli negativi, segnalazioni, meteo, anomalie) espresso in linguaggio comune. |
 | 3 | Sistema | Indica la data dell'ultimo aggiornamento dello stato. |
 
@@ -1390,7 +1407,7 @@ L'aggiornamento è avviato dal sistema con la periodicità configurata o al veri
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Nella scheda zona seleziona «Storia degli stati». |
+| 1 | Utente | Durante la consultazione di una zona chiede la storia dei suoi stati. |
 | 2 | Sistema | Mostra in ordine cronologico i cambi di stato con data, stato precedente, nuovo stato e causa principale (es. controllo positivo di un intervento, lavorazione a corpo scaduta, nuove segnalazioni). |
 | 3 | Utente | Seleziona un periodo. |
 | 4 | Sistema | Aggiorna la visualizzazione per il periodo scelto. |
@@ -1449,7 +1466,7 @@ L'aggiornamento è avviato dal sistema con la periodicità configurata o al veri
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Seleziona «Perché?» su un consiglio. |
+| 1 | Utente | Chiede la motivazione di un consiglio. |
 | 2 | Sistema | Mostra la motivazione completa (es. «l'ultimo sfalcio risale a oltre due mesi fa, sono pervenute 3 segnalazioni di erba alta, il periodo è stato molto piovoso»). |
 | 3 | Sistema | Mostra i dati di supporto con i collegamenti: ultimi interventi e controlli, segnalazioni considerate, dati meteo del periodo, tempistiche del contratto o frequenza configurata, voce contrattuale di riferimento. |
 | 4 | Utente | Apre uno dei dati collegati o torna al consiglio. |
@@ -1482,7 +1499,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 | # | Attore | Azione |
 |---|---|---|
 | 1 | DEC | Seleziona un consiglio nella scheda della zona. |
-| 2 | Sistema | Mostra i comandi «Avvia lavori», «Rimanda», «Non necessario». |
+| 2 | Sistema | Presenta le decisioni possibili: avviare i lavori, rimandarli o dichiararli non necessari. |
 | 3 | DEC | Sceglie la decisione (vedi UC-36, UC-37, UC-38). |
 | 4 | Sistema | Registra la proposta originaria e la decisione presa, anche se si discosta dalla proposta. |
 | 5 | Sistema | Propone di esprimere un giudizio sull'utilità del consiglio (UC-39). |
@@ -1511,16 +1528,16 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Avvia lavori» su un consiglio classificato come lavorazione a misura. |
+| 1 | DEC | Decide di avviare i lavori su un consiglio classificato come lavorazione a misura. |
 | 2 | Sistema | Crea la bozza dell'intervento con zona, elementi, lavori, scadenza, segnalazioni, contratto e ditta individuati (UC-55). |
 | 3 | DEC | Verifica ed eventualmente modifica i dati dell'intervento, poi conferma. |
 | 4 | Sistema | Salva l'intervento nello stato «da ordinare», collega le segnalazioni, registra la decisione e chiede se preparare subito l'ordine alla ditta. |
-| 5 | DEC | Sceglie «Prepara ordine»; si avvia UC-63. |
+| 5 | DEC | Decide di preparare subito l'ordine; si avvia UC-63. |
 
 **Flussi alternativi**
 - **A1 – Lavoro non previsto dal contratto.** Al passo 1, se il consiglio è classificato come lavoro non previsto dal contratto, il sistema crea l'intervento (UC-55) e avvia UC-58 per inoltrare al RUP la richiesta di variante o di nuovo affidamento; l'ordine potrà essere preparato solo dopo l'accoglimento.
 - **A2 – Lavorazione a corpo.** Al passo 1, se il consiglio riguarda una lavorazione a corpo già prevista dal contratto (es. sfalcio in ritardo), il sistema non crea un nuovo intervento ma mostra la lavorazione prevista con la sua scadenza; il DEC sceglie se registrare un controllo (UC-73) o sollecitare la ditta (UC-71).
-- **A3 – Ordine preparato in seguito.** Al passo 5 il DEC sceglie «Più tardi»; l'intervento resta «da ordinare» e compare nella dashboard.
+- **A3 – Ordine preparato in seguito.** Al passo 5 il DEC decide di rinviare la preparazione dell'ordine; l'intervento resta «da ordinare» e compare nella dashboard.
 
 **Eccezioni**
 - **E1 – Intervento simile già aperto.** Al passo 2, se esiste già un intervento aperto dello stesso tipo sulla zona, il sistema lo segnala e propone di collegare il consiglio a quell'intervento.
@@ -1543,7 +1560,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Rimanda» su un consiglio. |
+| 1 | DEC | Decide di rimandare un consiglio. |
 | 2 | Sistema | Chiede motivazione e data di riesame, proponendo una data coerente con la scadenza consigliata. |
 | 3 | DEC | Inserisce motivazione e data e conferma. |
 | 4 | Sistema | Registra la decisione e pianifica la riproposizione del consiglio alla data indicata. |
@@ -1571,7 +1588,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Non necessario» su un consiglio. |
+| 1 | DEC | Decide di dichiarare non necessario l'intervento consigliato. |
 | 2 | Sistema | Chiede la motivazione (es. lavoro già eseguito fuori sistema, situazione verificata sul posto). |
 | 3 | DEC | Inserisce la motivazione e conferma. |
 | 4 | Sistema | Registra la decisione e rimuove il consiglio da quelli attivi. |
@@ -1628,7 +1645,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Storico interventi». |
+| 1 | Utente | Accede allo storico degli interventi. |
 | 2 | Sistema | Mostra gli interventi più recenti e i filtri: zona, ditta, periodo, tipologia di lavoro, stato. |
 | 3 | Utente | Imposta uno o più filtri e avvia la ricerca. |
 | 4 | Sistema | Mostra gli interventi corrispondenti con zona, lotto, tipo, contratto e modalità (a corpo, a misura, non previsto), ditta, date, costo preventivato e finale quando applicabile, stato. |
@@ -1686,10 +1703,10 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Seleziona «Esporta». |
+| 1 | Utente | Richiede l'esportazione dei risultati. |
 | 2 | Sistema | Chiede la forma di esportazione: tabella oppure documento di riepilogo. |
 | 3 | Utente | Sceglie la forma e conferma. |
-| 4 | Sistema | Genera il file con gli interventi filtrati, i filtri applicati e i totali di spesa, e lo rende disponibile allo scaricamento. |
+| 4 | Sistema | Genera il file con gli interventi filtrati, i filtri applicati e i totali di spesa, e lo rende disponibile all'utente. |
 
 **Flussi alternativi**
 - – 
@@ -1715,7 +1732,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Aggiungi allegato». |
+| 1 | DEC | Richiede di allegare un documento o una fotografia all'intervento. |
 | 2 | Sistema | Chiede il tipo di allegato (preventivo, fattura, foto prima, foto dopo, altro documento) e il file. |
 | 3 | DEC | Seleziona tipo e file e conferma. |
 | 4 | Sistema | Verifica il tipo e la dimensione del file, lo associa all'intervento e registra l'operazione. |
@@ -1745,7 +1762,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede a «Importazione storico» e carica il file dei lavori. |
+| 1 | Amministratore | Richiede l'importazione dei dati storici e fornisce il file esportato dal gestionale. |
 | 2 | Sistema | Verifica il formato e mostra la corrispondenza proposta tra le colonne del file esportato e i campi dello storico (interventi e controlli). |
 | 3 | Amministratore | Conferma o corregge la corrispondenza dei campi. |
 | 4 | Sistema | Normalizza i record (date, importi, tipologie di lavoro, nomi delle ditte). |
@@ -1848,7 +1865,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Nella sezione «Segnalazioni» seleziona «Aggiorna ora». |
+| 1 | DEC | Richiede un'acquisizione immediata delle segnalazioni. |
 | 2 | Sistema | Mostra la data dell'ultima acquisizione e chiede conferma. |
 | 3 | DEC | Conferma. |
 | 4 | Sistema | Esegue UC-46 e mostra al termine il numero di nuove segnalazioni, evidenziando le eventuali emergenze. |
@@ -1879,7 +1896,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Segnalazioni». |
+| 1 | Utente | Accede all'elenco delle segnalazioni. |
 | 2 | Sistema | Mostra l'elenco delle segnalazioni con data, zona, tipologia stimata, urgenza, stato (nuova, presa in carico, collegata a un intervento, chiusa) e indicazione dei gruppi di duplicati; le emergenze sono in evidenza. |
 | 3 | Utente | Filtra per zona, stato, tipologia, urgenza o periodo. |
 | 4 | Sistema | Aggiorna l'elenco. |
@@ -1910,7 +1927,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Prendi in carico» sulla segnalazione. |
+| 1 | DEC | Prende in carico la segnalazione. |
 | 2 | Sistema | Aggiorna lo stato, registra data e autore e lo applica all'intero gruppo di duplicati, se presente. |
 | 3 | Sistema | Propone di collegare la segnalazione a un intervento esistente o di crearne uno nuovo. |
 
@@ -1937,7 +1954,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Modifica classificazione». |
+| 1 | DEC | Richiede di modificare la classificazione della segnalazione. |
 | 2 | Sistema | Mostra zona, elemento, tipologia e urgenza correnti. |
 | 3 | DEC | Modifica i valori e conferma. |
 | 4 | Sistema | Salva la classificazione, conserva la proposta originaria, ricalcola lo stato delle zone interessate e registra l'operazione. |
@@ -1973,7 +1990,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 **Flussi alternativi**
 - **A1 – Separazione.** Al passo 3 il DEC esclude una o più segnalazioni dal gruppo; il sistema le rende indipendenti.
-- **A2 – Unione manuale.** Il DEC seleziona segnalazioni non raggruppate e sceglie «Unisci»; il sistema crea il gruppo.
+- **A2 – Unione manuale.** Il DEC seleziona più segnalazioni non raggruppate e le dichiara riferite allo stesso problema; il sistema crea il gruppo.
 
 **Eccezioni**
 - **E1 – Stati incompatibili.** Al passo 4, se le segnalazioni sono collegate a interventi diversi, il sistema chiede quale intervento mantenere.
@@ -1995,13 +2012,13 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Collega a intervento». |
+| 1 | DEC | Richiede di collegare la segnalazione a un lavoro. |
 | 2 | Sistema | Mostra gli interventi aperti o programmati e le lavorazioni a corpo previste sulla stessa zona, a partire da quelli dello stesso tipo. |
 | 3 | DEC | Seleziona l'intervento e conferma. |
 | 4 | Sistema | Collega la segnalazione, aggiorna lo stato e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Nessun intervento adatto.** Al passo 2 il DEC sceglie «Crea nuovo intervento»; si avvia UC-56 con la segnalazione precompilata.
+- **A1 – Nessun intervento adatto.** Al passo 2 il DEC decide di creare un nuovo intervento; si avvia UC-56 con la segnalazione precompilata.
 
 **Eccezioni**
 - **E1 – Intervento non più aperto.** Al passo 4, se l'intervento è stato chiuso nel frattempo, il sistema lo segnala.
@@ -2023,7 +2040,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Chiudi segnalazione». |
+| 1 | DEC | Richiede la chiusura della segnalazione. |
 | 2 | Sistema | Chiede la motivazione: risolta da intervento, non pertinente, già risolta, duplicata. |
 | 3 | DEC | Sceglie la motivazione ed eventualmente aggiunge una nota. |
 | 4 | Sistema | Chiude la segnalazione, ricalcola lo stato della zona e registra l'operazione. |
@@ -2051,7 +2068,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Apre la notifica di emergenza o seleziona il simbolo di emergenza sulla mappa. |
+| 1 | DEC | Consulta l'emergenza, a partire dalla notifica ricevuta o dalla mappa. |
 | 2 | Sistema | Mostra la segnalazione con testo, foto, posizione, elemento interessato, eventuali segnalazioni dello stesso gruppo e interventi già aperti sull'elemento. |
 | 3 | DEC | Prende in carico l'emergenza (UC-49). |
 | 4 | Sistema | Registra la presa in carico e la indica sulla mappa. |
@@ -2093,7 +2110,7 @@ Use Case generale, specializzato da UC-56 e UC-57 e incluso in UC-36. Le lavoraz
 | # | Attore | Azione |
 |---|---|---|
 | 1 | DEC | Avvia la creazione di un intervento (da consiglio, manualmente o da emergenza). |
-| 2 | Sistema | Mostra il modulo con zona, elementi coinvolti, tipo di lavoro, descrizione, scadenza prevista, segnalazioni collegate e costo stimato. |
+| 2 | Sistema | Richiede zona, elementi coinvolti, tipo di lavoro, descrizione, scadenza prevista, segnalazioni collegate e costo stimato. |
 | 3 | DEC | Compila o verifica i dati e conferma. |
 | 4 | Sistema | In base al lotto della zona e al tipo di lavoro individua il contratto attivo che comprende la lavorazione e la relativa ditta, e classifica l'intervento come lavorazione a misura prevista dal contratto. |
 | 5 | Sistema | Verifica i campi obbligatori e la presenza di interventi sovrapposti sulla stessa zona e nello stesso periodo. |
@@ -2127,8 +2144,8 @@ Use Case generale, specializzato da UC-56 e UC-57 e incluso in UC-36. Le lavoraz
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Nuovo intervento» dalla dashboard, dalla scheda zona, da una segnalazione, da un'anomalia o da un controllo. |
-| 2 | Sistema | Mostra il modulo precompilando i dati disponibili dal punto di partenza (zona, elemento, segnalazione, anomalia, controllo). |
+| 1 | DEC | Richiede la creazione di un nuovo intervento, a partire da una zona, una segnalazione, un'anomalia o un controllo. |
+| 2 | Sistema | Precompila i dati disponibili dal punto di partenza (zona, elemento, segnalazione, anomalia, controllo). |
 | 3 | DEC | Indica tipo di lavoro, descrizione, scadenza ed eventuale origine (es. segnalazione telefonica) e conferma. |
 | 4 | Sistema | Prosegue come UC-55 dal passo 4. |
 
@@ -2156,7 +2173,7 @@ Use Case generale, specializzato da UC-56 e UC-57 e incluso in UC-36. Le lavoraz
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Nella gestione dell'emergenza seleziona «Crea intervento urgente». |
+| 1 | DEC | Durante la gestione dell'emergenza decide di creare un intervento urgente. |
 | 2 | Sistema | Precompila zona, elemento, posizione, descrizione e fotografie dalla segnalazione, propone il tipo di lavoro e una scadenza ravvicinata. |
 | 3 | DEC | Verifica e conferma. |
 | 4 | Sistema | Prosegue come UC-55 dal passo 4, contrassegnando l'intervento come urgente, e propone subito la preparazione dell'ordine alla ditta (UC-63). |
@@ -2188,9 +2205,9 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Dall'intervento seleziona «Richiedi al RUP». |
-| 2 | Sistema | Mostra il modulo con tipo di richiesta (variante del contratto esistente o nuovo affidamento), descrizione del lavoro, motivazione, stima dei costi e documenti, precompilando i dati dell'intervento e il contratto del lotto. |
-| 3 | DEC | Completa il modulo, allega gli eventuali documenti (es. foto, stima) e conferma. |
+| 1 | DEC | Richiede di inoltrare al RUP una richiesta per l'intervento. |
+| 2 | Sistema | Richiede tipo di richiesta (variante del contratto esistente o nuovo affidamento), descrizione del lavoro, motivazione, stima dei costi e documenti, precompilando i dati dell'intervento e il contratto del lotto. |
+| 3 | DEC | Completa i dati, allega gli eventuali documenti (es. foto, stima) e conferma. |
 | 4 | Sistema | Verifica i campi obbligatori. |
 | 5 | Sistema | Registra la richiesta, porta l'intervento nello stato «in attesa di decisione del RUP», notifica il RUP (UC-85) e registra l'operazione. |
 
@@ -2218,7 +2235,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | RUP | Accede alla sezione «Richieste al RUP» o apre la notifica ricevuta. |
+| 1 | RUP | Accede alle richieste a lui rivolte, anche a partire dalla notifica ricevuta. |
 | 2 | Sistema | Mostra le richieste in attesa con zona, lotto, tipo di richiesta, descrizione sintetica, stima dei costi, DEC richiedente e data di inoltro. |
 | 3 | RUP | Seleziona una richiesta. |
 | 4 | Sistema | Mostra descrizione completa, motivazione, documenti allegati, intervento, contratto del lotto, consiglio e segnalazioni collegati. |
@@ -2246,7 +2263,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | RUP | Seleziona «Accogli». |
+| 1 | RUP | Decide di accogliere la richiesta. |
 | 2 | Sistema | Chiede conferma, la modalità di affidamento indicata (variante o nuovo affidamento) e una nota facoltativa. |
 | 3 | RUP | Conferma. |
 | 4 | Sistema | Registra la decisione, aggiorna lo stato dell'intervento e notifica il DEC richiedente. |
@@ -2274,7 +2291,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | RUP | Seleziona «Respingi». |
+| 1 | RUP | Decide di respingere la richiesta. |
 | 2 | Sistema | Chiede la motivazione. |
 | 3 | RUP | Inserisce la motivazione e conferma. |
 | 4 | Sistema | Registra la decisione, aggiorna l'intervento e notifica il DEC con la motivazione. |
@@ -2302,7 +2319,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Apre l'intervento accolto e seleziona «Associa contratto». |
+| 1 | DEC | Richiede di associare il contratto di affidamento a un intervento accolto dal RUP. |
 | 2 | Sistema | Mostra i contratti attivi sulla zona, mettendo in evidenza le varianti e i contratti registrati dopo l'accoglimento della richiesta. |
 | 3 | DEC | Seleziona il contratto (variante o nuovo affidamento) e conferma. |
 | 4 | Sistema | Associa contratto e ditta all'intervento, registra l'operazione e propone di preparare l'ordine (UC-63). |
@@ -2332,10 +2349,10 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Dall'intervento seleziona «Prepara ordine». |
+| 1 | DEC | Richiede la preparazione dell'ordine per l'intervento. |
 | 2 | Sistema | Mostra contratto e ditta dell'intervento (UC-64). |
 | 3 | Sistema | Precompila l'ordine con il modello della tipologia di lavoro (UC-65). |
-| 4 | DEC | Verifica e modifica l'ordine, allega i documenti richiesti dal modello e seleziona «Salva». |
+| 4 | DEC | Verifica e modifica l'ordine, allega i documenti richiesti dal modello e lo salva. |
 | 5 | Sistema | Verifica che i campi obbligatori siano compilati e che siano allegati i documenti previsti. |
 | 6 | Sistema | Salva l'ordine come pronto per l'invio e propone di inviarlo (UC-66). |
 
@@ -2421,8 +2438,8 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Invia» sull'ordine pronto. |
-| 2 | Sistema | Mostra l'anteprima dell'email con destinatario, oggetto con il riferimento dell'intervento e del contratto, testo e allegati e chiede la conferma esplicita. |
+| 1 | DEC | Richiede l'invio dell'ordine pronto. |
+| 2 | Sistema | Mostra il messaggio che verrà inviato, con destinatario, riferimento dell'intervento e del contratto, testo e allegati, e chiede la conferma esplicita. |
 | 3 | DEC | Conferma l'invio. |
 | 4 | Sistema | Verifica la completezza dell'ordine e che l'intervento sia ordinabile (contratto associato; per i lavori non previsti, richiesta accolta dal RUP). |
 | 5 | Sistema | Invia l'ordine tramite la posta elettronica istituzionale. |
@@ -2484,7 +2501,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Seleziona la scheda «Corrispondenza». |
+| 1 | Utente | Richiede la corrispondenza del lavoro. |
 | 2 | Sistema | Mostra in ordine cronologico ordini, solleciti e risposte con data, mittente, destinatario, testo e allegati. |
 | 3 | Utente | Apre un messaggio o un allegato. |
 
@@ -2511,7 +2528,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Apre l'elenco «Risposte da associare». |
+| 1 | DEC | Accede alle risposte in attesa di associazione. |
 | 2 | Sistema | Mostra le risposte con mittente, data, oggetto e i lavori aperti più probabili per quella ditta. |
 | 3 | DEC | Seleziona una risposta e il lavoro corretto. |
 | 4 | Sistema | Collega la risposta e registra l'operazione. |
@@ -2539,7 +2556,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Nel dettaglio dell'intervento seleziona «Aggiorna stato». |
+| 1 | DEC | Richiede di aggiornare lo stato dell'intervento. |
 | 2 | Sistema | Mostra gli stati successivi ammessi (ordine inviato → accettato dalla ditta → in corso → concluso in attesa di controllo). |
 | 3 | DEC | Seleziona il nuovo stato, indica la data ed eventualmente collega la comunicazione della ditta. |
 | 4 | Sistema | Verifica che la transizione sia ammessa, aggiorna lo stato e registra l'operazione. |
@@ -2569,7 +2586,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Sollecita» su un lavoro (dalla dashboard, dalla corrispondenza, dal calendario o dopo un controllo negativo). |
+| 1 | DEC | Decide di sollecitare la ditta per un lavoro (in ritardo, senza risposta o dopo un controllo negativo). |
 | 2 | Sistema | Precompila il sollecito con riferimento al lavoro e al contratto, scadenza superata o esito del controllo e correzioni richieste. |
 | 3 | DEC | Modifica il testo se necessario, indica il termine entro cui eseguire il lavoro e conferma l'invio. |
 | 4 | Sistema | Invia il sollecito tramite la posta elettronica istituzionale all'indirizzo di contatto della ditta. |
@@ -2600,7 +2617,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Accede alla sezione «Controlli» o apre una notifica di lavoro concluso o di scadenza. |
+| 1 | DEC | Accede ai lavori da controllare, anche a partire da una notifica di lavoro concluso o di scadenza. |
 | 2 | Sistema | Mostra gli interventi «conclusi in attesa di controllo», le lavorazioni a corpo scadute o con scadenza imminente e i lavori con controllo negativo e sollecito inviato, con zona, lotto, ditta, scadenza e giorni di attesa. |
 | 3 | DEC | Filtra per lotto, zona o ditta e seleziona un lavoro. |
 | 4 | Sistema | Mostra il dettaglio del lavoro con le comunicazioni della ditta, gli eventuali controlli precedenti e la voce contrattuale. |
@@ -2630,9 +2647,9 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona «Registra controllo» su un intervento, una lavorazione a corpo o una zona. |
-| 2 | Sistema | Mostra il modulo con data del controllo, oggetto (precompilato), elementi controllati, esito, note e caricamento delle fotografie. |
-| 3 | DEC | Compila il modulo, allega le fotografie scattate sul posto e sceglie l'esito (vedi UC-74, UC-75, UC-76). |
+| 1 | DEC | Richiede di registrare un controllo su un intervento, una lavorazione a corpo o una zona. |
+| 2 | Sistema | Richiede data del controllo, oggetto (precompilato), elementi controllati, esito, note ed eventuali fotografie. |
+| 3 | DEC | Inserisce i dati, allega le fotografie scattate sul posto e indica l'esito (vedi UC-74, UC-75, UC-76). |
 | 4 | Sistema | Verifica i dati obbligatori e registra il controllo. |
 
 **Flussi alternativi**
@@ -2660,7 +2677,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Nel modulo di controllo sceglie l'esito «Positivo». |
+| 1 | DEC | Indica che il controllo ha avuto esito positivo. |
 | 2 | Sistema | Chiede conferma della data di esecuzione e, per le lavorazioni a misura, del costo finale. |
 | 3 | DEC | Conferma o corregge i dati. |
 | 4 | Sistema | Chiude l'intervento o segna come eseguita la lavorazione a corpo e la inserisce nello storico. |
@@ -2690,7 +2707,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Nel modulo di controllo sceglie l'esito «Positivo con riserva». |
+| 1 | DEC | Indica che il controllo ha avuto esito positivo con riserva. |
 | 2 | Sistema | Richiede la descrizione della riserva. |
 | 3 | DEC | Descrive la riserva e conferma. |
 | 4 | Sistema | Prosegue come UC-74 dal passo 2, registrando la riserva. |
@@ -2718,7 +2735,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Nel modulo di controllo sceglie l'esito «Negativo». |
+| 1 | DEC | Indica che il controllo ha avuto esito negativo. |
 | 2 | Sistema | Richiede la descrizione delle carenze rilevate (lavoro non eseguito o correzioni da eseguire). |
 | 3 | DEC | Descrive le carenze e conferma. |
 | 4 | Sistema | Registra il controllo, riporta l'intervento allo stato «in corso» o mantiene da eseguire la lavorazione a corpo, e ricalcola lo stato della zona. |
@@ -2748,13 +2765,13 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Su un lavoro con controllo negativo seleziona «Registra penale». |
+| 1 | DEC | Richiede di registrare una penale per un lavoro con controllo negativo. |
 | 2 | Sistema | Verifica che esista almeno un sollecito inviato per lo stesso lavoro e mostra l'elenco dei solleciti. |
 | 3 | DEC | Seleziona il sollecito a cui la penale si riferisce e inserisce il motivo. |
 | 4 | Sistema | Registra la penale collegandola a lavoro, ditta, contratto e sollecito, aggiorna gli indicatori e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Penale annullata.** Su una penale registrata per errore il DEC seleziona «Annulla» indicandone il motivo; il sistema la marca come annullata senza cancellarla.
+- **A1 – Penale annullata.** Per una penale registrata per errore il DEC ne richiede l'annullamento indicandone il motivo; il sistema la marca come annullata senza cancellarla.
 
 **Eccezioni**
 - **E1 – Nessun sollecito.** Al passo 2, se non esiste alcun sollecito per il lavoro, il sistema impedisce la registrazione e propone di inviare prima un sollecito (UC-71).
@@ -2783,15 +2800,15 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Dashboard lavori». |
+| 1 | Utente | Accede alla dashboard dei lavori. |
 | 2 | Sistema | Mostra l'elenco degli interventi con zona, lotto, tipo, contratto, ditta, date, costo quando applicabile e stato (da ordinare, in attesa di decisione del RUP, ordine inviato, accettato dalla ditta, in corso, concluso in attesa di controllo, chiuso). |
-| 3 | Sistema | Mostra, in una sezione dedicata, le lavorazioni a corpo previste dai contratti in scadenza o scadute e non risultate eseguite. |
+| 3 | Sistema | Mostra separatamente le lavorazioni a corpo previste dai contratti in scadenza o scadute e non risultate eseguite. |
 | 4 | Sistema | Mette in evidenza, in cima e con apposito simbolo, i lavori in ritardo, quelli in attesa di controllo e quelli con controllo negativo e sollecito in corso. |
 | 5 | Sistema | Mostra un riepilogo con il numero di lavori per stato e per lotto. |
 | 6 | Utente | Filtra per stato, lotto, zona, ditta, contratto o periodo, oppure seleziona un lavoro per aprirne il dettaglio. |
 
 **Flussi alternativi**
-- **A1 – Azioni rapide.** Al passo 6 il DEC seleziona «Sollecita» su un lavoro in ritardo (UC-71) o «Registra controllo» su un lavoro da controllare (UC-73).
+- **A1 – Azioni dalla dashboard.** Al passo 6 il DEC decide di sollecitare la ditta per un lavoro in ritardo (UC-71) o di registrare un controllo su un lavoro da controllare (UC-73).
 - **A2 – RUP.** Per il RUP i comandi operativi non sono mostrati; sono invece evidenziate le richieste in attesa della sua decisione (UC-59).
 
 **Eccezioni**
@@ -2815,7 +2832,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Nella dashboard seleziona la scheda «Indicatori». |
+| 1 | Utente | Richiede la consultazione degli indicatori. |
 | 2 | Sistema | Calcola e mostra per il periodo predefinito: tempo medio di risposta alle segnalazioni (presa in carico e chiusura), tempo medio di risposta delle ditte agli ordini, distribuzione delle zone per stato. |
 | 3 | Sistema | Mostra per ditta e per lotto il numero di interventi, di controlli con esito negativo, di solleciti e di penali. |
 | 4 | Sistema | Mostra la spesa per lavorazioni a misura e per lavori non previsti dal contratto, per periodo, lotto e tipologia di lavoro, il numero di interventi programmati rispetto a quelli urgenti, il numero di interventi in ritardo e la percentuale di consigli accettati e giudicati utili. |
@@ -2872,9 +2889,9 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Calendario». |
+| 1 | Utente | Accede al calendario della manutenzione. |
 | 2 | Sistema | Mostra il mese corrente con le scadenze delle lavorazioni a corpo generate dalle tempistiche dei contratti di ciascun lotto (sfalci, potature, trattamenti, chiusura e riapertura delle fontane, apertura e chiusura degli impianti irrigui…) e gli interventi programmati, distinti per tipo e con lo stato (da eseguire, eseguita, in ritardo). |
-| 3 | Utente | Cambia vista (settimana, mese, anno) o periodo, o filtra per lotto, zona, ditta e tipo di lavoro. |
+| 3 | Utente | Sceglie il periodo da consultare o filtra per lotto, zona, ditta e tipo di lavoro. |
 | 4 | Sistema | Aggiorna il calendario. |
 | 5 | Utente | Seleziona una voce. |
 | 6 | Sistema | Mostra il dettaglio della lavorazione o dell'intervento, con la zona interessata, il contratto di riferimento e gli eventuali controlli. |
@@ -2903,7 +2920,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona un intervento e sceglie «Pianifica». |
+| 1 | DEC | Seleziona un intervento e ne richiede la pianificazione. |
 | 2 | Sistema | Mostra il calendario della zona con le lavorazioni a corpo e gli interventi già previsti. |
 | 3 | DEC | Sceglie il periodo di esecuzione e conferma. |
 | 4 | Sistema | Verifica le sovrapposizioni con altri lavori nella stessa zona e nello stesso periodo. |
@@ -2932,7 +2949,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Attiva la vista «Sovrapposizioni». |
+| 1 | DEC | Richiede di visualizzare le sovrapposizioni del periodo. |
 | 2 | Sistema | Evidenzia nel calendario i lavori sovrapposti e ne mostra l'elenco con zona, periodo, contratti e ditte coinvolte. |
 | 3 | DEC | Seleziona una sovrapposizione e, se necessario, ripianifica un intervento (UC-82) o sposta una scadenza a corpo (UC-92). |
 
@@ -2959,7 +2976,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Seleziona «Carico e spesa» per il periodo visualizzato. |
+| 1 | Utente | Richiede il carico di lavoro e la spesa prevista per il periodo consultato. |
 | 2 | Sistema | Mostra per ogni mese e per lotto il numero di lavorazioni a corpo previste e di interventi programmati, suddivisi per tipo di lavoro, e la spesa prevista per lavorazioni a misura e lavori non previsti dal contratto sulla base dei costi stimati. |
 
 **Flussi alternativi**
@@ -2992,11 +3009,11 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | 1 | Sistema | Rileva un evento previsto. |
 | 2 | Sistema | Determina i destinatari in base al ruolo e il livello di importanza secondo la configurazione. |
 | 3 | Sistema | Crea la notifica con descrizione dell'evento e collegamento all'oggetto (zona, intervento, segnalazione, richiesta). |
-| 4 | Sistema | Inserisce la notifica nel centro notifiche e aggiorna il contatore delle notifiche non lette. |
+| 4 | Sistema | Inserisce la notifica nel centro notifiche del destinatario tra quelle non lette. |
 | 5 | Utente | Visualizza l'avviso nell'applicazione. |
 
 **Flussi alternativi**
-- **A1 – Alta priorità.** Al passo 4, se la notifica è ad alta priorità (es. emergenza), il sistema la mostra in evidenza a tutto schermo nell'applicazione e la inoltra anche per email tramite la posta elettronica istituzionale.
+- **A1 – Alta priorità.** Al passo 4, se la notifica è ad alta priorità (es. emergenza), il sistema la mette in evidenza nell'applicazione e la inoltra anche per email tramite la posta elettronica istituzionale.
 - **A2 – Utente non collegato.** Al passo 5, se l'utente non è collegato, troverà la notifica al successivo accesso (UC-05 A2); le notifiche ad alta priorità gli arrivano comunque per email.
 
 **Eccezioni**
@@ -3022,7 +3039,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | 1 | Utente | Apre il centro notifiche. |
 | 2 | Sistema | Mostra le notifiche in ordine di importanza e data, distinguendo con icona e testo il livello di importanza e lo stato letta/non letta. |
 | 3 | Utente | Filtra per livello di importanza, tipo di evento o stato, oppure segna una o più notifiche come lette. |
-| 4 | Sistema | Aggiorna l'elenco e il contatore. |
+| 4 | Sistema | Aggiorna l'elenco e il numero di notifiche non lette. |
 
 **Flussi alternativi**
 - – 
@@ -3039,7 +3056,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 |---|---|
 | **Obiettivo** | Raggiungere direttamente la zona, l'intervento, la segnalazione o la richiesta a cui la notifica si riferisce. |
 | **Precondizioni** | È visualizzata una notifica (UC-85 o UC-86). |
-| **Postcondizioni** | È aperta la schermata dell'oggetto della notifica; la notifica è letta. |
+| **Postcondizioni** | È visualizzato l'oggetto a cui la notifica si riferisce; la notifica è letta. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | – (estende UC-86). |
 
@@ -3048,7 +3065,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Utente | Seleziona una notifica. |
-| 2 | Sistema | Segna la notifica come letta e apre la schermata dell'oggetto collegato (es. UC-29, UC-41, UC-54, UC-59). |
+| 2 | Sistema | Segna la notifica come letta e mostra l'oggetto collegato (es. UC-29, UC-41, UC-54, UC-59). |
 
 **Flussi alternativi**
 - – 
@@ -3075,7 +3092,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede a «Configurazione → Stato delle zone». |
+| 1 | Amministratore | Richiede la configurazione del calcolo dello stato delle zone. |
 | 2 | Sistema | Mostra i pesi dei fattori, le soglie verde/giallo/rosso e il limite oltre il quale i dati sono considerati non aggiornati. |
 | 3 | Amministratore | Modifica i valori. |
 | 4 | Sistema | Verifica la coerenza (es. soglie crescenti, pesi nell'intervallo ammesso). |
@@ -3083,7 +3100,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | 6 | Sistema | Salva i parametri, ricalcola lo stato delle zone (UC-30) e registra la modifica. |
 
 **Flussi alternativi**
-- **A1 – Simulazione.** Al passo 5 l'amministratore seleziona «Simula»; il sistema mostra quante zone cambierebbero stato senza salvare.
+- **A1 – Simulazione.** Al passo 5 l'amministratore richiede una simulazione; il sistema mostra quante zone cambierebbero stato senza salvare.
 - **A2 – Ripristino.** L'amministratore ripristina una configurazione precedente dallo storico delle modifiche.
 
 **Eccezioni**
@@ -3106,7 +3123,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede a «Configurazione → Tipologie e manutenzioni». |
+| 1 | Amministratore | Richiede la configurazione delle tipologie e delle manutenzioni attese. |
 | 2 | Sistema | Mostra le tipologie di zona e di elemento con, per ciascun tipo di lavoro, frequenza attesa e finestra stagionale (es. spegnimento fontane: dal … al …). |
 | 3 | Amministratore | Aggiunge una tipologia o modifica frequenze e finestre e conferma. |
 | 4 | Sistema | Verifica i dati, salva, rigenera le scadenze attese, ricalcola lo stato delle zone interessate e registra la modifica. |
@@ -3134,7 +3151,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede a «Configurazione → Modelli di ordine» e seleziona una tipologia di lavoro. |
+| 1 | Amministratore | Richiede la configurazione dei modelli di ordine e seleziona una tipologia di lavoro. |
 | 2 | Sistema | Mostra il modello con testo base, campi obbligatori e documenti da allegare. |
 | 3 | Amministratore | Modifica il modello e conferma. |
 | 4 | Sistema | Verifica che il modello contenga almeno i campi minimi (zona, contratto e voce di lavorazione, lavori, scadenza, riferimenti) e lo salva come nuova versione. |
@@ -3163,13 +3180,13 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Accede a «Configurazione → Segnalazioni e notifiche». |
+| 1 | Amministratore | Richiede la configurazione dell'acquisizione delle segnalazioni e delle notifiche. |
 | 2 | Sistema | Mostra periodo di acquisizione, intervallo di prevalenza della programmazione e, per ogni tipo di evento, il livello di importanza della notifica. |
 | 3 | Amministratore | Modifica i valori e conferma. |
 | 4 | Sistema | Verifica che il periodo di acquisizione non superi i sette giorni, salva i parametri e registra la modifica. |
 
 **Flussi alternativi**
-- **A1 – Verifica del collegamento.** Al passo 3 l'amministratore seleziona «Verifica collegamento»; il sistema interroga il portale delle segnalazioni e ne mostra l'esito.
+- **A1 – Verifica del collegamento.** Al passo 3 l'amministratore richiede di verificare il collegamento; il sistema interroga il portale delle segnalazioni e ne mostra l'esito.
 
 **Eccezioni**
 - **E1 – Periodo non ammesso.** Al passo 4, se il periodo supera i sette giorni, il sistema lo segnala e non salva.
@@ -3191,7 +3208,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | DEC | Seleziona una scadenza a corpo dal calendario o dalla dashboard e sceglie «Sposta scadenza». |
+| 1 | DEC | Seleziona una scadenza di una lavorazione a corpo e ne richiede lo spostamento. |
 | 2 | Sistema | Mostra la data prevista, la tempistica contrattuale di riferimento e la finestra ammessa dal contratto. |
 | 3 | DEC | Indica la nuova data e la motivazione e conferma. |
 | 4 | Sistema | Verifica che la nuova data rientri nella finestra ammessa dal contratto. |
@@ -3223,7 +3240,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Ditte e contratti». |
+| 1 | Utente | Accede all'anagrafica di ditte e contratti. |
 | 2 | Sistema | Mostra l'elenco dei contratti con tipo (servizio di manutenzione del verde, potature specializzate, lavori o manutenzioni straordinarie), lotto, ditta, periodo di validità, DEC di riferimento e stato (attivo, scaduto, disattivato). |
 | 3 | Utente | Filtra per tipo, lotto o ditta e seleziona un contratto o una ditta. |
 | 4 | Sistema | Per un contratto mostra zone coperte, lavorazioni a corpo con le tempistiche, lavorazioni a misura con le voci, eventuali varianti e interventi collegati; per una ditta mostra contatti, competenze, contratti, numero di solleciti e penali. |
@@ -3251,8 +3268,8 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Nuova ditta» o «Modifica» su una ditta esistente. |
-| 2 | Sistema | Mostra il modulo con ragione sociale, partita IVA, contatti (email per ordini e solleciti, telefono, referente) e competenze (tipologie di lavoro). |
+| 1 | Amministratore | Richiede l'inserimento di una nuova ditta o la modifica di una ditta esistente. |
+| 2 | Sistema | Richiede ragione sociale, partita IVA, contatti (email per ordini e solleciti, telefono, referente) e competenze (tipologie di lavoro). |
 | 3 | Amministratore | Compila i dati e conferma. |
 | 4 | Sistema | Verifica i campi obbligatori e che non esista già una ditta con la stessa partita IVA. |
 | 5 | Sistema | Salva la ditta e registra l'operazione. |
@@ -3280,15 +3297,15 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Nuovo contratto». |
-| 2 | Sistema | Mostra il modulo con riferimento del contratto, tipo (servizio di manutenzione del verde, potature specializzate, lavori o manutenzioni straordinarie), ditta, lotto, data di inizio e di fine e DEC di riferimento. |
+| 1 | Amministratore | Richiede l'inserimento di un nuovo contratto. |
+| 2 | Sistema | Richiede riferimento del contratto, tipo (servizio di manutenzione del verde, potature specializzate, lavori o manutenzioni straordinarie), ditta, lotto, data di inizio e di fine e DEC di riferimento. |
 | 3 | Amministratore | Compila i dati generali e seleziona le zone coperte (per un contratto di lotto, tutte le zone del lotto). |
 | 4 | Amministratore | Inserisce le lavorazioni a corpo con le tempistiche previste (frequenza o finestra entro cui eseguirle, es. chiusura fontane entro una data) e le lavorazioni a misura con le relative voci. |
 | 5 | Sistema | Verifica che le date siano coerenti e che la stessa lavorazione sulle stesse zone non sia già coperta da un altro contratto dello stesso tipo nello stesso periodo. |
 | 6 | Sistema | Salva il contratto, genera le scadenze delle lavorazioni a corpo nel calendario e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Variante.** Al passo 1 l'amministratore seleziona un contratto esistente e sceglie «Registra variante», indicando le lavorazioni aggiunte o modificate e il riferimento della decisione del RUP; il sistema aggiorna il contratto conservando la versione precedente.
+- **A1 – Variante.** Al passo 1 l'amministratore seleziona un contratto esistente e richiede di registrare una variante, indicando le lavorazioni aggiunte o modificate e il riferimento della decisione del RUP; il sistema aggiorna il contratto conservando la versione precedente.
 - **A2 – Modifica o chiusura anticipata.** Al passo 1 l'amministratore modifica i dati di un contratto esistente o ne anticipa la scadenza; il sistema aggiorna le scadenze future nel calendario.
 
 **Eccezioni**
@@ -3313,13 +3330,13 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Seleziona «Disattiva» sulla ditta o sul contratto. |
+| 1 | Amministratore | Richiede la disattivazione della ditta o del contratto. |
 | 2 | Sistema | Chiede conferma e motivazione, segnalando gli eventuali interventi aperti e le scadenze future collegate. |
 | 3 | Amministratore | Inserisce la motivazione e conferma. |
 | 4 | Sistema | Disattiva la ditta o il contratto, rimuove dal calendario le scadenze a corpo future del contratto e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Riattivazione.** Su una ditta o un contratto disattivati l'amministratore seleziona «Riattiva»; il sistema li rende di nuovo utilizzabili e rigenera le scadenze a corpo future.
+- **A1 – Riattivazione.** Per una ditta o un contratto disattivati l'amministratore ne richiede la riattivazione; il sistema li rende di nuovo utilizzabili e rigenera le scadenze a corpo future.
 - **A2 – Disattivazione di una ditta con contratti attivi.** Al passo 2, se la ditta ha contratti attivi, il sistema propone di disattivare anche i contratti.
 
 **Eccezioni**
@@ -3344,13 +3361,13 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Utente | Accede alla sezione «Registro delle azioni». |
+| 1 | Utente | Accede al registro delle azioni. |
 | 2 | Sistema | Mostra le voci più recenti con data e ora, autore, tipo di azione e oggetto (zona, elemento, intervento, controllo, sollecito, penale, richiesta al RUP, segnalazione, contratto, account, configurazione). |
 | 3 | Utente | Seleziona una voce. |
 | 4 | Sistema | Mostra il dettaglio dell'azione, inclusi i valori precedenti e successivi quando applicabile, e il collegamento all'oggetto. |
 
 **Flussi alternativi**
-- **A1 – Dall'oggetto al registro.** L'utente apre il registro filtrato su un oggetto specifico dalla sua scheda (es. «Cronologia» di una zona).
+- **A1 – Dall'oggetto al registro.** Durante la consultazione di un oggetto (es. una zona) l'utente ne richiede la cronologia; il sistema mostra il registro già filtrato su quell'oggetto.
 
 **Eccezioni**
 - **E1 – Errore di caricamento.** Il sistema mostra un messaggio di errore.
