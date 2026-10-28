@@ -9,8 +9,8 @@ Per ogni requisito funzionale si individuano gli attori coinvolti, gli obiettivi
 | Utente non autenticato | Umano | Membro del personale che non ha ancora effettuato l'accesso. |
 | Personale comunale | Umano (astratto) | Generalizza DEC, RUP e Amministratore: rappresenta qualsiasi utente autenticato. |
 | DEC | Umano | Direttore dell'esecuzione del contratto o suo assistente (stessi permessi). Gestisce zone, elementi, segnalazioni, interventi, ordini, controlli, solleciti e penali su tutti i lotti. |
-| RUP | Umano | Responsabile unico del progetto. Consulta in sola lettura, consulta gli indicatori e decide sulle richieste relative a lavori non previsti dal contratto. |
-| Amministratore | Umano | Tecnico informatico che gestisce account, configurazione, ditte, contratti e importazioni. |
+| RUP | Umano | Responsabile unico del progetto. Inserisce e aggiorna ditte e contratti, decide sulle richieste relative a lavori non previsti dal contratto e per il resto consulta in sola lettura informazioni e indicatori. |
+| Amministratore | Umano | Gruppo di tecnici informatici che gestisce l'applicazione: account, configurazione e importazioni, con accesso tecnico a tutto il sistema per manutenzione e assistenza. |
 | Portale segnalazioni | Sistema esterno | Portale del Comune già in uso da cui provengono le segnalazioni dei cittadini. |
 | Posta elettronica istituzionale | Sistema esterno | Casella del Comune usata per inviare ordini e solleciti, ricevere le risposte delle ditte e inviare le email al personale. |
 | Servizio meteorologico | Sistema esterno | Fornisce i dati meteo storici e le allerte su Trento. |
@@ -41,13 +41,14 @@ Non sono attori il modulo di assistenza basato su IA, il database e il registro 
 
 **Obiettivi:**
 - Personale comunale: trovare all'accesso solo le funzioni del proprio ruolo.
-- RUP: consultare tutte le informazioni operative senza poterle modificare.
+- RUP: consultare tutte le informazioni operative senza poterle modificare, salvo ditte e contratti.
+- Amministratore: disporre di un accesso tecnico completo per manutenzione, assistenza e correzione di errori.
 
 | ID | Use Case | Attore principale | Attori secondari | Obiettivo |
 |---|---|---|---|---|
 | UC-05 | Visualizzare le funzionalità del proprio ruolo («include» da UC-01) | Personale comunale | – | Avere a disposizione le funzioni previste per il ruolo |
 
-Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme degli Use Case associati a ciascun attore (in particolare, per il RUP, dagli Use Case di sola consultazione di RF-07, RF-08, RF-12, RF-15, RF-19, RF-21, RF-22, RF-25).
+Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme degli Use Case associati a ciascun attore (in particolare, per il RUP, dagli Use Case di sola consultazione di RF-07, RF-08, RF-12, RF-15, RF-19, RF-21, RF-22 e dagli Use Case di gestione di ditte e contratti di RF-25). L'accesso tecnico completo dell'amministratore non è modellato come insieme di Use Case operativi: serve a manutenzione, assistenza e correzione di errori, non sostituisce le decisioni di DEC e RUP ed è sempre registrato (RF-26).
 
 ## RF-03 – Gestione degli account del personale
 
@@ -260,7 +261,7 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 | UC-59 | Consultare le richieste in attesa di decisione | RUP | – | Sapere su quali richieste deve decidere |
 | UC-60 | Accogliere una richiesta | RUP | – | Consentire l'affidamento del lavoro |
 | UC-61 | Respingere una richiesta | RUP | – | Bloccare l'affidamento indicando la motivazione |
-| UC-62 | Associare il contratto di affidamento a un intervento | DEC | – | Collegare l'intervento alla variante o al nuovo contratto |
+| UC-62 | Associare il contratto di affidamento a un intervento | DEC | – | Collegare l'intervento alla variante o al nuovo contratto registrati dal RUP |
 
 ## RF-18 – Preparazione e invio dell'ordine alla ditta
 
@@ -365,22 +366,22 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 | UC-89 | Configurare tipologie, frequenze e finestre stagionali | Amministratore | – | Definire le manutenzioni attese in assenza di tempistiche contrattuali |
 | UC-90 | Configurare i modelli di ordine | Amministratore | – | Definire campi e allegati degli ordini per tipologia di lavoro |
 | UC-91 | Configurare acquisizione segnalazioni e notifiche | Amministratore | Portale segnalazioni | Impostare periodo, intervallo di prevalenza, livelli di notifica |
-| UC-92 | Spostare la scadenza di una lavorazione a corpo | DEC | – | Modificare una scadenza concordata con la ditta, con motivazione |
+| UC-92 | Spostare la scadenza di una lavorazione a corpo | DEC | – | Modificare una scadenza, solo se il contratto lo consente ed entro il margine previsto, con motivazione |
 
 ## RF-25 – Anagrafica delle ditte e dei contratti
 
-**Attori:** Amministratore (principale); DEC, RUP (consultazione).
+**Attori:** RUP (principale); DEC, Amministratore (consultazione).
 
 **Obiettivi:**
-- Amministratore: mantenere aggiornati ditte e contratti a partire dalla documentazione di gara del Comune.
-- DEC e RUP: conoscere le ditte, i contratti attivi e le lavorazioni comprese.
+- RUP: mantenere aggiornati ditte e contratti a partire dalla documentazione di gara del Comune, registrando anche le varianti.
+- DEC e Amministratore: conoscere le ditte, i contratti attivi e le lavorazioni comprese.
 
 | ID | Use Case | Attore principale | Attori secondari | Obiettivo |
 |---|---|---|---|---|
-| UC-93 | Consultare ditte e contratti | DEC, RUP, Amministratore | – | Vedere ditte, contatti, contratti, lotti e lavorazioni |
-| UC-94 | Inserire o modificare una ditta | Amministratore | – | Registrare dati, contatti e competenze |
-| UC-95 | Gestire i contratti | Amministratore | – | Registrare contratto, lotto, zone, periodo, DEC, lavorazioni a corpo e a misura, varianti |
-| UC-96 | Disattivare una ditta o un contratto | Amministratore | – | Escluderli dai nuovi interventi mantenendo lo storico |
+| UC-93 | Consultare ditte e contratti | RUP, DEC, Amministratore | – | Vedere ditte, contatti, contratti, lotti e lavorazioni |
+| UC-94 | Inserire o modificare una ditta | RUP | – | Registrare dati, contatti e competenze |
+| UC-95 | Gestire i contratti | RUP | – | Registrare contratto, lotto, zone, periodo, DEC, lavorazioni a corpo (con tempistiche e margine di modifica) e a misura, varianti |
+| UC-96 | Disattivare una ditta o un contratto | RUP | – | Escluderli dai nuovi interventi mantenendo lo storico |
 
 ## RF-26 – Registro delle azioni
 
@@ -393,23 +394,6 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 |---|---|---|---|---|
 | UC-97 | Consultare il registro delle azioni | RUP, Amministratore | – | Ricostruire le azioni svolte |
 | UC-98 | Filtrare il registro («extend» UC-97) | RUP, Amministratore | – | Restringere per autore, periodo, tipo di azione, oggetto |
-
----
-
-## Riepilogo delle modifiche rispetto alla versione precedente
-
-| UC | Modifica |
-|---|---|
-| Tutti | «Responsabile» → DEC; «Dirigente» → RUP. |
-| UC-36 | Il seguito del consiglio dipende dalla collocazione contrattuale (a corpo, a misura, non previsto). |
-| UC-58 … UC-61 | Da «approvazione della spesa» a richiesta di variante o nuovo affidamento decisa dal RUP. |
-| UC-63 … UC-66 | Da «richiesta alla ditta» a «ordine di lavoro»; UC-64 da «Selezionare la ditta» a «Individuare contratto e ditta». |
-| UC-72 … UC-76 | Da «verifica di fine lavori» a «controlli sui lavori»; UC-76 include il sollecito. |
-| UC-90 | Da «modelli di richiesta» a «modelli di ordine» (senza passaggi di approvazione). |
-| UC-92 | Da «Modificare i parametri operativi consentiti» a «Spostare la scadenza di una lavorazione a corpo». |
-| UC-93, UC-95, UC-96 | Estesi ai contratti. |
-| UC-62, UC-77 | Nuovi: associazione del contratto di affidamento e registrazione delle penali. |
-| UC-62 … UC-98 | Rinumerati per mantenere una numerazione continua nell'ordine dei requisiti: il nuovo UC-62 è inserito dopo UC-61 (RF-17) e il nuovo UC-77 dopo UC-76 (RF-20); gli Use Case successivi sono traslati di una o due posizioni. Tutti i riferimenti sono stati aggiornati. |
 
 ---
 
@@ -2255,7 +2239,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 |---|---|
 | **Obiettivo** | Consentire l'affidamento di un lavoro non previsto dal contratto. |
 | **Precondizioni** | Il RUP sta consultando una richiesta in attesa di decisione (UC-59). |
-| **Postcondizioni** | La richiesta è accolta con autore, data ed eventuale nota; l'intervento torna «da ordinare» in attesa dell'associazione del contratto di affidamento (UC-62); il DEC è notificato; l'operazione è registrata. |
+| **Postcondizioni** | La richiesta è accolta con autore, data ed eventuale nota; l'intervento torna «da ordinare» in attesa che il RUP registri la variante o il nuovo contratto (UC-95) e che il DEC lo associ all'intervento (UC-62); il DEC è notificato; l'operazione è registrata. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | – |
 
@@ -2270,6 +2254,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 
 **Flussi alternativi**
 - **A1 – Modalità diversa da quella richiesta.** Al passo 2 il RUP indica una modalità di affidamento diversa da quella proposta dal DEC; il sistema la registra.
+- **A2 – Registrazione dell'affidamento.** Concluso l'affidamento secondo le procedure del Codice dei contratti pubblici, che si svolgono al di fuori del sistema, il RUP registra la variante del contratto esistente o il nuovo contratto (UC-95); il sistema notifica il DEC che può associarlo all'intervento (UC-62).
 
 **Eccezioni**
 - **E1 – Richiesta modificata nel frattempo.** Al passo 4, se la richiesta è stata modificata dopo l'inoltro, il sistema lo segnala e mostra la versione aggiornata.
@@ -2310,7 +2295,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 | | |
 |---|---|
 | **Obiettivo** | Collegare un intervento accolto dal RUP al contratto con cui il lavoro viene effettivamente affidato, per poterlo ordinare. |
-| **Precondizioni** | Il DEC è autenticato; la richiesta relativa all'intervento è stata accolta (UC-60); la variante o il nuovo contratto sono stati registrati dall'amministratore (UC-95). |
+| **Precondizioni** | Il DEC è autenticato; la richiesta relativa all'intervento è stata accolta (UC-60); la variante o il nuovo contratto sono stati registrati dal RUP (UC-95). |
 | **Postcondizioni** | L'intervento è associato al contratto e alla ditta di affidamento ed è «da ordinare»; l'ordine può essere preparato (UC-63); l'operazione è registrata. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | UC-63 Preparare un ordine di lavoro. |
@@ -2328,7 +2313,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 - – 
 
 **Eccezioni**
-- **E1 – Contratto non ancora registrato.** Al passo 2, se la variante o il nuovo contratto non sono ancora presenti, il sistema lo segnala e propone di avvisare l'amministratore; l'intervento resta in attesa.
+- **E1 – Contratto non ancora registrato.** Al passo 2, se la variante o il nuovo contratto non sono ancora presenti, il sistema lo segnala e propone di avvisare il RUP; l'intervento resta in attesa.
 
 ---
 
@@ -3194,12 +3179,12 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 ---
 
 ## UC-92 – Spostare la scadenza di una lavorazione a corpo
-**Attore principale:** DEC · **Attori secondari:** – · **RF collegati:** RF-24, RF-22
+**Attore principale:** DEC · **Attori secondari:** – · **RF collegati:** RF-24, RF-22, RF-25
 
 | | |
 |---|---|
-| **Obiettivo** | Modificare la data di una singola scadenza di una lavorazione a corpo concordata con la ditta nei limiti del contratto (es. anticipo della chiusura delle fontane per gelo precoce). |
-| **Precondizioni** | Il DEC è autenticato; esiste una scadenza non ancora eseguita di una lavorazione a corpo. |
+| **Obiettivo** | Modificare la data di una singola scadenza di una lavorazione a corpo, solo quando il contratto lo consente ed entro il margine da esso previsto (es. anticipo della chiusura delle fontane per gelo precoce). |
+| **Precondizioni** | Il DEC è autenticato; esiste una scadenza non ancora eseguita di una lavorazione a corpo il cui contratto prevede un margine di modifica (UC-95). |
 | **Postcondizioni** | La scadenza ha la nuova data, con motivazione e data originaria conservate; calendario, dashboard e stato della zona sono aggiornati; la modifica è registrata. Le tempistiche del contratto non cambiano. |
 | **Use Case inclusi** | Verificare i limiti del contratto. |
 | **Use Case estesi** | UC-71 Sollecitare una ditta (per comunicare la nuova data). |
@@ -3209,24 +3194,25 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | # | Attore | Azione |
 |---|---|---|
 | 1 | DEC | Seleziona una scadenza di una lavorazione a corpo e ne richiede lo spostamento. |
-| 2 | Sistema | Mostra la data prevista, la tempistica contrattuale di riferimento e la finestra ammessa dal contratto. |
+| 2 | Sistema | Mostra la data prevista, la tempistica contrattuale di riferimento e il margine di modifica previsto dal contratto. |
 | 3 | DEC | Indica la nuova data e la motivazione e conferma. |
-| 4 | Sistema | Verifica che la nuova data rientri nella finestra ammessa dal contratto. |
+| 4 | Sistema | Verifica che la nuova data rientri nel margine previsto dal contratto. |
 | 5 | Sistema | Salva la nuova data, conserva quella originaria, aggiorna calendario, dashboard e stato della zona e registra la modifica. |
 
 **Flussi alternativi**
 - **A1 – Più zone.** Al passo 1 il DEC seleziona la stessa lavorazione su più zone dello stesso lotto (es. chiusura di tutte le fontane del lotto); il sistema applica la nuova data a tutte le scadenze selezionate.
 
 **Eccezioni**
-- **E1 – Data fuori dai limiti del contratto.** Al passo 4 il sistema segnala che la data non rientra nella finestra prevista dal contratto e non salva la modifica.
+- **E1 – Data fuori dal margine del contratto.** Al passo 4 il sistema segnala che la data non rientra nel margine previsto dal contratto e non salva la modifica.
 - **E2 – Motivazione mancante.** Al passo 3 il sistema richiede la motivazione e non procede.
+- **E3 – Modifica non prevista dal contratto.** Al passo 1, se il contratto non prevede alcun margine di modifica per quella lavorazione, il sistema informa il DEC che la scadenza non è modificabile e lo Use Case termina.
 
 ---
 
 # RF-25 – Anagrafica delle ditte e dei contratti
 
 ## UC-93 – Consultare ditte e contratti
-**Attore principale:** DEC, RUP, Amministratore · **Attori secondari:** – · **RF collegati:** RF-25
+**Attore principale:** RUP, DEC, Amministratore · **Attori secondari:** – · **RF collegati:** RF-25
 
 | | |
 |---|---|
@@ -3234,7 +3220,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | **Precondizioni** | L'utente è autenticato come DEC, RUP o amministratore. |
 | **Postcondizioni** | È visualizzato l'elenco o il dettaglio di ditte e contratti. |
 | **Use Case inclusi** | – |
-| **Use Case estesi** | Filtrare ditte e contratti; UC-94, UC-95, UC-96 (solo Amministratore). |
+| **Use Case estesi** | Filtrare ditte e contratti; UC-94, UC-95, UC-96 (solo RUP). |
 
 **Flusso principale**
 
@@ -3254,12 +3240,12 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 ---
 
 ## UC-94 – Inserire o modificare una ditta
-**Attore principale:** Amministratore · **Attori secondari:** – · **RF collegati:** RF-25
+**Attore principale:** RUP · **Attori secondari:** – · **RF collegati:** RF-25
 
 | | |
 |---|---|
 | **Obiettivo** | Registrare o aggiornare i dati di una ditta incaricata dal Comune. |
-| **Precondizioni** | L'amministratore è autenticato; dispone dei dati della ditta ricavati dalla documentazione di gara e contrattuale del Comune (CLAR-02). |
+| **Precondizioni** | Il RUP è autenticato; dispone dei dati della ditta ricavati dalla documentazione di gara e contrattuale del Comune (CLAR-02). |
 | **Postcondizioni** | La ditta è registrata o aggiornata e può essere associata ai contratti; l'operazione è registrata. |
 | **Use Case inclusi** | Verificare l'unicità della ditta. |
 | **Use Case estesi** | UC-95 Gestire i contratti. |
@@ -3268,9 +3254,9 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Richiede l'inserimento di una nuova ditta o la modifica di una ditta esistente. |
+| 1 | RUP | Richiede l'inserimento di una nuova ditta o la modifica di una ditta esistente. |
 | 2 | Sistema | Richiede ragione sociale, partita IVA, contatti (email per ordini e solleciti, telefono, referente) e competenze (tipologie di lavoro). |
-| 3 | Amministratore | Compila i dati e conferma. |
+| 3 | RUP | Compila i dati e conferma. |
 | 4 | Sistema | Verifica i campi obbligatori e che non esista già una ditta con la stessa partita IVA. |
 | 5 | Sistema | Salva la ditta e registra l'operazione. |
 
@@ -3283,12 +3269,12 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 ---
 
 ## UC-95 – Gestire i contratti
-**Attore principale:** Amministratore · **Attori secondari:** – · **RF collegati:** RF-25, RF-16, RF-17, RF-22
+**Attore principale:** RUP · **Attori secondari:** – · **RF collegati:** RF-25, RF-16, RF-17, RF-22
 
 | | |
 |---|---|
-| **Obiettivo** | Registrare i contratti affidati dal Comune con lotto, zone, periodo, DEC di riferimento, lavorazioni a corpo e a misura ed eventuali varianti. |
-| **Precondizioni** | L'amministratore è autenticato; la ditta è registrata (UC-94); è disponibile la documentazione contrattuale. |
+| **Obiettivo** | Registrare i contratti affidati dal Comune con lotto, zone, periodo, DEC di riferimento, lavorazioni a corpo (con tempistiche e margine di modifica) e a misura ed eventuali varianti. |
+| **Precondizioni** | Il RUP è autenticato; la ditta è registrata (UC-94); è disponibile la documentazione contrattuale. |
 | **Postcondizioni** | Il contratto è registrato; il sistema lo utilizza per individuare contratto e ditta dei nuovi interventi e genera nel calendario le scadenze delle lavorazioni a corpo per le zone coperte; l'operazione è registrata. |
 | **Use Case inclusi** | Verificare sovrapposizioni tra contratti; Generare le scadenze delle lavorazioni a corpo. |
 | **Use Case estesi** | Registrare una variante. |
@@ -3297,16 +3283,16 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Richiede l'inserimento di un nuovo contratto. |
+| 1 | RUP | Richiede l'inserimento di un nuovo contratto. |
 | 2 | Sistema | Richiede riferimento del contratto, tipo (servizio di manutenzione del verde, potature specializzate, lavori o manutenzioni straordinarie), ditta, lotto, data di inizio e di fine e DEC di riferimento. |
-| 3 | Amministratore | Compila i dati generali e seleziona le zone coperte (per un contratto di lotto, tutte le zone del lotto). |
-| 4 | Amministratore | Inserisce le lavorazioni a corpo con le tempistiche previste (frequenza o finestra entro cui eseguirle, es. chiusura fontane entro una data) e le lavorazioni a misura con le relative voci. |
+| 3 | RUP | Compila i dati generali e seleziona le zone coperte (per un contratto di lotto, tutte le zone del lotto). |
+| 4 | RUP | Inserisce le lavorazioni a corpo con le tempistiche previste (frequenza o finestra entro cui eseguirle, es. chiusura fontane entro una data) e con l'eventuale margine entro cui il DEC può modificarne le scadenze, e le lavorazioni a misura con le relative voci. |
 | 5 | Sistema | Verifica che le date siano coerenti e che la stessa lavorazione sulle stesse zone non sia già coperta da un altro contratto dello stesso tipo nello stesso periodo. |
 | 6 | Sistema | Salva il contratto, genera le scadenze delle lavorazioni a corpo nel calendario e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Variante.** Al passo 1 l'amministratore seleziona un contratto esistente e richiede di registrare una variante, indicando le lavorazioni aggiunte o modificate e il riferimento della decisione del RUP; il sistema aggiorna il contratto conservando la versione precedente.
-- **A2 – Modifica o chiusura anticipata.** Al passo 1 l'amministratore modifica i dati di un contratto esistente o ne anticipa la scadenza; il sistema aggiorna le scadenze future nel calendario.
+- **A1 – Variante.** Al passo 1 il RUP seleziona un contratto esistente e richiede di registrare una variante, indicando le lavorazioni aggiunte o modificate e il riferimento alla richiesta accolta (UC-60); il sistema aggiorna il contratto conservando la versione precedente.
+- **A2 – Modifica o chiusura anticipata.** Al passo 1 il RUP modifica i dati di un contratto esistente o ne anticipa la scadenza; il sistema aggiorna le scadenze future nel calendario.
 
 **Eccezioni**
 - **E1 – Contratti sovrapposti.** Al passo 5 il sistema mostra il contratto in conflitto e non salva finché i dati non vengono corretti.
@@ -3316,12 +3302,12 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 ---
 
 ## UC-96 – Disattivare una ditta o un contratto
-**Attore principale:** Amministratore · **Attori secondari:** – · **RF collegati:** RF-25
+**Attore principale:** RUP · **Attori secondari:** – · **RF collegati:** RF-25
 
 | | |
 |---|---|
 | **Obiettivo** | Escludere una ditta o un contratto dai nuovi interventi mantenendone lo storico. |
-| **Precondizioni** | L'amministratore è autenticato ed è selezionata una ditta o un contratto attivi. |
+| **Precondizioni** | Il RUP è autenticato ed è selezionata una ditta o un contratto attivi. |
 | **Postcondizioni** | La ditta o il contratto sono disattivati: non vengono più proposti per nuovi interventi, ma restano associati agli interventi registrati; per un contratto disattivato non vengono più generate scadenze a corpo; l'operazione è registrata. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | – |
@@ -3330,13 +3316,13 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | # | Attore | Azione |
 |---|---|---|
-| 1 | Amministratore | Richiede la disattivazione della ditta o del contratto. |
+| 1 | RUP | Richiede la disattivazione della ditta o del contratto. |
 | 2 | Sistema | Chiede conferma e motivazione, segnalando gli eventuali interventi aperti e le scadenze future collegate. |
-| 3 | Amministratore | Inserisce la motivazione e conferma. |
+| 3 | RUP | Inserisce la motivazione e conferma. |
 | 4 | Sistema | Disattiva la ditta o il contratto, rimuove dal calendario le scadenze a corpo future del contratto e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Riattivazione.** Per una ditta o un contratto disattivati l'amministratore ne richiede la riattivazione; il sistema li rende di nuovo utilizzabili e rigenera le scadenze a corpo future.
+- **A1 – Riattivazione.** Per una ditta o un contratto disattivati il RUP ne richiede la riattivazione; il sistema li rende di nuovo utilizzabili e rigenera le scadenze a corpo future.
 - **A2 – Disattivazione di una ditta con contratti attivi.** Al passo 2, se la ditta ha contratti attivi, il sistema propone di disattivare anche i contratti.
 
 **Eccezioni**
@@ -3368,6 +3354,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 **Flussi alternativi**
 - **A1 – Dall'oggetto al registro.** Durante la consultazione di un oggetto (es. una zona) l'utente ne richiede la cronologia; il sistema mostra il registro già filtrato su quell'oggetto.
+- **A2 – Operazioni tecniche dell'amministratore.** Al passo 2 il registro comprende anche le operazioni svolte dall'amministratore con l'accesso tecnico al sistema, contrassegnate come tali, così da distinguerle dalle azioni operative di DEC e RUP.
 
 **Eccezioni**
 - **E1 – Errore di caricamento.** Il sistema mostra un messaggio di errore.
