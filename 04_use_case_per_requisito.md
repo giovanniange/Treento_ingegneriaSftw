@@ -292,7 +292,7 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 | UC-68 | Consultare la corrispondenza di un intervento | DEC, RUP | – | Leggere ordini, solleciti e risposte di un lavoro |
 | UC-69 | Associare manualmente una risposta a un intervento («extend» UC-67) | DEC | – | Collegare le risposte non riconosciute |
 | UC-70 | Aggiornare lo stato di un intervento | DEC | – | Registrare accettazione, inizio, conclusione |
-| UC-71 | Sollecitare una ditta | DEC | Posta elettronica istituzionale | Sollecitare un lavoro in ritardo o con esito negativo del controllo |
+| UC-71 | Sollecitare una ditta («extend» UC-68) | DEC | Posta elettronica istituzionale | Sollecitare un lavoro in ritardo o con esito negativo del controllo |
 
 ## RF-20 – Controlli sui lavori e penali
 
@@ -308,7 +308,7 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 | UC-74 | Registrare un controllo con esito positivo (specializza UC-73) | DEC | – | Chiudere il lavoro e aggiornare lo stato della zona |
 | UC-75 | Registrare un controllo con esito positivo con riserva (specializza UC-73) | DEC | – | Chiudere il lavoro annotando la riserva |
 | UC-76 | Registrare un controllo con esito negativo (specializza UC-73; «include» UC-71) | DEC | Posta elettronica istituzionale | Mantenere aperto il lavoro e sollecitare la ditta |
-| UC-77 | Registrare una penale | DEC | – | Documentare la penale per un lavoro non eseguito dopo il sollecito |
+| UC-77 | Registrare una penale («extend» UC-76) | DEC | – | Documentare la penale per un lavoro non eseguito dopo il sollecito |
 
 ## RF-21 – Dashboard lavori e indicatori
 
@@ -358,7 +358,7 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 
 **Obiettivi:**
 - Amministratore: adattare il sistema alle regole concordate con il Comune.
-- DEC: adeguare le scadenze delle lavorazioni a corpo concordate con la ditta.
+- DEC: spostare una scadenza di una lavorazione a corpo, solo quando il contratto lo consente.
 
 | ID | Use Case | Attore principale | Attori secondari | Obiettivo |
 |---|---|---|---|---|
@@ -556,7 +556,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 4 | Utente | Sceglie la funzionalità da utilizzare. |
 
 **Flussi alternativi**
-- **A1 – RUP.** Al passo 2, per il RUP il sistema rende disponibili le funzionalità operative in sola consultazione, senza possibilità di creare, modificare o inviare, e in più la consultazione delle richieste a lui rivolte e del registro delle azioni.
+- **A1 – RUP.** Al passo 2, per il RUP il sistema rende disponibili le funzionalità operative in sola consultazione, senza possibilità di creare, modificare o inviare; in più rende disponibili la decisione sulle richieste di variante o di nuovo affidamento, la gestione dell'anagrafica di ditte e contratti e la consultazione del registro delle azioni.
 - **A2 – Notifiche ad alta priorità in attesa.** Al passo 3, se sono presenti notifiche ad alta priorità non lette, il sistema le mette in evidenza in apertura.
 
 **Eccezioni**
@@ -584,7 +584,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 1 | Amministratore | Accede all'elenco degli account del personale. |
 | 2 | Sistema | Mostra l'elenco degli account con nome, cognome, email, ruolo, stato (attivo, disattivato, bloccato) e data dell'ultimo accesso. |
 | 3 | Amministratore | Seleziona un account. |
-| 4 | Sistema | Mostra il dettaglio dell'account con i comandi disponibili. |
+| 4 | Sistema | Mostra il dettaglio dell'account con le operazioni disponibili. |
 
 **Flussi alternativi**
 - **A1 – Ricerca e filtri.** Al passo 2 l'amministratore filtra per ruolo o stato o cerca per nome o email; il sistema aggiorna l'elenco.
@@ -659,7 +659,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 ---
 
 ## UC-09 – Disattivare o riattivare un account
-**Attore principale:** Amministratore · **Attori secondari:** – · **RF collegati:** RF-03, RF-26
+**Attore principale:** Amministratore · **Attori secondari:** Posta elettronica istituzionale · **RF collegati:** RF-03, RF-26
 
 | | |
 |---|---|
@@ -680,7 +680,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 **Flussi alternativi**
 - **A1 – Riattivazione.** Al passo 1, per un account disattivato o bloccato, l'amministratore ne richiede la riattivazione; il sistema riattiva l'account, gli assegna una nuova password temporanea e la invia all'utente.
-- **A2 – DEC di riferimento.** Al passo 2, se l'utente è indicato come DEC di riferimento di contratti attivi o ha disposto interventi aperti, il sistema lo segnala, affinché i riferimenti vengano aggiornati (UC-95).
+- **A2 – DEC di riferimento.** Al passo 2, se l'utente è indicato come DEC di riferimento di contratti attivi o ha disposto interventi aperti, il sistema lo segnala, affinché il RUP aggiorni il DEC di riferimento dei contratti (UC-95) e gli interventi vengano presi in carico da un altro DEC.
 
 **Eccezioni**
 - **E1 – Ultimo amministratore.** Se l'account è l'unico amministratore attivo, il sistema impedisce la disattivazione.
@@ -708,7 +708,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 1 | Amministratore | Richiede il caricamento delle fonti per la costruzione delle zone. |
 | 2 | Sistema | Acquisisce dal servizio cartografico le aree cartografate e gli elementi del censimento del verde pubblicati nella cartografia comunale, insieme alle basi cartografiche aperte (strade, piazze, toponimi). |
 | 3 | Sistema | Mostra i perimetri dei lotti già registrati con i contratti. |
-| 4 | Amministratore | Carica, se disponibili, i file esportati dal software gestionale con gli elementi e il loro storico. |
+| 4 | Amministratore | Carica, se utili, i file esportati dal software gestionale con gli elementi (es. giochi e alberi); il loro storico sarà importato dopo l'approvazione delle zone (UC-44). |
 | 5 | Sistema | Verifica il formato e il contenuto minimo di ciascun file. |
 | 6 | Sistema | Mostra un riepilogo delle fonti disponibili con numero di aree, numero di elementi per categoria e lotti coperti. |
 
@@ -742,7 +742,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 3 | Sistema | Raggruppa gli elementi puntuali non compresi in un'area (es. alberate) per prossimità e per appartenenza alla stessa via o piazza, creando ulteriori zone candidate. |
 | 4 | Sistema | Assegna ogni zona candidata al lotto in cui ricade; se una zona candidata attraversa il confine tra due lotti, la divide lungo il confine. |
 | 5 | Sistema | Propone per ogni zona un nome derivato dal toponimo della via, del parco o della piazza. |
-| 6 | Sistema | Assegna gli elementi del censimento alle zone secondo la regola a priorità (UC-20) e collega lo storico importato dal gestionale, se presente. |
+| 6 | Sistema | Assegna alle zone gli elementi del censimento e quelli caricati dal gestionale secondo la regola a priorità (UC-20). |
 | 7 | Sistema | Mostra il riepilogo della proposta (numero di zone per lotto, elementi assegnati, zone senza elementi) e la rende consultabile al DEC. |
 | 8 | Sistema | Notifica al DEC che la proposta è pronta per la validazione. |
 
@@ -774,7 +774,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 1 | DEC | Accede alle zone in attesa di validazione. |
 | 2 | Sistema | Mostra la mappa con i confini dei lotti e le zone proposte, distinte da quelle già approvate, e il relativo elenco. |
 | 3 | DEC | Seleziona una zona proposta. |
-| 4 | Sistema | Mostra perimetro, nome proposto, lotto, elementi assegnati o composizione sintetica, fonti da cui deriva e storico associato. |
+| 4 | Sistema | Mostra perimetro, nome proposto, lotto, elementi assegnati o composizione sintetica e fonti da cui deriva. |
 
 **Flussi alternativi**
 - **A1 – Filtro.** Al passo 2 il DEC filtra per lotto o mostra solo le zone con composizione sintetica o senza elementi; il sistema aggiorna mappa ed elenco.
@@ -805,7 +805,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | # | Attore | Azione |
 |---|---|---|
 | 1 | DEC | Seleziona una zona e ne richiede la modifica. |
-| 2 | Sistema | Mostra gli strumenti di modifica: unire, dividere, modificare perimetro, rinominare e classificare. |
+| 2 | Sistema | Presenta i tipi di modifica possibili: unire, dividere, modificare il perimetro, rinominare e classificare. |
 | 3 | DEC | Sceglie il tipo di modifica ed esegue l'operazione (vedi UC-14…UC-17). |
 | 4 | Sistema | Verifica che la zona risultante resti all'interno di un solo lotto e mostra gli effetti della modifica (elementi spostati, interventi, controlli e segnalazioni collegati). |
 | 5 | DEC | Conferma. |
@@ -1150,7 +1150,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 
 **Flussi alternativi**
 - **A1 – Controllo in corso.** Al passo 3, le zone con un intervento concluso in attesa di controllo mostrano anche l'indicatore di controllo in corso.
-- **A2 – Visualizzazione dei lotti.** Al passo 6 l'utente attiva la visualizzazione dei lotti; il sistema mostra i confini dei 7 lotti con il loro nome.
+- **A2 – Visualizzazione dei lotti.** Al passo 6 l'utente richiede di visualizzare i lotti; il sistema mostra i confini dei 7 lotti con il loro nome.
 
 **Eccezioni**
 - **E1 – Cartografia non disponibile.** Al passo 2, se il servizio cartografico non risponde, il sistema mostra un messaggio e propone l'elenco delle zone (UC-28).
@@ -1195,7 +1195,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | **Precondizioni** | La mappa è visualizzata (UC-24). |
 | **Postcondizioni** | Sono visualizzati gli elementi dell'area inquadrata con simboli per categoria. |
 | **Use Case inclusi** | – |
-| **Use Case estesi** | Visualizzare il dettaglio di un elemento. |
+| **Use Case estesi** | Visualizzare il dettaglio di un elemento; (estende UC-24). |
 
 **Flusso principale**
 
@@ -1223,7 +1223,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | **Precondizioni** | La mappa è visualizzata (UC-24). |
 | **Postcondizioni** | È visualizzata la scheda sintetica della zona. |
 | **Use Case inclusi** | – |
-| **Use Case estesi** | UC-29 Consultare la scheda completa di una zona. |
+| **Use Case estesi** | UC-29 Consultare la scheda completa di una zona; (estende UC-24). |
 
 **Flusso principale**
 
@@ -1296,7 +1296,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | 5 | Utente | Consulta le informazioni di interesse. |
 
 **Flussi alternativi**
-- **A1 – RUP.** Al passo 3, per il RUP i comandi decisionali non sono mostrati.
+- **A1 – RUP.** Al passo 3, per il RUP le decisioni sui consigli non sono disponibili.
 - **A2 – Nessun consiglio attivo.** Al passo 2 il sistema indica che per la zona non ci sono interventi consigliati.
 - **A3 – Stato grigio.** Al passo 2, se la zona è grigia, il sistema indica quali dati mancano o non sono aggiornati.
 
@@ -1314,7 +1314,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 ## UC-30 – Aggiornare lo stato delle zone
 **Attore principale:** DEC (beneficiario) · **Attori secondari:** Servizio meteorologico · **RF collegati:** RF-09, RF-22, RF-23
 
-L'aggiornamento è avviato dal sistema con la periodicità configurata o al verificarsi di un evento rilevante (acquisizione di segnalazioni, cambio di stato di un intervento, registrazione di un'anomalia, approvazione o modifica di una zona); il DEC è l'attore che beneficia del risultato.
+L'aggiornamento è avviato dal sistema con la periodicità configurata o al verificarsi di un evento rilevante (acquisizione di segnalazioni, cambio di stato di un intervento, registrazione di un controllo o di un'anomalia, scadenza di una lavorazione a corpo, approvazione o modifica di una zona); il DEC è l'attore che beneficia del risultato.
 
 | | |
 |---|---|
@@ -1385,7 +1385,7 @@ L'aggiornamento è avviato dal sistema con la periodicità configurata o al veri
 | **Precondizioni** | L'utente sta consultando la scheda di una zona (UC-29). |
 | **Postcondizioni** | È visualizzata la sequenza degli stati della zona nel periodo scelto. |
 | **Use Case inclusi** | – |
-| **Use Case estesi** | Filtrare per periodo. |
+| **Use Case estesi** | Filtrare per periodo; (estende UC-29). |
 
 **Flusso principale**
 
@@ -1422,7 +1422,7 @@ L'aggiornamento è avviato dal sistema con la periodicità configurata o al veri
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Utente | Apre la scheda di una zona. |
-| 2 | Sistema | Recupera i consigli attivi della zona; se non sono aggiornati, li rigenera sulla base di meteo dei mesi precedenti, ultimi interventi, segnalazioni, tipologia e composizione della zona. |
+| 2 | Sistema | Recupera i consigli attivi della zona; se non sono aggiornati, li rigenera sulla base di meteo dei mesi precedenti, ultimi interventi e controlli, lavorazioni previste dal contratto, segnalazioni, tipologia e composizione della zona. |
 | 3 | Sistema | Mostra per ogni consiglio: lavori da eseguire, data entro cui eseguirli, livello di gravità, collocazione contrattuale (lavorazione a corpo prevista, lavorazione a misura, lavoro non previsto dal contratto) e una motivazione breve in linguaggio comune. |
 | 4 | Utente | Seleziona un consiglio per leggerne la motivazione completa (UC-34) o, se DEC, per decidere (UC-35). |
 
@@ -1630,7 +1630,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Utente | Accede allo storico degli interventi. |
-| 2 | Sistema | Mostra gli interventi più recenti e i filtri: zona, ditta, periodo, tipologia di lavoro, stato. |
+| 2 | Sistema | Mostra gli interventi più recenti e i criteri di ricerca: zona, lotto, ditta, contratto, periodo, tipologia di lavoro, stato. |
 | 3 | Utente | Imposta uno o più filtri e avvia la ricerca. |
 | 4 | Sistema | Mostra gli interventi corrispondenti con zona, lotto, tipo, contratto e modalità (a corpo, a misura, non previsto), ditta, date, costo preventivato e finale quando applicabile, stato. |
 | 5 | Sistema | Mostra i totali di spesa (preventivata e finale) dei risultati. |
@@ -1677,7 +1677,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 
 | | |
 |---|---|
-| **Obiettivo** | Ottenere i risultati di una ricerca in forma tabellare o come documento, per esempio per un riepilogo alla dirigenza. |
+| **Obiettivo** | Ottenere i risultati di una ricerca in forma tabellare o come documento, per esempio per un riepilogo destinato al RUP o per la rendicontazione dei contratti. |
 | **Precondizioni** | È visualizzato l'elenco dei risultati di una ricerca (UC-40). |
 | **Postcondizioni** | L'utente dispone di un file con gli interventi selezionati e i totali; l'esportazione è registrata. |
 | **Use Case inclusi** | – |
@@ -1738,7 +1738,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 |---|---|
 | **Obiettivo** | Portare nel sistema i lavori e i controlli già registrati nel gestionale del Comune, se utili, associati a zone ed elementi. |
 | **Precondizioni** | L'amministratore è autenticato; le zone sono state approvate (almeno in parte); è disponibile il file esportato dal software gestionale con lo storico di controlli e interventi (es. giochi e alberi) ed è stato valutato utile alla gestione delle zone (CLAR-06, CLAR-10). |
-| **Postcondizioni** | I lavori importati sono presenti nello storico e associati alle zone; i record non associabili sono in attesa di correzione; lo stato delle zone è ricalcolato; l'importazione è registrata. |
+| **Postcondizioni** | I lavori e i controlli importati sono presenti nello storico e associati alle zone e, quando possibile, agli elementi; i record non associabili sono in attesa di correzione; lo stato delle zone è ricalcolato; l'importazione è registrata. |
 | **Use Case inclusi** | Verificare il formato del file; Normalizzare i record; Associare i record a zone ed elementi; UC-30 Aggiornare lo stato delle zone. |
 | **Use Case estesi** | UC-45 Correggere i record non associati. |
 
@@ -1800,7 +1800,7 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 ## UC-46 – Acquisire le segnalazioni
 **Attore principale:** DEC (beneficiario) · **Attori secondari:** Portale segnalazioni · **RF collegati:** RF-14, RF-15
 
-L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente ogni 2 giorni, massimo 7 – assunzione del team, CLAR-04); il DEC è l'attore che ne beneficia.
+L'acquisizione è avviata dal sistema ogni 2 giorni, come confermato dal Comune (CLAR-04); il periodo resta configurabile fino a un massimo di 7 giorni. Il DEC è l'attore che ne beneficia.
 
 | | |
 |---|---|
@@ -1888,7 +1888,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 | 6 | Sistema | Mostra testo, fotografia, posizione sulla mappa, data, classificazione, segnalazioni dello stesso gruppo ed eventuali interventi collegati. |
 
 **Flussi alternativi**
-- **A1 – RUP.** Al passo 6, per il RUP non sono mostrati i comandi di gestione.
+- **A1 – RUP.** Al passo 6, per il RUP le operazioni di gestione delle segnalazioni non sono disponibili.
 - **A2 – Nessun dato del segnalante.** Al passo 6 il sistema non mostra dati del segnalante, perché non vengono acquisiti (RF-14, RNF-09); per contattarlo il DEC utilizza il portale delle segnalazioni del Comune.
 
 **Eccezioni**
@@ -1988,7 +1988,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 |---|---|
 | **Obiettivo** | Associare la segnalazione al lavoro o alla lavorazione a corpo che la risolve. |
 | **Precondizioni** | Il DEC è autenticato ed è visualizzata una segnalazione non chiusa. |
-| **Postcondizioni** | La segnalazione (o il suo gruppo) è «collegata a un intervento»; al controllo positivo dell'intervento potrà essere chiusa. |
+| **Postcondizioni** | La segnalazione (o il suo gruppo) è «collegata a un intervento», anche quando il lavoro è una lavorazione a corpo; al controllo positivo del lavoro potrà essere chiusa. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | UC-56 Creare un intervento manualmente. |
 
@@ -1998,7 +1998,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 |---|---|---|
 | 1 | DEC | Richiede di collegare la segnalazione a un lavoro. |
 | 2 | Sistema | Mostra gli interventi aperti o programmati e le lavorazioni a corpo previste sulla stessa zona, a partire da quelli dello stesso tipo. |
-| 3 | DEC | Seleziona l'intervento e conferma. |
+| 3 | DEC | Seleziona l'intervento o la lavorazione a corpo e conferma. |
 | 4 | Sistema | Collega la segnalazione, aggiorna lo stato e registra l'operazione. |
 
 **Flussi alternativi**
@@ -2070,7 +2070,7 @@ L'acquisizione è avviata dal sistema con il periodo configurato (inizialmente o
 
 # 4. Descrizione testuale degli Use Case – Parte 3 (RF-16 … RF-20)
 
-Stati di un intervento (RF-19): da ordinare · in attesa di decisione del RUP (solo lavori non previsti dal contratto) · ordine inviato · accettato dalla ditta · in corso · concluso in attesa di controllo · chiuso. Un intervento o una lavorazione a corpo che supera la scadenza senza risultare eseguito è inoltre contrassegnato come «in ritardo».
+Stati di un intervento (RF-19): da ordinare · in attesa di decisione del RUP (solo lavori non previsti dal contratto) · ordine inviato · accettato dalla ditta · in corso · concluso in attesa di controllo · chiuso · annullato (solo prima dell'invio dell'ordine). Un intervento o una lavorazione a corpo che supera la scadenza senza risultare eseguito è inoltre contrassegnato come «in ritardo».
 
 ---
 
@@ -2268,7 +2268,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 |---|---|
 | **Obiettivo** | Bloccare l'affidamento di un lavoro non previsto dal contratto indicandone il motivo. |
 | **Precondizioni** | Il RUP sta consultando una richiesta in attesa di decisione (UC-59). |
-| **Postcondizioni** | La richiesta è respinta con motivazione; l'intervento non può essere ordinato e torna «da ordinare» con l'indicazione del rifiuto; il DEC è notificato; l'operazione è registrata. |
+| **Postcondizioni** | La richiesta è respinta con motivazione; l'intervento resta non ordinabile, con l'indicazione del rifiuto, finché il DEC non inoltra una nuova richiesta o non lo annulla; il DEC è notificato; l'operazione è registrata. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | – |
 
@@ -2282,7 +2282,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 | 4 | Sistema | Registra la decisione, aggiorna l'intervento e notifica il DEC con la motivazione. |
 
 **Flussi alternativi**
-- **A1 – Seguito del rifiuto.** Dopo la notifica, il DEC può modificare e inoltrare nuovamente la richiesta (UC-58 A1) oppure annullare l'intervento indicandone il motivo.
+- **A1 – Seguito del rifiuto.** Dopo la notifica, il DEC può modificare e inoltrare nuovamente la richiesta (UC-58 A1) oppure annullare l'intervento indicandone il motivo (UC-70 A3).
 
 **Eccezioni**
 - **E1 – Motivazione mancante.** Al passo 3 il sistema richiede la motivazione e non procede.
@@ -2360,7 +2360,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 | **Precondizioni** | È in corso la preparazione di un ordine (UC-63). |
 | **Postcondizioni** | Contratto, voce di lavorazione, ditta e indirizzo di contatto sono associati all'ordine. |
 | **Use Case inclusi** | – |
-| **Use Case estesi** | Consultare il dettaglio di un contratto (UC-93). |
+| **Use Case estesi** | UC-93 Consultare ditte e contratti. |
 
 **Flusso principale**
 
@@ -2532,7 +2532,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 | | |
 |---|---|
 | **Obiettivo** | Registrare l'avanzamento comunicato dalla ditta (accettazione, inizio, conclusione). |
-| **Precondizioni** | Il DEC è autenticato; l'intervento è almeno nello stato «ordine inviato». |
+| **Precondizioni** | Il DEC è autenticato; l'intervento non è chiuso né annullato (per l'avanzamento, almeno nello stato «ordine inviato»). |
 | **Postcondizioni** | L'intervento è nel nuovo stato con data e riferimento alla comunicazione; dashboard e calendario sono aggiornati; se concluso, l'intervento è «concluso in attesa di controllo». |
 | **Use Case inclusi** | Verificare la transizione di stato. |
 | **Use Case estesi** | – |
@@ -2550,6 +2550,7 @@ Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgo
 **Flussi alternativi**
 - **A1 – Rifiuto della ditta.** Al passo 3, se la ditta ha rifiutato l'ordine, il DEC lo indica; l'intervento torna «da ordinare» e il DEC valuta come procedere (es. richiesta al RUP).
 - **A2 – Aggiornamento di date e costi.** Al passo 3 il DEC aggiorna anche le date effettive di inizio e fine e, per le lavorazioni a misura, il costo comunicato dalla ditta.
+- **A3 – Annullamento.** Per un intervento non ancora ordinato (stato «da ordinare» o con richiesta al RUP respinta), il DEC ne richiede l'annullamento indicandone il motivo; il sistema lo porta nello stato «annullato», scollega le segnalazioni, che tornano «presa in carico», e registra l'operazione.
 
 **Eccezioni**
 - **E1 – Transizione non ammessa.** Al passo 4, se lo stato scelto non è ammesso dallo stato corrente, il sistema lo segnala e non aggiorna l'intervento.
@@ -2786,7 +2787,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Utente | Accede alla dashboard dei lavori. |
-| 2 | Sistema | Mostra l'elenco degli interventi con zona, lotto, tipo, contratto, ditta, date, costo quando applicabile e stato (da ordinare, in attesa di decisione del RUP, ordine inviato, accettato dalla ditta, in corso, concluso in attesa di controllo, chiuso). |
+| 2 | Sistema | Mostra l'elenco degli interventi con zona, lotto, tipo, contratto, ditta, date, costo quando applicabile e stato (da ordinare, in attesa di decisione del RUP, ordine inviato, accettato dalla ditta, in corso, concluso in attesa di controllo, chiuso, annullato). |
 | 3 | Sistema | Mostra separatamente le lavorazioni a corpo previste dai contratti in scadenza o scadute e non risultate eseguite. |
 | 4 | Sistema | Mette in evidenza, in cima e con apposito simbolo, i lavori in ritardo, quelli in attesa di controllo e quelli con controllo negativo e sollecito in corso. |
 | 5 | Sistema | Mostra un riepilogo con il numero di lavori per stato e per lotto. |
@@ -2794,7 +2795,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 
 **Flussi alternativi**
 - **A1 – Azioni dalla dashboard.** Al passo 6 il DEC decide di sollecitare la ditta per un lavoro in ritardo (UC-71) o di registrare un controllo su un lavoro da controllare (UC-73).
-- **A2 – RUP.** Per il RUP i comandi operativi non sono mostrati; sono invece evidenziate le richieste in attesa della sua decisione (UC-59).
+- **A2 – RUP.** Per il RUP le operazioni sui lavori non sono disponibili; sono invece evidenziate le richieste in attesa della sua decisione (UC-59).
 
 **Eccezioni**
 - **E1 – Nessun lavoro.** Al passo 2 il sistema mostra un messaggio informativo.
@@ -3109,7 +3110,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Amministratore | Richiede la configurazione delle tipologie e delle manutenzioni attese. |
-| 2 | Sistema | Mostra le tipologie di zona e di elemento con, per ciascun tipo di lavoro, frequenza attesa e finestra stagionale (es. spegnimento fontane: dal … al …). |
+| 2 | Sistema | Mostra le tipologie di zona e di elemento con, per ciascun tipo di lavoro, frequenza attesa e finestra stagionale (es. ispezione periodica delle aree giochi non coperte da contratto). |
 | 3 | Amministratore | Aggiunge una tipologia o modifica frequenze e finestre e conferma. |
 | 4 | Sistema | Verifica i dati, salva, rigenera le scadenze attese, ricalcola lo stato delle zone interessate e registra la modifica. |
 
