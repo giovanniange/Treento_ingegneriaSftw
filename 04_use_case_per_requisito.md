@@ -55,14 +55,14 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 **Attori:** Amministratore (principale); Posta elettronica istituzionale (secondario).
 
 **Obiettivi:**
-- Amministratore: dare accesso a un nuovo membro del personale; mantenere aggiornati dati e ruoli; togliere o restituire l'accesso.
+- Amministratore: dare accesso a un nuovo membro del personale; mantenere aggiornati i dati degli account (il ruolo non è modificabile); togliere, restituire o sbloccare l'accesso.
 
 | ID | Use Case | Attore principale | Attori secondari | Obiettivo |
 |---|---|---|---|---|
 | UC-06 | Consultare gli account del personale | Amministratore | – | Avere l'elenco degli utenti con ruolo e stato |
 | UC-07 | Creare un account | Amministratore | Posta elettronica istituzionale | Abilitare un nuovo utente con un ruolo |
-| UC-08 | Modificare un account | Amministratore | Posta elettronica istituzionale | Aggiornare dati o ruolo di un utente |
-| UC-09 | Disattivare o riattivare un account | Amministratore | Posta elettronica istituzionale | Togliere o restituire l'accesso mantenendo lo storico |
+| UC-08 | Modificare un account | Amministratore | Posta elettronica istituzionale | Aggiornare i dati di un utente (il ruolo non è modificabile) |
+| UC-09 | Disattivare o riattivare un account | Amministratore | Posta elettronica istituzionale | Togliere, restituire o sbloccare l'accesso mantenendo lo storico |
 
 ## RF-04 – Costruzione iniziale delle zone
 
@@ -363,9 +363,9 @@ Nota: RF-02 è un requisito trasversale; i permessi sono realizzati dall'insieme
 | ID | Use Case | Attore principale | Attori secondari | Obiettivo |
 |---|---|---|---|---|
 | UC-88 | Configurare il calcolo dello stato delle zone | Amministratore | – | Impostare pesi, soglie e limite dei dati non aggiornati |
-| UC-89 | Configurare tipologie, frequenze e finestre stagionali | Amministratore | – | Definire le manutenzioni attese in assenza di tempistiche contrattuali |
+| UC-89 | Configurare tipologie, frequenze e finestre stagionali | Amministratore | – | Definire le manutenzioni attese in assenza di tempistiche contrattuali e la tolleranza di assegnazione degli elementi |
 | UC-90 | Configurare i modelli di ordine | Amministratore | – | Definire campi e allegati degli ordini per tipologia di lavoro |
-| UC-91 | Configurare acquisizione segnalazioni e notifiche | Amministratore | Portale segnalazioni | Impostare periodo, intervallo di prevalenza, livelli di notifica |
+| UC-91 | Configurare acquisizione segnalazioni e notifiche | Amministratore | Portale segnalazioni | Impostare periodo, intervallo di prevalenza, livelli di notifica, preavviso delle scadenze e soglia di ritardo |
 | UC-92 | Spostare la scadenza di una lavorazione a corpo | DEC | – | Modificare una scadenza, solo se il contratto lo consente ed entro il margine previsto, con motivazione |
 
 ## RF-25 – Anagrafica delle ditte e dei contratti
@@ -434,8 +434,9 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 **Eccezioni**
 - **E1 – Credenziali errate.** Al passo 4, se nome utente o password non sono corretti, il sistema mostra un messaggio di errore generico (senza indicare quale dato è errato), registra il tentativo fallito e torna al passo 2.
-- **E2 – Account bloccato per troppi tentativi.** Al passo 4, se si raggiunge il numero massimo di tentativi consecutivi falliti (RNF-07), il sistema blocca temporaneamente l'account e informa l'utente. Lo Use Case termina.
+- **E2 – Account bloccato per troppi tentativi.** Al passo 4, se si raggiunge il numero massimo di tentativi consecutivi falliti (RNF-07), il sistema blocca l'account per 30 minuti (RNF-07) e informa l'utente; trascorso questo tempo l'account torna utilizzabile automaticamente, oppure può essere sbloccato prima dall'amministratore (UC-09). Lo Use Case termina.
 - **E3 – Account disattivato.** Al passo 5, se l'account è disattivato, il sistema nega l'accesso e informa l'utente di rivolgersi all'amministratore. Lo Use Case termina.
+- **E4 – Account bloccato.** Al passo 5, se l'account è ancora bloccato per tentativi falliti, il sistema nega l'accesso e indica che potrà riprovare allo scadere del blocco. Lo Use Case termina.
 
 ---
 
@@ -466,6 +467,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 **Eccezioni**
 - **E1 – Password non conforme.** Al passo 3, se la password non rispetta i requisiti o le due password non coincidono, il sistema indica il motivo e torna al passo 2.
 - **E2 – Errore di salvataggio.** Al passo 4, se il sistema non riesce a salvare la password, mostra un messaggio di errore e la password temporanea resta valida.
+- **E3 – Password temporanea scaduta.** Al passo 1, se sono trascorse più di 72 ore dall'invio della password temporanea (RNF-07), il sistema non consente l'accesso e invita l'utente a chiedere all'amministratore una nuova password temporanea (UC-08 A1). Lo Use Case termina.
 
 ---
 
@@ -487,7 +489,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 1 | Utente | Dichiara di aver dimenticato la password. |
 | 2 | Sistema | Chiede l'indirizzo email associato all'account. |
 | 3 | Utente | Inserisce l'indirizzo email e conferma. |
-| 4 | Sistema | Se l'indirizzo corrisponde a un account attivo, invia tramite la posta elettronica istituzionale un collegamento di ripristino con validità limitata. |
+| 4 | Sistema | Se l'indirizzo corrisponde a un account attivo, invia tramite la posta elettronica istituzionale un collegamento di ripristino valido 10 minuti (RNF-07). |
 | 5 | Sistema | Mostra un messaggio che conferma l'invio, senza rivelare se l'indirizzo è registrato. |
 | 6 | Utente | Apre il collegamento ricevuto. |
 | 7 | Sistema | Richiede la nuova password. |
@@ -601,7 +603,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | | |
 |---|---|
 | **Obiettivo** | Abilitare un nuovo membro del personale all'uso del sistema con un ruolo. |
-| **Precondizioni** | L'amministratore è autenticato; la persona non possiede già un account. |
+| **Precondizioni** | L'amministratore è autenticato; la persona non possiede già un account attivo. |
 | **Postcondizioni** | L'account è creato e attivo con il ruolo assegnato; all'indirizzo email è stata inviata la password temporanea; l'operazione è registrata. |
 | **Use Case inclusi** | Verificare l'unicità dell'email; Generare e inviare la password temporanea. |
 | **Use Case estesi** | – |
@@ -613,8 +615,8 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 1 | Amministratore | Richiede la creazione di un nuovo account. |
 | 2 | Sistema | Richiede nome, cognome, email istituzionale e ruolo (DEC, RUP, Amministratore). |
 | 3 | Amministratore | Compila i campi e conferma. |
-| 4 | Sistema | Verifica che i campi obbligatori siano compilati e che l'email non sia già associata a un altro account. |
-| 5 | Sistema | Crea l'account, genera una password temporanea e la invia all'indirizzo indicato tramite la posta elettronica istituzionale. |
+| 4 | Sistema | Verifica che i campi obbligatori siano compilati e che l'email non sia già associata a un altro account attivo. |
+| 5 | Sistema | Crea l'account, genera una password temporanea valida 72 ore (RNF-07) e la invia all'indirizzo indicato tramite la posta elettronica istituzionale. |
 | 6 | Sistema | Registra l'operazione e conferma la creazione mostrando l'account nell'elenco. |
 
 **Flussi alternativi**
@@ -622,7 +624,7 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 **Eccezioni**
 - **E1 – Campi mancanti o non validi.** Al passo 4 il sistema evidenzia i campi da correggere e torna al passo 3.
-- **E2 – Email già registrata.** Al passo 4 il sistema segnala che esiste già un account con quell'email e non lo crea.
+- **E2 – Email già registrata.** Al passo 4 il sistema segnala che esiste già un account attivo con quell'email e non lo crea; l'email di un account disattivato può invece essere usata per un nuovo account (RF-03).
 - **E3 – Invio della password non riuscito.** Al passo 5, se l'email non può essere inviata, l'account viene creato ma il sistema lo segnala e consente di ripetere l'invio dal dettaglio dell'account.
 
 ---
@@ -632,9 +634,9 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | | |
 |---|---|
-| **Obiettivo** | Aggiornare i dati o il ruolo di un utente. |
+| **Obiettivo** | Aggiornare i dati di un utente (nome, cognome, email); il ruolo non è modificabile (RF-03). |
 | **Precondizioni** | L'amministratore è autenticato e ha selezionato un account (UC-06). |
-| **Postcondizioni** | I dati dell'account sono aggiornati; un cambio di ruolo ha effetto dal successivo accesso dell'utente; l'operazione è registrata con i valori precedenti. |
+| **Postcondizioni** | I dati dell'account sono aggiornati; l'operazione è registrata con i valori precedenti. |
 | **Use Case inclusi** | Verificare l'unicità dell'email. |
 | **Use Case estesi** | Reimpostare la password temporanea. |
 
@@ -643,17 +645,17 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Amministratore | Richiede la modifica dell'account selezionato. |
-| 2 | Sistema | Mostra i dati modificabili (nome, cognome, email, ruolo). |
+| 2 | Sistema | Mostra i dati modificabili (nome, cognome, email); il ruolo è visibile ma non modificabile. |
 | 3 | Amministratore | Modifica i dati e conferma. |
-| 4 | Sistema | Verifica i dati e l'unicità dell'email. |
+| 4 | Sistema | Verifica i dati e che l'email non sia associata a un altro account attivo. |
 | 5 | Sistema | Salva le modifiche, registra l'operazione e conferma. |
 
 **Flussi alternativi**
-- **A1 – Reimpostazione della password.** Al passo 1 l'amministratore richiede la reimpostazione della password; il sistema genera una nuova password temporanea, la invia all'utente e invalida quella precedente.
-- **A2 – Modifica del proprio account.** Se l'amministratore tenta di togliere a sé stesso il ruolo di amministratore ed è l'unico amministratore attivo, il sistema impedisce l'operazione e lo segnala.
+- **A1 – Reimpostazione della password.** Al passo 1 l'amministratore richiede la reimpostazione della password; il sistema genera una nuova password temporanea valida 72 ore (RNF-07), la invia all'utente e invalida quella precedente.
+- **A2 – Cambio di ruolo.** Se a una persona deve essere assegnato un ruolo diverso, il sistema indica che il ruolo non è modificabile: l'amministratore disattiva l'account (UC-09) e ne crea uno nuovo con il nuovo ruolo (UC-07), anche con lo stesso indirizzo email (CLAR-11).
 
 **Eccezioni**
-- **E1 – Dati non validi o email già in uso.** Al passo 4 il sistema evidenzia l'errore e torna al passo 3.
+- **E1 – Dati non validi o email già in uso da un altro account attivo.** Al passo 4 il sistema evidenzia l'errore e torna al passo 3.
 - **E2 – Errore di salvataggio.** Al passo 5 il sistema mostra un messaggio di errore; i dati restano invariati.
 
 ---
@@ -663,9 +665,9 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 
 | | |
 |---|---|
-| **Obiettivo** | Togliere o restituire l'accesso a un utente mantenendo la storia delle sue azioni. |
+| **Obiettivo** | Togliere, restituire o sbloccare l'accesso a un utente mantenendo la storia delle sue azioni. |
 | **Precondizioni** | L'amministratore è autenticato e ha selezionato un account (UC-06). |
-| **Postcondizioni** | L'account è disattivato (l'utente non può più accedere e le sessioni aperte sono chiuse) o riattivato; le azioni registrate in precedenza restano consultabili; l'operazione è registrata. |
+| **Postcondizioni** | L'account è disattivato (l'utente non può più accedere e le sessioni aperte sono chiuse), riattivato o sbloccato; le azioni registrate in precedenza restano consultabili; l'operazione è registrata. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | – |
 
@@ -679,12 +681,14 @@ Convenzioni: nel flusso principale «Sistema» indica Treento. I flussi alternat
 | 4 | Sistema | Disattiva l'account, chiude le eventuali sessioni aperte, registra l'operazione e conferma. |
 
 **Flussi alternativi**
-- **A1 – Riattivazione.** Al passo 1, per un account disattivato o bloccato, l'amministratore ne richiede la riattivazione; il sistema riattiva l'account, gli assegna una nuova password temporanea e la invia all'utente.
+- **A1 – Riattivazione.** Al passo 1, per un account disattivato, l'amministratore ne richiede la riattivazione; il sistema verifica che l'email non sia nel frattempo associata a un altro account attivo, riattiva l'account, gli assegna una nuova password temporanea valida 72 ore e la invia all'utente.
 - **A2 – DEC di riferimento.** Al passo 2, se l'utente è indicato come DEC di riferimento di contratti attivi o ha disposto interventi aperti, il sistema lo segnala, affinché il RUP aggiorni il DEC di riferimento dei contratti (UC-95) e gli interventi vengano presi in carico da un altro DEC.
+- **A3 – Sblocco anticipato.** Al passo 1, per un account bloccato dopo troppi tentativi di accesso falliti, l'amministratore ne richiede lo sblocco; il sistema sblocca l'account prima che siano trascorsi i 30 minuti (RNF-07) e registra l'operazione.
 
 **Eccezioni**
 - **E1 – Ultimo amministratore.** Se l'account è l'unico amministratore attivo, il sistema impedisce la disattivazione.
 - **E2 – Errore di salvataggio.** Al passo 4 il sistema mostra un messaggio di errore e lo stato dell'account resta invariato.
+- **E3 – Email già in uso.** Nell'A1, se l'email dell'account è associata a un altro account attivo, il sistema non riattiva l'account e lo segnala.
 
 ---
 
@@ -889,7 +893,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 |---|---|
 | **Obiettivo** | Spostare un confine per far coincidere la zona con l'area effettivamente gestita, senza uscire dal lotto. |
 | **Precondizioni** | Quelle di UC-13. |
-| **Postcondizioni** | Il perimetro è aggiornato e interno al lotto; gli elementi entrati o usciti dal perimetro sono riassegnati; le zone confinanti interessate sono aggiornate. |
+| **Postcondizioni** | Il perimetro è aggiornato e interno al lotto; gli elementi entrati o usciti dal perimetro sono riassegnati; le zone confinanti interessate sono aggiornate; nessuna area appartiene a due zone. |
 | **Use Case inclusi** | Quelli di UC-13. |
 | **Use Case estesi** | – |
 
@@ -900,16 +904,16 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | 1 | DEC | Seleziona una zona e ne richiede la modifica del perimetro. |
 | 2 | Sistema | Mostra il perimetro con i punti modificabili e il confine del lotto. |
 | 3 | DEC | Sposta, aggiunge o rimuove punti del perimetro. |
-| 4 | Sistema | Verifica che il perimetro resti nel lotto e mostra gli elementi che cambierebbero zona. |
+| 4 | Sistema | Verifica che il perimetro resti nel lotto, individua le eventuali sovrapposizioni con zone vicine e mostra gli elementi che cambierebbero zona. |
 | 5 | DEC | Conferma. |
 | 6 | Sistema | Salva il nuovo perimetro, riassegna gli elementi (UC-20) e registra l'operazione. |
 
 **Flussi alternativi**
-- **A1 – Confine condiviso.** Al passo 4, se la modifica interessa una zona confinante, il sistema propone di aggiornare anche il suo perimetro in modo coerente.
+- **A1 – Sovrapposizione con una zona vicina.** Al passo 4, se il nuovo perimetro si sovrappone a una zona vicina, il sistema mostra la parte sovrapposta e propone di toglierla alla zona vicina, riassegnando gli elementi interessati (UC-20); se il DEC accetta, al passo 6 il sistema aggiorna anche il perimetro della zona vicina.
 
 **Eccezioni**
 - **E1 – Perimetro fuori dal lotto.** Al passo 4, se il nuovo perimetro supera il confine del lotto, il sistema lo segnala e torna al passo 3.
-- **E2 – Sovrapposizione.** Al passo 4, se il nuovo perimetro si sovrappone a un'altra zona senza aggiornarla, il sistema lo segnala e torna al passo 3.
+- **E2 – Sovrapposizione non risolta.** Al passo 5, se il DEC non accetta di ridurre la zona vicina, la modifica non viene salvata, perché nessuna area può appartenere a due zone, e il sistema torna al passo 3.
 
 ---
 
@@ -1028,7 +1032,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | 3 | Sistema | Restituisce zona e criterio allo Use Case chiamante. |
 
 **Flussi alternativi**
-- **A1 – Elemento sul confine o entro la tolleranza.** Al passo 2, se l'elemento è sul confine di più zone o entro la tolleranza, il sistema sceglie la zona con cui condivide il nome della via o del parco oppure il lotto di appartenenza (criterio 2).
+- **A1 – Elemento sul confine o entro la tolleranza.** Al passo 2, se l'elemento è sul confine di più zone o entro la tolleranza configurata (inizialmente 2 metri, RF-24), il sistema sceglie la zona con cui condivide il nome della via o del parco oppure il lotto di appartenenza (criterio 2).
 - **A2 – Criterio 2 non decisivo.** Se A1 non individua una sola zona, il sistema sceglie la zona che nelle vicinanze contiene più elementi simili per tipologia e specie (criterio 3).
 - **A3 – Parità.** Se anche A2 non individua una sola zona, il sistema sceglie la zona con il centro geometrico più vicino (criterio 4).
 
@@ -1165,7 +1169,7 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 |---|---|
 | **Obiettivo** | Restringere la mappa alle zone e agli elementi di interesse. |
 | **Precondizioni** | La mappa è visualizzata (UC-24). |
-| **Postcondizioni** | La mappa mostra solo zone ed elementi che soddisfano i filtri; i filtri attivi sono indicati. |
+| **Postcondizioni** | La mappa mostra solo zone ed elementi che soddisfano i filtri, compresi gli elementi in emergenza; i filtri attivi sono indicati. |
 | **Use Case inclusi** | – |
 | **Use Case estesi** | – (estende UC-24). |
 
@@ -1176,10 +1180,10 @@ Use Case generale, specializzato da UC-14, UC-15, UC-16 e UC-17, che ne ereditan
 | 1 | Utente | Richiede di filtrare la mappa. |
 | 2 | Sistema | Propone i criteri di filtro: stato, lotto, quartiere, tipo di elemento, tipo di lavoro in corso. |
 | 3 | Utente | Seleziona uno o più valori. |
-| 4 | Sistema | Aggiorna la mappa mostrando solo zone ed elementi corrispondenti e indica i filtri attivi. |
+| 4 | Sistema | Aggiorna la mappa mostrando solo zone ed elementi corrispondenti, compresi gli elementi in emergenza (RF-07), e indica i filtri attivi. |
 
 **Flussi alternativi**
-- **A1 – Rimozione dei filtri.** L'utente rimuove i filtri; il sistema torna a mostrare tutte le zone.
+- **A1 – Rimozione dei filtri.** L'utente rimuove i filtri; il sistema torna a mostrare tutte le zone e tutti gli elementi in emergenza.
 
 **Eccezioni**
 - **E1 – Nessun risultato.** Al passo 4, se nessuna zona corrisponde, il sistema mostra un messaggio e propone di modificare i filtri.
@@ -1337,11 +1341,12 @@ L'aggiornamento è avviato dal sistema con la periodicità configurata o al veri
 | 7 | Sistema | Aggiorna mappa, elenco delle zone e dashboard; notifica al DEC le zone passate al rosso (UC-85). |
 
 **Flussi alternativi**
-- **A1 – Dati insufficienti.** Al passo 5, se i dati della zona sono insufficienti o non aggiornati oltre il limite configurato, il sistema assegna lo stato grigio indicando i dati mancanti.
+- **A1 – Dati insufficienti.** Al passo 5, se i dati della zona sono insufficienti o non aggiornati oltre il limite configurato, il sistema assegna lo stato grigio indicando i dati mancanti; se i dati ci sono ma non sono aggiornati, il DEC può chiedere di usarli comunque (A6).
 - **A2 – Controllo in corso.** Al passo 5, se nella zona c'è un intervento concluso in attesa di controllo, il sistema mantiene lo stato precedente con l'indicatore di controllo in corso.
 - **A3 – Programmazione prevale.** Al passo 4, le segnalazioni collegate a un intervento programmato o a una lavorazione a corpo prevista entro l'intervallo configurato non concorrono al peggioramento dello stato (RF-15).
 - **A4 – Emergenze.** Le emergenze su singoli elementi non modificano lo stato della zona (RF-15); restano evidenziate in mappa.
 - **A5 – Aggiornamento richiesto manualmente.** Il DEC richiede il ricalcolo dalla scheda di una zona; il sistema esegue i passi 2–7 per quella zona.
+- **A6 – Uso dei dati non aggiornati.** Per una zona grigia perché i dati non sono aggiornati oltre il limite configurato (inizialmente 12 mesi), il DEC chiede di calcolarne comunque lo stato; il sistema esegue i passi 3–7 con gli ultimi dati disponibili e indica che lo stato si basa su dati non aggiornati.
 
 **Eccezioni**
 - **E1 – Servizio meteorologico non disponibile.** Al passo 2 il sistema usa gli ultimi dati meteo disponibili, segnala nella motivazione che non sono aggiornati e registra l'anomalia; se i dati superano il limite di aggiornamento, il fattore meteo viene escluso e segnalato.
@@ -1719,13 +1724,13 @@ Use Case generale, specializzato da UC-36, UC-37 e UC-38.
 | 1 | DEC | Richiede di allegare un documento o una fotografia all'intervento. |
 | 2 | Sistema | Chiede il tipo di allegato (preventivo, fattura, foto prima, foto dopo, altro documento) e il file. |
 | 3 | DEC | Seleziona tipo e file e conferma. |
-| 4 | Sistema | Verifica il tipo e la dimensione del file, lo associa all'intervento e registra l'operazione. |
+| 4 | Sistema | Verifica che il file sia in formato PDF e non superi i 10 MB (CLAR-12), lo associa all'intervento e registra l'operazione. |
 
 **Flussi alternativi**
 - **A1 – Fattura con costo finale.** Al passo 3, se l'allegato è una fattura, il sistema propone di aggiornare il costo finale dell'intervento.
 
 **Eccezioni**
-- **E1 – File non accettato.** Al passo 4, se il file non è di un tipo ammesso o è troppo grande, il sistema lo rifiuta indicandone il motivo.
+- **E1 – File non accettato.** Al passo 4, se il file non è in formato PDF o supera i 10 MB, il sistema lo rifiuta indicandone il motivo.
 
 ---
 
@@ -2796,6 +2801,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 **Flussi alternativi**
 - **A1 – Azioni dalla dashboard.** Al passo 6 il DEC decide di sollecitare la ditta per un lavoro in ritardo (UC-71) o di registrare un controllo su un lavoro da controllare (UC-73).
 - **A2 – RUP.** Per il RUP le operazioni sui lavori non sono disponibili; sono invece evidenziate le richieste in attesa della sua decisione (UC-59).
+- **A3 – Intervento in attesa di controllo.** Al passo 4, un intervento concluso in attesa di controllo non è considerato in ritardo anche se ha superato la scadenza: compare tra i lavori in attesa di controllo (CLAR-12).
 
 **Eccezioni**
 - **E1 – Nessun lavoro.** Al passo 2 il sistema mostra un messaggio informativo.
@@ -2821,7 +2827,7 @@ Use Case generale, specializzato da UC-74, UC-75 e UC-76. Il controllo viene reg
 | 1 | Utente | Richiede la consultazione degli indicatori. |
 | 2 | Sistema | Calcola e mostra per il periodo predefinito: tempo medio di risposta alle segnalazioni (presa in carico e chiusura), tempo medio di risposta delle ditte agli ordini, distribuzione delle zone per stato. |
 | 3 | Sistema | Mostra per ditta e per lotto il numero di interventi, di controlli con esito negativo, di solleciti e di penali. |
-| 4 | Sistema | Mostra la spesa per lavorazioni a misura e per lavori non previsti dal contratto, per periodo, lotto e tipologia di lavoro, il numero di interventi programmati rispetto a quelli urgenti, il numero di interventi in ritardo e la percentuale di consigli accettati e giudicati utili. |
+| 4 | Sistema | Mostra la spesa per lavorazioni a misura e per lavori non previsti dal contratto, per periodo, lotto e tipologia di lavoro, distinguendo la spesa calcolata sui costi finali da quella calcolata sui costi preventivati, il numero di interventi programmati rispetto a quelli urgenti, il numero di interventi in ritardo e la percentuale di consigli accettati e giudicati utili. |
 | 5 | Utente | Seleziona un indicatore per vederne il dettaglio e i dati da cui è calcolato. |
 
 **Flussi alternativi**
@@ -2983,7 +2989,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | | |
 |---|---|
 | **Obiettivo** | Essere avvisato di ciò che richiede attenzione, distinguendo ciò che è urgente. |
-| **Precondizioni** | Si è verificato un evento previsto: per il DEC intervento o lavorazione a corpo prossimi alla scadenza o scaduti, zona passata al rosso, segnalazione di emergenza, risposta di una ditta a un ordine o a un sollecito, intervento concluso in attesa di controllo, decisione del RUP su una richiesta, inizio di una finestra stagionale; per il RUP richiesta di variante o di nuovo affidamento in attesa di decisione o ritardo significativo. |
+| **Precondizioni** | Si è verificato un evento previsto: per il DEC intervento o lavorazione a corpo prossimi alla scadenza (entro il preavviso configurato, inizialmente 3 giorni) o scaduti, zona passata al rosso, segnalazione di emergenza, risposta di una ditta a un ordine o a un sollecito, intervento concluso in attesa di controllo, decisione del RUP su una richiesta, inizio di una finestra stagionale; per il RUP richiesta di variante o di nuovo affidamento in attesa di decisione o ritardo superiore alla soglia configurata (inizialmente 15 giorni). |
 | **Postcondizioni** | La notifica è presente nel centro notifiche del destinatario con il livello di importanza; se ad alta priorità è stata evidenziata nell'applicazione e inviata per email. |
 | **Use Case inclusi** | Determinare destinatari e livello di importanza. |
 | **Use Case estesi** | Inviare la notifica per email. |
@@ -3079,7 +3085,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Amministratore | Richiede la configurazione del calcolo dello stato delle zone. |
-| 2 | Sistema | Mostra i pesi dei fattori, le soglie verde/giallo/rosso e il limite oltre il quale i dati sono considerati non aggiornati. |
+| 2 | Sistema | Mostra i pesi dei fattori, le soglie verde/giallo/rosso e il limite oltre il quale i dati sono considerati non aggiornati (valori iniziali in CLAR-12). |
 | 3 | Amministratore | Modifica i valori. |
 | 4 | Sistema | Verifica la coerenza (es. soglie crescenti, pesi nell'intervallo ammesso). |
 | 5 | Amministratore | Conferma. |
@@ -3099,7 +3105,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | | |
 |---|---|
-| **Obiettivo** | Definire le tipologie di zona e di elemento e le manutenzioni attese per ciascuna, da utilizzare per le zone e gli elementi non coperti da tempistiche contrattuali. |
+| **Obiettivo** | Definire le tipologie di zona e di elemento e le manutenzioni attese per ciascuna, da utilizzare per le zone e gli elementi non coperti da tempistiche contrattuali, e la tolleranza dal confine usata per assegnare gli elementi alle zone. |
 | **Precondizioni** | L'amministratore è autenticato. |
 | **Postcondizioni** | Tipologie, frequenze e finestre stagionali sono aggiornate; le scadenze attese non contrattuali nel calendario e lo stato delle zone interessate sono ricalcolati; le scadenze generate dai contratti non cambiano; la modifica è registrata. |
 | **Use Case inclusi** | Verificare la coerenza dei parametri. |
@@ -3116,6 +3122,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 **Flussi alternativi**
 - **A1 – Tipologia in uso.** Al passo 3, se si tenta di eliminare una tipologia assegnata a zone o elementi, il sistema lo impedisce e propone di disattivarla.
+- **A2 – Tolleranza di assegnazione.** Al passo 3 l'amministratore modifica la tolleranza dal confine usata per l'assegnazione automatica degli elementi alle zone (inizialmente 2 metri, RF-06); il sistema la applica alle assegnazioni successive e registra la modifica.
 
 **Eccezioni**
 - **E1 – Dati non validi.** Al passo 4 (es. finestra con fine precedente all'inizio) il sistema lo segnala e torna al passo 3.
@@ -3156,7 +3163,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 
 | | |
 |---|---|
-| **Obiettivo** | Impostare periodicità dell'acquisizione, intervallo entro cui la programmazione prevale e livelli di importanza delle notifiche. |
+| **Obiettivo** | Impostare periodicità dell'acquisizione, intervallo entro cui la programmazione prevale, livelli di importanza delle notifiche, preavviso delle notifiche di scadenza e soglia oltre la quale un ritardo è notificato al RUP. |
 | **Precondizioni** | L'amministratore è autenticato. |
 | **Postcondizioni** | I parametri sono aggiornati e si applicano dalle successive acquisizioni e notifiche; la modifica è registrata. |
 | **Use Case inclusi** | Verificare la coerenza dei parametri. |
@@ -3167,7 +3174,7 @@ La notifica è generata dal sistema al verificarsi di un evento; l'attore princi
 | # | Attore | Azione |
 |---|---|---|
 | 1 | Amministratore | Richiede la configurazione dell'acquisizione delle segnalazioni e delle notifiche. |
-| 2 | Sistema | Mostra periodo di acquisizione, intervallo di prevalenza della programmazione e, per ogni tipo di evento, il livello di importanza della notifica. |
+| 2 | Sistema | Mostra periodo di acquisizione, intervallo di prevalenza della programmazione, per ogni tipo di evento il livello di importanza della notifica, il preavviso delle notifiche di scadenza e la soglia del ritardo significativo (valori iniziali in CLAR-12). |
 | 3 | Amministratore | Modifica i valori e conferma. |
 | 4 | Sistema | Verifica che il periodo di acquisizione non superi i sette giorni, salva i parametri e registra la modifica. |
 

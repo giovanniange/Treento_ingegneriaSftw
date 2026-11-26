@@ -79,7 +79,7 @@ Requisiti RF-01…RF-03 · User Story US-01…US-09 · 24 SP
 **Motivazione del valore:** senza l'accesso nessun'altra funzionalità è utilizzabile; protegge dati amministrativi e contrattuali.
 
 **Note e aspetti da chiarire**
-- Durata del blocco decisa dal team: 30 minuti, con sblocco automatico; l'amministratore può sbloccare l'account prima (US-09). Decisione da riportare in RNF-07 (GAP-02).
+- Durata del blocco decisa dal team: 30 minuti, con sblocco automatico; l'amministratore può sbloccare l'account prima (US-09). Decisione riportata in RNF-07 (GAP-02).
 
 ---
 
@@ -235,7 +235,7 @@ Requisiti RF-01…RF-03 · User Story US-01…US-09 · 24 SP
 | UC-06 – Consultare gli account del personale | Avere l'elenco degli utenti con ruolo e stato | US-06 – Consultare gli account del personale |
 | UC-07 – Creare un account | Abilitare un nuovo utente con un ruolo | US-07 – Creare l'account di un membro del personale |
 | UC-08 – Modificare un account | Aggiornare i dati di un utente (il ruolo non è modificabile) | US-08 – Modificare i dati di un account |
-| UC-09 – Disattivare o riattivare un account | Togliere o restituire l'accesso mantenendo lo storico | US-09 – Disattivare o riattivare un account |
+| UC-09 – Disattivare o riattivare un account | Togliere, restituire o sbloccare l'accesso mantenendo lo storico | US-09 – Disattivare o riattivare un account |
 
 ### US-06 – Consultare gli account del personale
 **Collegamenti:** RF-03; UC-06  
@@ -333,7 +333,7 @@ Requisiti RF-01…RF-03 · User Story US-01…US-09 · 24 SP
 **Motivazione del valore:** l'email è usata per password e notifiche e deve restare corretta; i cambi sono poco frequenti.
 
 **Note e aspetti da chiarire**
-- Decisione del team: il ruolo non è modificabile, così nel registro delle azioni ogni account agisce sempre con lo stesso ruolo e le responsabilità di DEC, RUP e amministratore restano distinte. L'email deve essere unica solo tra gli account attivi. La decisione modifica RF-03 e UC-08.
+- Decisione del team: il ruolo non è modificabile, così nel registro delle azioni ogni account agisce sempre con lo stesso ruolo e le responsabilità di DEC, RUP e amministratore restano distinte. L'email deve essere unica solo tra gli account attivi. Decisione riportata in RF-03, UC-07, UC-08 e UC-09 (CLAR-11).
 
 ---
 
@@ -825,7 +825,7 @@ Le User Story US-16…US-19 derivano dallo Use Case generale UC-13 e dalle sue s
 **Motivazione del valore:** garantisce composizioni delle zone corrette e coerenti, da cui dipendono stato e consigli.
 
 **Note e aspetti da chiarire**
-- Tolleranza decisa dal team: 2 metri, compatibile con la precisione della cartografia e delle posizioni rilevate; il valore è configurabile dall'amministratore. Decisione da riportare in RF-06 e RF-24 (GAP-01).
+- Tolleranza decisa dal team: 2 metri, compatibile con la precisione della cartografia e delle posizioni rilevate; il valore è configurabile dall'amministratore. Decisione riportata in RF-06, RF-24, UC-20 e UC-89 (CLAR-12, GAP-01).
 
 ---
 
@@ -3788,7 +3788,7 @@ Requisiti RF-21…RF-23 · User Story US-90…US-102 · 44 SP
 **Motivazione del valore:** scadenze, emergenze e risposte delle ditte richiedono un'azione tempestiva; le notifiche evitano che sfuggano.
 
 **Note e aspetti da chiarire**
-- Il preavviso per le scadenze imminenti e la soglia oltre la quale un ritardo è «significativo» per il RUP sono stati decisi dal team: 3 giorni di preavviso e ritardo significativo oltre 15 giorni; entrambi sono configurabili dall'amministratore (US-106) e vanno aggiunti ai parametri di RF-24 (GAP-10).
+- Il preavviso per le scadenze imminenti e la soglia oltre la quale un ritardo è «significativo» per il RUP sono stati decisi dal team: 3 giorni di preavviso e ritardo significativo oltre 15 giorni; entrambi sono configurabili dall'amministratore (US-106) e sono stati aggiunti ai parametri di RF-24 (CLAR-12, GAP-10).
 
 ---
 
@@ -3869,9 +3869,9 @@ Requisiti RF-24…RF-26 · User Story US-103…US-119 · 48 SP
 | Use Case | Obiettivo dell'utente | User Story individuate |
 |---|---|---|
 | UC-88 – Configurare il calcolo dello stato delle zone | Impostare pesi, soglie e limite dei dati non aggiornati | US-103 – Configurare il calcolo dello stato delle zone |
-| UC-89 – Configurare tipologie, frequenze e finestre stagionali | Definire le manutenzioni attese in assenza di tempistiche contrattuali | US-104 – Configurare tipologie, frequenze e finestre stagionali |
+| UC-89 – Configurare tipologie, frequenze e finestre stagionali | Definire le manutenzioni attese in assenza di tempistiche contrattuali e la tolleranza di assegnazione degli elementi | US-104 – Configurare tipologie, frequenze e finestre stagionali |
 | UC-90 – Configurare i modelli di ordine | Definire campi e allegati degli ordini per tipologia di lavoro | US-105 – Configurare i modelli di ordine e di sollecito |
-| UC-91 – Configurare acquisizione segnalazioni e notifiche | Impostare periodo, intervallo di prevalenza, livelli di notifica | US-106 – Configurare acquisizione delle segnalazioni e notifiche |
+| UC-91 – Configurare acquisizione segnalazioni e notifiche | Impostare periodo, intervallo di prevalenza, livelli di notifica, preavviso delle scadenze e soglia di ritardo | US-106 – Configurare acquisizione delle segnalazioni e notifiche |
 | UC-92 – Spostare la scadenza di una lavorazione a corpo | Modificare una scadenza, solo se il contratto lo consente ed entro il margine previsto, con motivazione | US-107 – Spostare la scadenza di una lavorazione a corpo quando il contratto lo consente |
 
 Per tutte le User Story di configurazione vale la regola comune che ogni modifica è registrata con autore, data e valori precedenti (RF-26) e viene effettuata senza modificare il software né interromperne il servizio (RNF-10).
@@ -3929,6 +3929,7 @@ Per tutte le User Story di configurazione vale la regola comune che ogni modific
 | AC-US104-02 | Il sistema non salva dati non validi (es. finestra con fine precedente all'inizio) e indica quali correggere. |
 | AC-US104-03 | Dopo la modifica il sistema rigenera le scadenze attese non contrattuali e ricalcola lo stato delle zone interessate; le scadenze generate dai contratti non cambiano. |
 | AC-US104-04 | Una tipologia assegnata a zone o elementi non può essere eliminata, ma solo disattivata. |
+| AC-US104-05 | L'amministratore può modificare la tolleranza dal confine usata per assegnare automaticamente gli elementi alle zone (inizialmente 2 metri, US-21); il nuovo valore si applica alle assegnazioni successive. |
 
 **Flusso principale**
 1. L'amministratore richiede la configurazione delle tipologie.
@@ -4513,8 +4514,8 @@ Scrivendo le User Story sono emersi alcuni comportamenti che i requisiti non def
 
 | ID | Argomento | Che cosa mancava | Requisiti | User Story | Stato | Decisione o azione proposta |
 |---|---|---|---|---|---|---|
-| GAP-01 | Tolleranza dal confine per l'assegnazione degli elementi | RF-06 cita una «tolleranza» dal confine della zona, ma il valore non era definito e non compare tra i parametri configurabili di RF-24. | RF-06, RF-24 | US-21 | Risolto (decisione del team) | Tolleranza di 2 metri, configurabile dall'amministratore. Da riportare in RF-06 e RF-24. |
-| GAP-02 | Blocco dell'account dopo i tentativi falliti | RNF-07 prevede un blocco «temporaneo» dopo 5 tentativi falliti, senza indicarne la durata né la modalità di sblocco. | RNF-07, RF-01, RF-03 | US-01, US-09 | Risolto (decisione del team) | Blocco di 30 minuti con sblocco automatico; l'amministratore può sbloccare l'account prima. Da riportare in RNF-07. |
+| GAP-01 | Tolleranza dal confine per l'assegnazione degli elementi | RF-06 cita una «tolleranza» dal confine della zona, ma il valore non era definito e non compare tra i parametri configurabili di RF-24. | RF-06, RF-24 | US-21 | Risolto (decisione del team) | Tolleranza di 2 metri, configurabile dall'amministratore (RF-06, RF-24, CLAR-12). |
+| GAP-02 | Blocco dell'account dopo i tentativi falliti | RNF-07 prevede un blocco «temporaneo» dopo 5 tentativi falliti, senza indicarne la durata né la modalità di sblocco. | RNF-07, RF-01, RF-03 | US-01, US-09 | Risolto (decisione del team) | Blocco di 30 minuti con sblocco automatico; l'amministratore può sbloccare l'account prima (RNF-07). |
 | GAP-03 | Durata del collegamento di ripristino e della password temporanea | Il collegamento di ripristino ha «validità limitata», ma la durata non era definita; lo stesso vale per la password temporanea. | RF-01, RF-03 | US-02, US-03, US-07 | Risolto (decisione del team) | Collegamento di ripristino valido 10 minuti; password temporanea valida 72 ore. |
 | GAP-04 | Formato dei file esportati dal gestionale | I dati del gestionale sono esportabili (CLAR-06), ma il formato dei file non è noto. | RF-04, RF-13 | US-12, US-52 | Risolto (assunzione del team, da confermare con il Comune) | Si assume il formato CSV o Excel; da confermare con i servizi informatici del Comune. |
 | GAP-05 | Emergenze e filtri della mappa | RF-07 chiede che il simbolo di emergenza sia visibile a qualsiasi livello di dettaglio, ma non dice se resta visibile quando la mappa è filtrata. | RF-07, RF-15 | US-29 | Risolto (decisione del team) | Con i filtri attivi anche le emergenze seguono i filtri; senza filtri restano sempre visibili. |
@@ -4522,22 +4523,25 @@ Scrivendo le User Story sono emersi alcuni comportamenti che i requisiti non def
 | GAP-07 | Intervallo della regola «la programmazione prevale» | L'intervallo è configurabile (RF-24), ma il valore iniziale non era definito. | RF-15, RF-24 | US-57, US-106 | Risolto (decisione del team) | 7 giorni, configurabile. |
 | GAP-08 | Allegati agli interventi | Tipi di file ammessi e dimensione massima degli allegati non erano definiti. | RF-12, RF-20 | US-51 | Risolto (decisione del team) | Solo file PDF, fino a 10 MB. |
 | GAP-09 | Ritardo degli interventi conclusi in attesa di controllo | RF-19 definisce in ritardo un lavoro scaduto «senza risultare eseguito», ma non dice come trattare un intervento dichiarato concluso dalla ditta e non ancora controllato. | RF-19, RF-20 | US-83 | Risolto (decisione del team) | Un intervento concluso in attesa di controllo non è considerato in ritardo. |
-| GAP-10 | Preavviso delle scadenze e ritardo «significativo» | RF-23 prevede notifiche per i lavori «prossimi alla scadenza» e, per il RUP, per i «ritardi significativi», ma non definisce né il preavviso né la soglia; i due valori non sono tra i parametri di RF-24. | RF-23, RF-24 | US-100, US-106 | Risolto (decisione del team) | 3 giorni di preavviso; ritardo significativo oltre 15 giorni; entrambi configurabili. Da aggiungere ai parametri di RF-24. |
+| GAP-10 | Preavviso delle scadenze e ritardo «significativo» | RF-23 prevede notifiche per i lavori «prossimi alla scadenza» e, per il RUP, per i «ritardi significativi», ma non definisce né il preavviso né la soglia; i due valori non sono tra i parametri di RF-24. | RF-23, RF-24 | US-100, US-106 | Risolto (decisione del team) | 3 giorni di preavviso; ritardo significativo oltre 15 giorni; entrambi configurabili (RF-23, RF-24, CLAR-12). |
 | GAP-11 | Spesa su costi finali e preventivati | RF-21 chiede la spesa per periodo, lotto e tipologia, ma non dice se usare i costi finali o quelli preventivati. | RF-21, RF-12 | US-93 | Risolto (decisione del team) | Spesa su costi finali e su costi preventivati mostrate distinte. |
 
-## Decisioni del team da riportare nei requisiti e negli Use Case
+## Decisioni del team riportate nei requisiti e negli Use Case
 
-Le seguenti decisioni, prese durante la revisione delle User Story, modificano requisiti e Use Case già scritti. Sono già applicate alle User Story indicate; requisiti e Use Case saranno aggiornati di conseguenza e le modifiche saranno registrate nella gestione delle modifiche (sezione 9).
+Le seguenti decisioni, prese durante la revisione delle User Story, modificano requisiti e Use Case già scritti. Sono applicate alle User Story indicate e sono state riportate nei requisiti (sezioni 2 e 3, CLAR-11 e CLAR-12) e negli Use Case (sezione 4); le modifiche sono registrate nella gestione delle modifiche (sezione 9).
 
-| # | Decisione | Requisiti e Use Case da aggiornare | User Story già aggiornate |
+| # | Decisione | Requisiti e Use Case aggiornati | User Story aggiornate |
 |---|---|---|---|
-| 1 | Ruolo dell'account non modificabile; per cambiare ruolo si disattiva l'account e se ne crea uno nuovo. L'email è unica solo tra gli account attivi. | RF-03; UC-07, UC-08, UC-09 | US-07, US-08, US-09 |
-| 2 | Blocco dell'account di 30 minuti con sblocco automatico (GAP-02). | RNF-07; UC-01, UC-09 | US-01, US-09 |
-| 3 | Collegamento di ripristino valido 10 minuti; password temporanea valida 72 ore (GAP-03). | RF-01, RF-03; UC-02, UC-03, UC-07 | US-02, US-03, US-07 |
-| 4 | Tolleranza dal confine di 2 metri, configurabile (GAP-01). | RF-06, RF-24; UC-20 | US-21 |
-| 5 | Una sovrapposizione con una zona vicina non blocca la modifica del perimetro: il sistema propone di ridurre la zona vicina; nessuna area resta in due zone. | RF-05; UC-16 | US-18 |
-| 6 | Con i filtri attivi anche le emergenze seguono i filtri della mappa (GAP-05). | RF-07; UC-25 | US-29 |
-| 7 | Pesi iniziali uguali; dati non aggiornati dopo 12 mesi, con la possibilità per il DEC di usare comunque i dati precedenti (GAP-06). | RF-09, RF-24; UC-30, UC-88 | US-34, US-36 |
-| 8 | Intervallo della regola «la programmazione prevale» di 7 giorni (GAP-07). | RF-15, RF-24; UC-46, UC-91 | US-57, US-106 |
-| 9 | Allegati agli interventi: solo PDF fino a 10 MB (GAP-08). | RF-12; UC-43 | US-51 |
-| 10 | Preavviso delle scadenze di 3 giorni e ritardo significativo oltre 15 giorni, entrambi configurabili (GAP-10). | RF-23, RF-24; UC-85, UC-91 | US-100, US-106 |
+| 1 | Ruolo dell'account non modificabile; per cambiare ruolo si disattiva l'account e se ne crea uno nuovo. L'email è unica solo tra gli account attivi. | RF-03, CLAR-11; UC-07, UC-08, UC-09 | US-07, US-08, US-09 |
+| 2 | Blocco dell'account di 30 minuti con sblocco automatico (GAP-02). | RNF-07, RF-01, RF-03; UC-01, UC-09 | US-01, US-09 |
+| 3 | Collegamento di ripristino valido 10 minuti; password temporanea valida 72 ore (GAP-03). | RNF-07, RF-01; UC-02, UC-03, UC-07, UC-08, UC-09 | US-02, US-03, US-07 |
+| 4 | Tolleranza dal confine di 2 metri, configurabile (GAP-01). | RF-06, RF-24, CLAR-12; UC-20, UC-89 | US-21, US-104 |
+| 5 | Una sovrapposizione con una zona vicina non blocca la modifica del perimetro: il sistema propone di ridurre la zona vicina; nessuna area resta in due zone. | UC-16 | US-18 |
+| 6 | Con i filtri attivi anche le emergenze seguono i filtri della mappa (GAP-05). | RF-07, CLAR-12; UC-25 | US-29 |
+| 7 | Pesi iniziali uguali; dati non aggiornati dopo 12 mesi, con la possibilità per il DEC di usare comunque i dati precedenti (GAP-06). | RF-09, CLAR-12; UC-30, UC-88 | US-34, US-36 |
+| 8 | Intervallo della regola «la programmazione prevale» di 7 giorni (GAP-07). | CLAR-12; UC-91 | US-57, US-106 |
+| 9 | Allegati agli interventi: solo PDF fino a 10 MB (GAP-08). | RF-12, CLAR-12; UC-43 | US-51 |
+| 10 | Preavviso delle scadenze di 3 giorni e ritardo significativo oltre 15 giorni, entrambi configurabili (GAP-10). | RF-23, RF-24, CLAR-12; UC-85, UC-91 | US-100, US-106 |
+| 11 | Dati esportati dal gestionale in formato CSV o Excel, da confermare con il Comune (GAP-04). | CLAR-06 | US-12, US-52 |
+| 12 | Un intervento concluso in attesa di controllo non è considerato in ritardo (GAP-09). | RF-19, CLAR-12; UC-78 | US-83 |
+| 13 | Spesa su costi finali e spesa su costi preventivati mostrate distinte (GAP-11). | RF-21; UC-79 | US-93 |
