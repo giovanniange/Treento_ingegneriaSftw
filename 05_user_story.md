@@ -31,8 +31,6 @@ Le User Story sono raggruppate in nove Epic, che corrispondono alle aree funzion
 | I – Configurazione, contratti e tracciabilità | RF-24…RF-26 | US-103…US-119 | 17 | 48 SP |
 | | | **Totale** | **119** | **377 SP** |
 
-In questa prima parte sono riportate le User Story dei requisiti RF-01…RF-08 (US-01…US-33).
-
 ---
 
 # Epic A – Accesso e gestione del personale
@@ -191,13 +189,13 @@ Requisiti RF-01…RF-03 · User Story US-01…US-09 · 24 SP
 
 | Use Case | Obiettivo dell'utente | User Story individuate |
 |---|---|---|
-| UC-05 – Visualizzare la schermata iniziale del proprio ruolo | Avere a disposizione le funzioni previste per il ruolo | US-05 – Utilizzare solo le funzionalità del proprio ruolo |
+| UC-05 – Visualizzare le funzionalità del proprio ruolo | Avere a disposizione le funzioni previste per il ruolo | US-05 – Utilizzare solo le funzionalità del proprio ruolo |
 
 ### US-05 – Utilizzare solo le funzionalità del proprio ruolo
 **Collegamenti:** RF-02, RF-26; UC-05  
 **Epic:** A – Accesso e gestione del personale  
 **Attore:** Personale comunale (DEC, RUP, amministratore)  
-**Use Case di riferimento:** UC-05 – Visualizzare la schermata iniziale del proprio ruolo
+**Use Case di riferimento:** UC-05 – Visualizzare le funzionalità del proprio ruolo
 
 > Come **membro del personale comunale**, voglio **avere a disposizione soltanto le funzionalità previste per il mio ruolo**, in modo da **lavorare sulle informazioni di mia competenza senza rischiare di compiere operazioni che non mi spettano**.
 
@@ -2526,6 +2524,8 @@ Requisiti RF-14…RF-15 · User Story US-55…US-66 · 36 SP
 
 Requisiti RF-16…RF-20 · User Story US-67…US-89 · 69 SP
 
+Stati di un intervento (RF-19): da ordinare · in attesa di decisione del RUP (solo lavori non previsti dal contratto) · ordine inviato · accettato dalla ditta · in corso · concluso in attesa di controllo · chiuso · annullato (solo prima dell'invio dell'ordine). Un intervento o una lavorazione a corpo che supera la scadenza senza risultare eseguito è inoltre contrassegnato come «in ritardo».
+
 ## RF-16 – Creazione di un intervento
 
 **Dagli Use Case alle User Story**
@@ -2648,7 +2648,7 @@ Requisiti RF-16…RF-20 · User Story US-67…US-89 · 69 SP
 | UC-59 – Consultare le richieste in attesa di decisione | Sapere su quali richieste deve decidere | US-71 – Consultare le richieste in attesa di decisione |
 | UC-60 – Accogliere una richiesta | Consentire l'affidamento del lavoro | US-72 – Accogliere una richiesta del DEC |
 | UC-61 – Respingere una richiesta | Bloccare l'affidamento indicando la motivazione | US-73 – Respingere una richiesta del DEC |
-| UC-62 – Associare il contratto di affidamento a un intervento | Collegare l'intervento alla variante o al nuovo contratto | US-74 – Associare il contratto di affidamento a un intervento |
+| UC-62 – Associare il contratto di affidamento a un intervento | Collegare l'intervento alla variante o al nuovo contratto registrati dal RUP | US-74 – Associare il contratto di affidamento a un intervento |
 
 Le procedure di affidamento previste dal Codice dei contratti pubblici si svolgono al di fuori del sistema: Treento registra la richiesta del DEC, la decisione del RUP e il contratto con cui il lavoro viene infine affidato (CLAR-01). I lavori previsti dal contratto non richiedono alcun passaggio di approvazione.
 
@@ -3872,7 +3872,7 @@ Requisiti RF-24…RF-26 · User Story US-103…US-119 · 48 SP
 | UC-89 – Configurare tipologie, frequenze e finestre stagionali | Definire le manutenzioni attese in assenza di tempistiche contrattuali | US-104 – Configurare tipologie, frequenze e finestre stagionali |
 | UC-90 – Configurare i modelli di ordine | Definire campi e allegati degli ordini per tipologia di lavoro | US-105 – Configurare i modelli di ordine e di sollecito |
 | UC-91 – Configurare acquisizione segnalazioni e notifiche | Impostare periodo, intervallo di prevalenza, livelli di notifica | US-106 – Configurare acquisizione delle segnalazioni e notifiche |
-| UC-92 – Spostare la scadenza di una lavorazione a corpo | Modificare una scadenza concordata con la ditta, con motivazione | US-107 – Spostare la scadenza di una lavorazione a corpo quando il contratto lo consente |
+| UC-92 – Spostare la scadenza di una lavorazione a corpo | Modificare una scadenza, solo se il contratto lo consente ed entro il margine previsto, con motivazione | US-107 – Spostare la scadenza di una lavorazione a corpo quando il contratto lo consente |
 
 Per tutte le User Story di configurazione vale la regola comune che ogni modifica è registrata con autore, data e valori precedenti (RF-26) e viene effettuata senza modificare il software né interromperne il servizio (RNF-10).
 
@@ -4051,7 +4051,7 @@ Per tutte le User Story di configurazione vale la regola comune che ogni modific
 |---|---|---|
 | UC-93 – Consultare ditte e contratti | Vedere ditte, contatti, contratti, lotti e lavorazioni | US-108 – Consultare ditte e contratti |
 | UC-94 – Inserire o modificare una ditta | Registrare dati, contatti e competenze | US-109 – Registrare o aggiornare una ditta |
-| UC-95 – Gestire i contratti | Registrare contratto, lotto, zone, periodo, DEC, lavorazioni a corpo e a misura, varianti | US-110 – Registrare un contratto<br>US-111 – Registrare le lavorazioni a corpo di un contratto<br>US-112 – Registrare le lavorazioni a misura di un contratto<br>US-113 – Registrare una variante di contratto<br>US-114 – Aggiornare un contratto |
+| UC-95 – Gestire i contratti | Registrare contratto, lotto, zone, periodo, DEC, lavorazioni a corpo (con tempistiche e margine di modifica) e a misura, varianti | US-110 – Registrare un contratto<br>US-111 – Registrare le lavorazioni a corpo di un contratto<br>US-112 – Registrare le lavorazioni a misura di un contratto<br>US-113 – Registrare una variante di contratto<br>US-114 – Aggiornare un contratto |
 | UC-96 – Disattivare una ditta o un contratto | Escluderli dai nuovi interventi mantenendo lo storico | US-115 – Disattivare o riattivare una ditta o un contratto |
 
 ### US-108 – Consultare ditte e contratti
