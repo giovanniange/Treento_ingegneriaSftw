@@ -4,7 +4,7 @@ Questo capitolo presenta i mockup delle principali schermate di Treento. I mocku
 
 **Note generali**
 
-- **Dati di esempio.** Nomi di persone, ditte, contratti, importi e indirizzi email sono di fantasia. I nomi di parchi e quartieri richiamano Trento solo per rendere le schermate realistiche; perimetri e stati delle zone sono inventati.
+- **Dati di esempio.** Nomi di persone, ditte, contratti, importi e indirizzi email sono di fantasia. I nomi di parchi e quartieri richiamano Trento per rendere le schermate realistiche. Le mappe di MU-Fig.3 e MU-Fig.6 usano dati reali di OpenStreetMap (© OpenStreetMap contributors, licenza ODbL), ma l'abbinamento tra zone e parchi, gli stati, le zone proposte e i confini dei lotti sono di esempio.
 - **Ruolo dell'utente.** In ogni schermata l'intestazione mostra l'utente e il suo ruolo (DEC, RUP o Amministratore). Il menu laterale contiene solo le funzionalità di quel ruolo (RF-02, US-05):
   - **DEC:** sezioni «Operatività» e «Monitoraggio»;
   - **RUP:** sezioni «Consultazione» e «Competenze del RUP»;
@@ -81,7 +81,7 @@ Collegamenti principali: RF-01, RF-03; UC-02, UC-03; US-02, US-03; RNF-07.
 
 **MU-Fig.3:** mappa delle zone
 
-MU-Fig.3 è la schermata principale del DEC: la mappa di Trento con tutte le zone colorate in base al loro stato.
+MU-Fig.3 è la schermata principale del DEC: la mappa di Trento con tutte le zone colorate in base al loro stato. La base cartografica è quella di OpenStreetMap, in vista inclinata con gli edifici in rilievo e una grafica essenziale, così le zone colorate restano in primo piano. Gli alberi, i giochi e le panchine mostrati sulla zona selezionata sono quelli censiti in OpenStreetMap.
 
 - **Navigazione:**
   - la mappa si ingrandisce, si riduce e si sposta;
@@ -137,13 +137,14 @@ Collegamenti principali: RF-08, RF-09, RF-10, RF-11, RF-25; UC-29, UC-31, UC-32,
 
 **MU-Fig.6:** zone proposte da validare
 
-MU-Fig.6 riguarda la costruzione iniziale delle zone. Il sistema ha proposto una suddivisione del Lotto 2, che il DEC esamina sulla mappa e corregge:
+MU-Fig.6 riguarda la costruzione iniziale delle zone. Il sistema ha proposto una suddivisione del Lotto 2, che il DEC esamina sulla mappa (la stessa base OpenStreetMap di MU-Fig.3, con le aree fuori dal lotto attenuate) e corregge:
 - unendo zone;
 - dividendo una zona;
 - modificando un perimetro;
 - rinominando e classificando una zona.
 
-L'esempio mostra l'unione di due zone:
+L'esempio mostra l'unione di due zone: il sistema aveva diviso in due parti il giardino di Santa Chiara, e il DEC le riunisce in un'unica zona. Durante l'unione:
+
 - il sistema verifica che le zone siano confinanti e dello stesso lotto;
 - il nome è proposto dalla zona più estesa;
 - il sistema indica quanti elementi, interventi, controlli e segnalazioni confluiranno nella nuova zona.
