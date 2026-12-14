@@ -1,0 +1,47 @@
+digraph "UF-06" {
+ graph [rankdir=TB, splines=spline, nodesep=0.35, ranksep=0.32, fontname="Inter", bgcolor="white", pad=0.25, newrank=true ];
+ node [fontname="Inter", fontsize=12.5, margin="0.16,0.07", penwidth=1.2];
+ edge [fontname="Inter", fontsize=11, color="#3d4a52", arrowsize=0.7, penwidth=1.1, fontcolor="#3d4a52"];
+ subgraph cluster_0 { label=<<b>DEC</b>>; labeljust="c"; fontsize=14; style="filled"; fillcolor="#f3f8fd"; color="#c9cfd3"; penwidth=1.2; margin=14;
+  s [shape="point", width="0.24", color="#1d2327"];
+  v1 [shape="box", style="rounded,filled", fillcolor="#fff3cf", color="#b38a1d", fontcolor="#2e2410", label=<Intervento classificato<br/>«non previsto dal contratto»<br/><font point-size="10.5" color="#6f7a81"><i>MU-Fig.8</i></font>>];
+  a1 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Compila la richiesta: variante o<br/>nuovo affidamento, motivazione,<br/>stima dei costi, documenti>];
+  v2 [shape="box", style="rounded,filled", fillcolor="#fff3cf", color="#b38a1d", fontcolor="#2e2410", label=<Intervento «in attesa di<br/>decisione del RUP»>];
+  v3 [shape="box", style="rounded,filled", fillcolor="#fbe0dc", color="#b3261e", fontcolor="#4a0f0b", label=<Notifica del rifiuto<br/>con la motivazione>];
+  d1 [shape="diamond", style="filled", fillcolor="#ffffff", color="#3d4a52", fontcolor="#1d2327", margin="0.02", label=<Come<br/>procedere?>];
+  a2 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Annulla l&#x27;intervento<br/>indicando il motivo>];
+  v4 [shape="box", style="rounded,filled", fillcolor="#fff3cf", color="#b38a1d", fontcolor="#2e2410", label=<Notifica: contratto<br/>di affidamento disponibile>];
+  a3 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Associa il contratto<br/>all&#x27;intervento>];
+  l1 [shape="box", style="rounded,dashed,filled", fillcolor="#f4f4f2", color="#6f7a81", fontcolor="#3d4a52", label=<Preparazione e invio<br/>dell&#x27;ordine → UF-03>];
+  e1 [shape="doublecircle", label="", style="filled", fillcolor="#1d2327", color="#1d2327", width="0.17", penwidth="1.4"];
+  e2 [shape="doublecircle", label="", style="filled", fillcolor="#1d2327", color="#1d2327", width="0.17", penwidth="1.4"];
+ }
+ subgraph cluster_1 { label=<<b>RUP</b>>; labeljust="c"; fontsize=14; style="filled"; fillcolor="#fbf7ec"; color="#c9cfd3"; penwidth=1.2; margin=14;
+  r1 [shape="box", style="rounded,filled", fillcolor="#fff3cf", color="#b38a1d", fontcolor="#2e2410", label=<Notifica e elenco delle<br/>richieste in attesa<br/><font point-size="10.5" color="#6f7a81"><i>MU-Fig.12</i></font>>];
+  r2 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Esamina richiesta, documenti,<br/>zona e contratto del lotto>];
+  rd [shape="diamond", style="filled", fillcolor="#ffffff", color="#3d4a52", fontcolor="#1d2327", margin="0.02", label=<Decisione<br/>del RUP>];
+  r3 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Scrive la motivazione<br/>(obbligatoria)>];
+  r4 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Conferma la modalità<br/>(anche diversa da quella chiesta)>];
+  r5 [shape="note", style="filled", fillcolor="#f4f4f2", color="#9aa3a8", fontcolor="#3d4a52", fontsize="11", label=<Procedura di affidamento<br/>fuori da Treento>];
+  r6 [shape="box", style="rounded,filled", fillcolor="#dcebfb", color="#3a6ea5", fontcolor="#14273d", label=<Registra la variante o<br/>il nuovo contratto<br/><font point-size="10.5" color="#6f7a81"><i>MU-Fig.16</i></font>>];
+ }
+ s -> v1 [];
+ v1 -> a1 [];
+ a1 -> v2 [];
+ v2 -> r1 [];
+ r1 -> r2 [];
+ r2 -> rd [];
+ rd -> r3 [xlabel=<<font color="#1d2327">[respinge]</font>>];
+ r3 -> v3 [];
+ v3 -> d1 [];
+ d1 -> a1 [xlabel=<<font color="#1d2327">[modifica e reinoltra]</font>>, constraint=false];
+ d1 -> a2 [xlabel=<<font color="#1d2327">[annulla]</font>>];
+ a2 -> e1 [];
+ rd -> r4 [xlabel=<<font color="#1d2327">[accoglie]</font>>];
+ r4 -> r5 [style=dashed];
+ r5 -> r6 [style=dashed];
+ r6 -> v4 [];
+ v4 -> a3 [];
+ a3 -> l1 [];
+ l1 -> e2 [];
+}

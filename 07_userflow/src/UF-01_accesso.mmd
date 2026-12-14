@@ -1,0 +1,34 @@
+%%{init: {'theme':'base','flowchart':{'curve':'basis','nodeSpacing':38,'rankSpacing':34,'htmlLabels':true},'themeVariables':{'fontFamily':'Inter, Arial','fontSize':'14px','lineColor':'#3d4a52'}}}%%
+flowchart TD
+  S(( )):::start --> A1([Apre Treento]):::user
+  A1 --> V1[Schermata di accesso<br/><i>MU-Fig.1</i>]:::screen
+  V1 --> D0{Ricorda la<br/>password?}:::dec
+  D0 -->|no| R1([Chiede il recupero<br/>e indica la propria email]):::user
+  R1 --> V5[Conferma: se l'account esiste<br/>arriva un collegamento valido 10 min<br/><i>MU-Fig.2</i>]:::screen
+  V5 --> R2([Apre il collegamento<br/>ricevuto via email]):::user
+  R2 --> D5{Collegamento<br/>ancora valido?}:::dec
+  D5 -->|no| R1
+  D5 -->|sì| R3([Sceglie la nuova password]):::user
+  R3 --> V1
+  D0 -->|sì| A2([Inserisce nome utente<br/>e password]):::user
+  A2 --> D1{Credenziali<br/>corrette?}:::dec
+  D1 -->|no| D2{5° tentativo<br/>fallito?}:::dec
+  D2 -->|no| V2[Messaggio di errore generico<br/>e tentativi rimasti]:::screen
+  V2 --> A2
+  D2 -->|sì| V3[Account bloccato per 30 minuti]:::warn
+  V3 --> E1(((" "))):::stop
+  D1 -->|sì| D3{Password<br/>temporanea?}:::dec
+  D3 -->|sì| D4{Ricevuta da<br/>meno di 72 ore?}:::dec
+  D4 -->|no| V4[Password scaduta: chiedere<br/>una nuova password all'amministratore]:::warn
+  V4 --> E2(((" "))):::stop
+  D4 -->|sì| A3([Imposta la password personale<br/><i>MU-Fig.2</i>]):::user
+  A3 --> V6
+  D3 -->|no| V6[Pagina iniziale del proprio ruolo<br/>DEC e RUP: mappa delle zone <i>MU-Fig.3</i><br/>Amministratore: account <i>MU-Fig.17</i>]:::screen
+  V6 --> E3(((" "))):::stop
+
+  classDef start fill:#1d2327,stroke:#1d2327,color:#1d2327
+  classDef stop fill:#1d2327,stroke:#1d2327,stroke-width:3px,color:#fff
+  classDef user fill:#dcebfb,stroke:#3a6ea5,color:#14273d
+  classDef screen fill:#fff3cf,stroke:#b38a1d,color:#2e2410
+  classDef warn fill:#fbe0dc,stroke:#b3261e,color:#4a0f0b
+  classDef dec fill:#fff,stroke:#3d4a52,color:#1d2327
