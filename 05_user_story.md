@@ -1,6 +1,6 @@
 # 5. User Story
 
-Ogni User Story utilizza un identificatore stabile US-XX e ogni relativo criterio di accettazione è identificato come AC-USXX-YY (ad esempio US-02 → AC-US02-01, AC-US02-02, …). Gli stessi identificatori vengono mantenuti nella sezione di traceability (sezione 8) e negli artefatti dei deliverable successivi. Le User Story sono state definite in modo da rappresentare gli obiettivi degli utenti e coprire tutti i requisiti funzionali, senza imporre un numero minimo artificiale.
+Ogni User Story utilizza un identificatore stabile US-XX e ogni relativo criterio di accettazione è identificato come AC-USXX-YY (ad esempio US-02 → AC-US02-01, AC-US02-02, …). Gli stessi identificatori vengono mantenuti nella sezione di traceability (sezione 7) e negli artefatti dei deliverable successivi. Le User Story sono state definite in modo da rappresentare gli obiettivi degli utenti e coprire tutti i requisiti funzionali, senza imporre un numero minimo artificiale.
 
 **Convenzioni adottate**
 
@@ -4506,7 +4506,7 @@ Per tutte le User Story di configurazione vale la regola comune che ogni modific
 | 4 | RF-21…RF-26 | US-90…US-119 (30) | 92 SP |
 | | **Totale** | **119 User Story** | **377 SP** |
 
-Ogni requisito funzionale RF-01…RF-26 è coperto da almeno una User Story e ogni Use Case UC-01…UC-98 è richiamato da almeno una User Story; il dettaglio dei collegamenti è riportato nella sezione 8 (Traceability). Le stime sono indicative e devono essere discusse dal team (Planning Poker).
+Ogni requisito funzionale RF-01…RF-26 è coperto da almeno una User Story e ogni Use Case UC-01…UC-98 è richiamato da almeno una User Story; il dettaglio dei collegamenti è riportato nella sezione 7 (Traceability). Le stime sono indicative e devono essere discusse dal team (Planning Poker).
 
 ## Aspetti da chiarire emersi dalle User Story (GAP)
 
@@ -4528,7 +4528,7 @@ Scrivendo le User Story sono emersi alcuni comportamenti che i requisiti non def
 
 ## Decisioni del team riportate nei requisiti e negli Use Case
 
-Le seguenti decisioni, prese durante la revisione delle User Story, modificano requisiti e Use Case già scritti. Sono applicate alle User Story indicate e sono state riportate nei requisiti (sezioni 2 e 3, CLAR-11 e CLAR-12) e negli Use Case (sezione 4); le modifiche sono registrate nella gestione delle modifiche (sezione 9).
+Le seguenti decisioni, prese durante la revisione delle User Story, modificano requisiti e Use Case già scritti. Sono applicate alle User Story indicate e sono state riportate nei requisiti (sezioni 2 e 3, CLAR-11 e CLAR-12) e negli Use Case (sezione 4). Poiché sono state prese prima della baseline, non compaiono nella gestione delle modifiche (sezione 8), che registra solo le modifiche successive.
 
 | # | Decisione | Requisiti e Use Case aggiornati | User Story aggiornate |
 |---|---|---|---|

@@ -87,7 +87,7 @@ I requisiti sono organizzati per area funzionale. Gli identificatori RF-XX sono 
 
 ## Informazioni dal Comune e decisioni del team (CLAR)
 
-Le informazioni indicate come «Confermato dal Comune» derivano dalle risposte dell'ufficio comunale (27/10/2026 e successiva conferma). Le informazioni indicate come «Decisione del team» sono scelte di progetto concordate con il committente. Eventuali modifiche successive alla baseline seguono la gestione delle modifiche (sezione 9).
+Le informazioni indicate come «Confermato dal Comune» derivano dalle risposte dell'ufficio comunale (27/10/2026 e successiva conferma). Le informazioni indicate come «Decisione del team» sono scelte di progetto concordate con il committente. Eventuali modifiche successive alla baseline seguono la gestione delle modifiche (sezione 8).
 
 | ID | Argomento | Stato | Contenuto | Requisiti interessati |
 |---|---|---|---|---|
