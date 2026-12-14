@@ -2,7 +2,7 @@
 
 [SLIDES PITCH – da inserire: slide fornite dal team]
 
-*Nota.* Dopo il pitch, il confronto con l'ufficio comunale che si occupa del verde (risposte del 27/10/2026 e successive conferme) ha permesso di precisare il progetto: i ruoli del personale (DEC e RUP), l'organizzazione della manutenzione in lotti e contratti d'appalto, i controlli sui lavori e le penali. La descrizione che segue rappresenta il progetto nella sua versione attuale, che costituisce la baseline del D1; le modifiche successive alla baseline sono tracciate nella sezione 8
+*Nota.* Dopo il pitch, il confronto con l'ufficio comunale che si occupa del verde (risposte del 27/10/2026 e successive conferme) ha permesso di precisare il progetto: i ruoli del personale (DEC e RUP), l'organizzazione della manutenzione in lotti e contratti d'appalto, i controlli sui lavori e le penali. La descrizione che segue rappresenta il progetto nella sua versione attuale, che costituisce la baseline del D1; le modifiche successive alla baseline sono tracciate nella sezione 8.
 
 ## Il problema
 
