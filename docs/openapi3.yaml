@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Treento API
+  version: 0.1.0
+  description: >
+    API della web app Treento per la gestione del verde pubblico del Comune di Trento.
+    Ogni endpoint viene aggiunto qui prima dell'implementazione della User Story che lo introduce.
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Sviluppo locale
+tags: []
+paths: {}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          description: Codice dell'errore, stabile e leggibile dal frontend.
+          example: validation_error
+        message:
+          type: string
+          description: Messaggio in italiano per l'utente.
+          example: Il campo nome utente è obbligatorio.
+  responses:
+    BadRequest:
+      description: Richiesta non valida.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Autenticazione mancante o non valida.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Il ruolo dell'utente non consente l'operazione.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Risorsa non trovata.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Conflitto con lo stato attuale della risorsa.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
