@@ -47,7 +47,7 @@ Questo capitolo presenta i mockup delle principali schermate di Treento. I mocku
 
 ---
 
-![](mockup/png/MU-Fig01_accesso.png)
+![](06_mockup/MU-Fig01_accesso.png)
 
 **MU-Fig.1:** schermata di accesso
 
@@ -62,7 +62,7 @@ Collegamenti principali: RF-01, RF-02; UC-01, UC-05; US-01, US-05; RNF-07.
 
 ---
 
-![](mockup/png/MU-Fig02_password.png)
+![](06_mockup/MU-Fig02_password.png)
 
 **MU-Fig.2:** primo accesso e recupero della password
 
@@ -77,7 +77,7 @@ Collegamenti principali: RF-01, RF-03; UC-02, UC-03; US-02, US-03; RNF-07.
 
 ---
 
-![](mockup/png/MU-Fig03_mappa.png)
+![](06_mockup/MU-Fig03_mappa.png)
 
 **MU-Fig.3:** mappa delle zone
 
@@ -97,7 +97,7 @@ Collegamenti principali: RF-07, RF-08, RF-09; UC-24, UC-25, UC-26, UC-27; US-28,
 
 ---
 
-![](mockup/png/MU-Fig04_aree_verdi.png)
+![](06_mockup/MU-Fig04_aree_verdi.png)
 
 **MU-Fig.4:** elenco delle aree verdi
 
@@ -114,7 +114,7 @@ Collegamenti principali: RF-08, RF-09; UC-28; US-32, US-34, US-36.
 
 ---
 
-![](mockup/png/MU-Fig05_scheda_zona.png)
+![](06_mockup/MU-Fig05_scheda_zona.png)
 
 **MU-Fig.5:** scheda completa di una zona
 
@@ -133,7 +133,7 @@ Collegamenti principali: RF-08, RF-09, RF-10, RF-11, RF-25; UC-29, UC-31, UC-32,
 
 ---
 
-![](mockup/png/MU-Fig06_zone_proposte.png)
+![](06_mockup/MU-Fig06_zone_proposte.png)
 
 **MU-Fig.6:** zone proposte da validare
 
@@ -155,7 +155,7 @@ Collegamenti principali: RF-04, RF-05, RF-22; UC-12, UC-13, UC-14, UC-15, UC-16,
 
 ---
 
-![](mockup/png/MU-Fig07_segnalazioni.png)
+![](06_mockup/MU-Fig07_segnalazioni.png)
 
 **MU-Fig.7:** segnalazioni dei cittadini
 
@@ -171,7 +171,7 @@ Collegamenti principali: RF-14, RF-15; UC-46, UC-47, UC-48, UC-49, UC-50, UC-51,
 
 ---
 
-![](mockup/png/MU-Fig08_nuovo_intervento.png)
+![](06_mockup/MU-Fig08_nuovo_intervento.png)
 
 **MU-Fig.8:** nuovo intervento
 
@@ -188,7 +188,7 @@ Collegamenti principali: RF-16, RF-17, RF-22, RF-25; UC-55, UC-56, UC-58, UC-83;
 
 ---
 
-![](mockup/png/MU-Fig09_ordine.png)
+![](06_mockup/MU-Fig09_ordine.png)
 
 **MU-Fig.9:** preparazione dell'ordine alla ditta
 
@@ -207,7 +207,7 @@ Collegamenti principali: RF-18, RF-25; UC-63, UC-64, UC-65, UC-66; US-75, US-76,
 
 ---
 
-![](mockup/png/MU-Fig10_intervento.png)
+![](06_mockup/MU-Fig10_intervento.png)
 
 **MU-Fig.10:** scheda di un intervento
 
@@ -223,7 +223,7 @@ Collegamenti principali: RF-12, RF-19, RF-20; UC-41, UC-43, UC-67, UC-68, UC-70,
 
 ---
 
-![](mockup/png/MU-Fig11_controllo.png)
+![](06_mockup/MU-Fig11_controllo.png)
 
 **MU-Fig.11:** registrazione di un controllo
 
@@ -240,7 +240,7 @@ Collegamenti principali: RF-19, RF-20, RF-26; UC-72, UC-73, UC-74, UC-75, UC-76,
 
 ---
 
-![](mockup/png/MU-Fig12_richieste_rup.png)
+![](06_mockup/MU-Fig12_richieste_rup.png)
 
 **MU-Fig.12:** richieste dal DEC (RUP)
 
@@ -261,7 +261,7 @@ Collegamenti principali: RF-17, RF-25; UC-59, UC-60, UC-61, UC-62; US-71, US-72,
 
 ---
 
-![](mockup/png/MU-Fig13_dashboard.png)
+![](06_mockup/MU-Fig13_dashboard.png)
 
 **MU-Fig.13:** dashboard e indicatori
 
@@ -283,7 +283,7 @@ Collegamenti principali: RF-11, RF-19, RF-20, RF-21; UC-78, UC-79, UC-80; US-83,
 
 ---
 
-![](mockup/png/MU-Fig14_calendario.png)
+![](06_mockup/MU-Fig14_calendario.png)
 
 **MU-Fig.14:** calendario della manutenzione
 
@@ -297,7 +297,7 @@ Collegamenti principali: RF-16, RF-21, RF-22, RF-25; UC-81, UC-82, UC-83, UC-84,
 
 ---
 
-![](mockup/png/MU-Fig15_notifiche.png)
+![](06_mockup/MU-Fig15_notifiche.png)
 
 **MU-Fig.15:** centro notifiche
 
@@ -316,7 +316,7 @@ Collegamenti principali: RF-23; UC-85, UC-86, UC-87; US-100, US-101, US-102.
 
 ---
 
-![](mockup/png/MU-Fig16_contratti.png)
+![](06_mockup/MU-Fig16_contratti.png)
 
 **MU-Fig.16:** ditte e contratti (RUP)
 
@@ -335,7 +335,7 @@ Collegamenti principali: RF-25; UC-93, UC-94, UC-95, UC-96; US-108, US-109, US-1
 
 ---
 
-![](mockup/png/MU-Fig17_account.png)
+![](06_mockup/MU-Fig17_account.png)
 
 **MU-Fig.17:** account del personale (Amministratore)
 
@@ -349,7 +349,7 @@ Collegamenti principali: RF-03, RF-26; UC-06, UC-07, UC-08, UC-09; US-06, US-07,
 
 ---
 
-![](mockup/png/MU-Fig18_configurazione.png)
+![](06_mockup/MU-Fig18_configurazione.png)
 
 **MU-Fig.18:** configurazione dei parametri (Amministratore)
 
@@ -369,7 +369,7 @@ Collegamenti principali: RF-09, RF-14, RF-23, RF-24; UC-88, UC-89, UC-90, UC-91;
 
 ---
 
-![](mockup/png/MU-Fig19_registro.png)
+![](06_mockup/MU-Fig19_registro.png)
 
 **MU-Fig.19:** registro delle azioni (RUP)
 
@@ -382,7 +382,7 @@ Collegamenti principali: RF-26; UC-97, UC-98; US-116, US-117, US-118, US-119; RN
 
 ---
 
-![](mockup/png/MU-Fig20_storico.png)
+![](06_mockup/MU-Fig20_storico.png)
 
 **MU-Fig.20:** storico degli interventi
 
@@ -396,7 +396,7 @@ Collegamenti principali: RF-12, RF-21; UC-40, UC-41, UC-42; US-48, US-49, US-50,
 
 ---
 
-![](mockup/png/MU-Fig21_importazione.png)
+![](06_mockup/MU-Fig21_importazione.png)
 
 **MU-Fig.21:** importazione dei dati (Amministratore)
 
