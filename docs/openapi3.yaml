@@ -8,8 +8,22 @@ info:
 servers:
   - url: http://localhost:8080/api/v1
     description: Sviluppo locale
-tags: []
-paths: {}
+tags:
+  - name: sistema
+    description: Stato del servizio.
+paths:
+  /health:
+    get:
+      tags: [sistema]
+      summary: Verifica che il servizio sia attivo
+      operationId: getHealth
+      security: []
+      responses:
+        '200':
+          description: Il servizio è attivo.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthStatus' }
 components:
   securitySchemes:
     bearerAuth:
@@ -17,6 +31,14 @@ components:
       scheme: bearer
       bearerFormat: JWT
   schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+          example: ok
     Error:
       type: object
       required: [error, message]
