@@ -1,0 +1,201 @@
+{
+ "tolleranzaConfineM": 2,
+ "statoZone": {
+  "pesi": {
+   "ultimoIntervento": 1,
+   "lavorazioniScadute": 1,
+   "controlliNegativi": 1,
+   "segnalazioniAperte": 1,
+   "meteo": 1,
+   "anomalieElementi": 1
+  },
+  "soglie": {
+   "giallo": 0.34,
+   "rosso": 0.67
+  },
+  "notaSoglie": "stesso peso per tutti i fattori; soglie da calibrare durante lo sviluppo (CLAR-12)",
+  "datiNonAggiornatiMesi": 12
+ },
+ "segnalazioni": {
+  "periodoAcquisizioneGiorni": 2,
+  "programmazionePrevaleGiorni": 7
+ },
+ "notifiche": {
+  "preavvisoScadenzeGiorni": 3,
+  "ritardoNotificaRupGiorni": 15,
+  "livelli": [
+   "bassa",
+   "media",
+   "alta"
+  ]
+ },
+ "allegati": {
+  "formati": [
+   "application/pdf"
+  ],
+  "dimensioneMassimaMB": 10
+ },
+ "tipologieZona": [
+  {
+   "nome": "parco",
+   "frequenze": [
+    {
+     "tipoLavoro": "sfalcio",
+     "giorni": 30,
+     "finestra": {
+      "dal": "04-01",
+      "al": "10-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "giardino",
+   "frequenze": [
+    {
+     "tipoLavoro": "sfalcio",
+     "giorni": 30,
+     "finestra": {
+      "dal": "04-01",
+      "al": "10-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "area verde",
+   "frequenze": [
+    {
+     "tipoLavoro": "sfalcio",
+     "giorni": 45,
+     "finestra": {
+      "dal": "04-01",
+      "al": "10-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "area gioco",
+   "frequenze": [
+    {
+     "tipoLavoro": "controllo giochi",
+     "giorni": 30,
+     "finestra": {
+      "dal": "01-01",
+      "al": "12-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "area cani",
+   "frequenze": [
+    {
+     "tipoLavoro": "sfalcio",
+     "giorni": 30,
+     "finestra": {
+      "dal": "04-01",
+      "al": "10-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "viale alberato",
+   "frequenze": [
+    {
+     "tipoLavoro": "potatura",
+     "giorni": 365,
+     "finestra": {
+      "dal": "11-15",
+      "al": "03-15"
+     }
+    }
+   ]
+  }
+ ],
+ "categorieElemento": [
+  "albero",
+  "fontana",
+  "aiuola",
+  "panchina",
+  "gioco"
+ ],
+ "tipiLavoro": [
+  "sfalcio",
+  "potatura",
+  "abbattimento",
+  "sostituzione",
+  "riparazione",
+  "trattamento",
+  "pulizia",
+  "controllo giochi",
+  "controllo stabilità",
+  "chiusura fontane",
+  "apertura fontane",
+  "apertura impianti irrigui",
+  "chiusura impianti irrigui"
+ ],
+ "modelliOrdine": [
+  {
+   "tipoLavoro": "potatura",
+   "campiObbligatori": [
+    "zona",
+    "contratto",
+    "voci",
+    "scadenza",
+    "descrizione"
+   ],
+   "documentiRichiesti": []
+  },
+  {
+   "tipoLavoro": "abbattimento",
+   "campiObbligatori": [
+    "zona",
+    "contratto",
+    "voci",
+    "scadenza",
+    "descrizione"
+   ],
+   "documentiRichiesti": [
+    "relazione di stabilità (PDF)"
+   ]
+  },
+  {
+   "tipoLavoro": "sostituzione",
+   "campiObbligatori": [
+    "zona",
+    "contratto",
+    "voci",
+    "scadenza",
+    "descrizione"
+   ],
+   "documentiRichiesti": []
+  },
+  {
+   "tipoLavoro": "riparazione",
+   "campiObbligatori": [
+    "zona",
+    "contratto",
+    "voci",
+    "scadenza",
+    "descrizione"
+   ],
+   "documentiRichiesti": []
+  },
+  {
+   "tipoLavoro": "trattamento",
+   "campiObbligatori": [
+    "zona",
+    "contratto",
+    "voci",
+    "scadenza",
+    "descrizione"
+   ],
+   "documentiRichiesti": [
+    "scheda del prodotto fitosanitario (PDF)"
+   ]
+  }
+ ]
+}

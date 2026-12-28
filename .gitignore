@@ -7,3 +7,8 @@ coverage/
 !.env.example
 .DS_Store
 Thumbs.db
+
+# estratto OSM e file intermedi per rigenerare il seed
+tools/seed/*.osm
+tools/seed/osm.pkl
+__pycache__/
