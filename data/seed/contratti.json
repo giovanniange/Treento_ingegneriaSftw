@@ -1,0 +1,1579 @@
+[
+ {
+  "codice": "C-L1",
+  "tipo": "manutenzione del verde",
+  "ditta": "D01",
+  "lotti": [
+   "L1"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec1",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-L2",
+  "tipo": "manutenzione del verde",
+  "ditta": "D02",
+  "lotti": [
+   "L2"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec1",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-L3",
+  "tipo": "manutenzione del verde",
+  "ditta": "D03",
+  "lotti": [
+   "L3"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec1",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-L4",
+  "tipo": "manutenzione del verde",
+  "ditta": "D04",
+  "lotti": [
+   "L4"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec1",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-L5",
+  "tipo": "manutenzione del verde",
+  "ditta": "D05",
+  "lotti": [
+   "L5"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec2",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-L6",
+  "tipo": "manutenzione del verde",
+  "ditta": "D06",
+  "lotti": [
+   "L6"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec2",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-L7",
+  "tipo": "manutenzione del verde",
+  "ditta": "D07",
+  "lotti": [
+   "L7"
+  ],
+  "dal": "2025-03-01",
+  "al": "2028-02-29",
+  "decRiferimento": "dec2",
+  "lavorazioniACorpo": [
+   {
+    "codice": "SFALCIO",
+    "descrizione": "Sfalcio dei prati",
+    "tipoLavoro": "sfalcio",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani"
+    ],
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "04-01",
+     "al": "10-31"
+    },
+    "margine": null
+   },
+   {
+    "codice": "SIEPI",
+    "descrizione": "Potatura di siepi e arbusti",
+    "tipoLavoro": "potatura",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde"
+    ],
+    "scadenze": [
+     "06-30",
+     "10-31"
+    ],
+    "margine": null
+   },
+   {
+    "codice": "FOGLIE",
+    "descrizione": "Raccolta delle foglie",
+    "tipoLavoro": "pulizia",
+    "tipologieZona": [
+     "parco",
+     "giardino",
+     "area verde",
+     "area gioco",
+     "area cani",
+     "viale alberato"
+    ],
+    "frequenzaGiorni": 15,
+    "finestra": {
+     "dal": "10-15",
+     "al": "12-15"
+    },
+    "margine": null
+   },
+   {
+    "codice": "FONT-CHIUS",
+    "descrizione": "Chiusura delle fontane",
+    "tipoLavoro": "chiusura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "11-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
+   },
+   {
+    "codice": "FONT-APERT",
+    "descrizione": "Riapertura delle fontane",
+    "tipoLavoro": "apertura fontane",
+    "categoriaElemento": "fontana",
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
+   },
+   {
+    "codice": "IRR-APERT",
+    "descrizione": "Apertura degli impianti irrigui",
+    "tipoLavoro": "apertura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "04-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "IRR-CHIUS",
+    "descrizione": "Chiusura degli impianti irrigui",
+    "tipoLavoro": "chiusura impianti irrigui",
+    "tipologieZona": [
+     "parco",
+     "giardino"
+    ],
+    "scadenze": [
+     "10-15"
+    ],
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
+   },
+   {
+    "codice": "GIOCHI-ISP",
+    "descrizione": "Ispezione visiva dei giochi",
+    "tipoLavoro": "controllo giochi",
+    "categoriaElemento": "gioco",
+    "frequenzaGiorni": 30,
+    "finestra": {
+     "dal": "01-01",
+     "al": "12-31"
+    },
+    "margine": null
+   }
+  ],
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-ALB",
+    "descrizione": "Potatura di un albero (altezza fino a 12 m)",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 180.0
+   },
+   {
+    "codice": "ABB-ALB",
+    "descrizione": "Abbattimento di un albero con rimozione della ceppaia",
+    "tipoLavoro": "abbattimento",
+    "unita": "cad",
+    "prezzo": 450.0
+   },
+   {
+    "codice": "NUOVO-ALB",
+    "descrizione": "Messa a dimora di un nuovo albero",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 320.0
+   },
+   {
+    "codice": "TRATT-FITO",
+    "descrizione": "Trattamento fitosanitario di un albero",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 90.0
+   },
+   {
+    "codice": "SOST-GIOCO",
+    "descrizione": "Sostituzione di un gioco",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 2500.0
+   },
+   {
+    "codice": "RIP-GIOCO",
+    "descrizione": "Riparazione di un gioco",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 300.0
+   },
+   {
+    "codice": "SOST-PANCH",
+    "descrizione": "Sostituzione di una panchina",
+    "tipoLavoro": "sostituzione",
+    "unita": "cad",
+    "prezzo": 700.0
+   },
+   {
+    "codice": "RIP-PANCH",
+    "descrizione": "Riparazione di una panchina",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 150.0
+   },
+   {
+    "codice": "RIP-FONT",
+    "descrizione": "Riparazione di una fontana",
+    "tipoLavoro": "riparazione",
+    "unita": "cad",
+    "prezzo": 400.0
+   },
+   {
+    "codice": "AIUOLA",
+    "descrizione": "Rifacimento di un'aiuola",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 35.0
+   }
+  ],
+  "varianti": [],
+  "attivo": true
+ },
+ {
+  "codice": "C-POT",
+  "tipo": "potature specializzate",
+  "ditta": "D08",
+  "lotti": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "dal": "2025-01-01",
+  "al": "2027-12-31",
+  "decRiferimento": "dec1",
+  "lavorazioniACorpo": [],
+  "varianti": [],
+  "attivo": true,
+  "lavorazioniAMisura": [
+   {
+    "codice": "POT-TREE",
+    "descrizione": "Potatura in tree climbing di un albero oltre 12 m",
+    "tipoLavoro": "potatura",
+    "unita": "cad",
+    "prezzo": 380.0
+   },
+   {
+    "codice": "VTA",
+    "descrizione": "Valutazione di stabilità (VTA) di un albero",
+    "tipoLavoro": "controllo stabilità",
+    "unita": "cad",
+    "prezzo": 120.0
+   },
+   {
+    "codice": "CONSOL",
+    "descrizione": "Consolidamento della chioma",
+    "tipoLavoro": "trattamento",
+    "unita": "cad",
+    "prezzo": 600.0
+   }
+  ]
+ },
+ {
+  "codice": "C-STR",
+  "tipo": "lavori e manutenzioni straordinarie",
+  "ditta": "D09",
+  "lotti": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7"
+  ],
+  "dal": "2026-01-01",
+  "al": "2027-12-31",
+  "decRiferimento": "dec2",
+  "lavorazioniACorpo": [],
+  "varianti": [],
+  "attivo": true,
+  "lavorazioniAMisura": [
+   {
+    "codice": "VIALETTI",
+    "descrizione": "Rifacimento della pavimentazione dei vialetti",
+    "tipoLavoro": "riparazione",
+    "unita": "m²",
+    "prezzo": 60.0
+   },
+   {
+    "codice": "RECINZ",
+    "descrizione": "Rifacimento di una recinzione",
+    "tipoLavoro": "riparazione",
+    "unita": "m",
+    "prezzo": 85.0
+   },
+   {
+    "codice": "PAV-GIOCHI",
+    "descrizione": "Posa di pavimentazione antitrauma",
+    "tipoLavoro": "sostituzione",
+    "unita": "m²",
+    "prezzo": 95.0
+   }
+  ]
+ }
+]

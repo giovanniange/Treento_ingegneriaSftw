@@ -1,0 +1,102 @@
+[
+ {
+  "codice": "D01",
+  "ragioneSociale": "Verdealpe Servizi S.r.l.",
+  "partitaIva": "00000000001",
+  "email": "ordini@ditta1.example.org",
+  "telefono": "0461 000 001",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D02",
+  "ragioneSociale": "Giardini dell'Adige Soc. Coop.",
+  "partitaIva": "00000000002",
+  "email": "ordini@ditta2.example.org",
+  "telefono": "0461 000 002",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D03",
+  "ragioneSociale": "Ortoverde Manutenzioni S.r.l.",
+  "partitaIva": "00000000003",
+  "email": "ordini@ditta3.example.org",
+  "telefono": "0461 000 003",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D04",
+  "ragioneSociale": "Prati e Viali S.n.c.",
+  "partitaIva": "00000000004",
+  "email": "ordini@ditta4.example.org",
+  "telefono": "0461 000 004",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D05",
+  "ragioneSociale": "Collina Verde S.r.l.",
+  "partitaIva": "00000000005",
+  "email": "ordini@ditta5.example.org",
+  "telefono": "0461 000 005",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D06",
+  "ragioneSociale": "Parchi Trentini Servizi Soc. Coop.",
+  "partitaIva": "00000000006",
+  "email": "ordini@ditta6.example.org",
+  "telefono": "0461 000 006",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D07",
+  "ragioneSociale": "Fioritura Manutenzioni S.r.l.",
+  "partitaIva": "00000000007",
+  "email": "ordini@ditta7.example.org",
+  "telefono": "0461 000 007",
+  "competenze": [
+   "manutenzione del verde"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D08",
+  "ragioneSociale": "Arbor Clima Potature S.r.l.",
+  "partitaIva": "00000000008",
+  "email": "ordini@ditta8.example.org",
+  "telefono": "0461 000 008",
+  "competenze": [
+   "potature specializzate",
+   "valutazioni di stabilità"
+  ],
+  "attiva": true
+ },
+ {
+  "codice": "D09",
+  "ragioneSociale": "Costruzioni Verdi Trentino S.r.l.",
+  "partitaIva": "00000000009",
+  "email": "ordini@ditta9.example.org",
+  "telefono": "0461 000 009",
+  "competenze": [
+   "lavori e manutenzioni straordinarie"
+  ],
+  "attiva": true
+ }
+]

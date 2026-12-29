@@ -1,0 +1,42 @@
+[
+ {
+  "username": "admin",
+  "nome": "Paolo",
+  "cognome": "Gentili",
+  "email": "admin@treento.example.org",
+  "ruolo": "amministratore",
+  "attivo": true,
+  "passwordDaVariabile": "SEED_PASSWORD",
+  "primoAccessoCompletato": true
+ },
+ {
+  "username": "rup",
+  "nome": "Giulia",
+  "cognome": "Conti",
+  "email": "rup@treento.example.org",
+  "ruolo": "rup",
+  "attivo": true,
+  "passwordDaVariabile": "SEED_PASSWORD",
+  "primoAccessoCompletato": true
+ },
+ {
+  "username": "dec1",
+  "nome": "Laura",
+  "cognome": "Ferrari",
+  "email": "dec1@treento.example.org",
+  "ruolo": "dec",
+  "attivo": true,
+  "passwordDaVariabile": "SEED_PASSWORD",
+  "primoAccessoCompletato": true
+ },
+ {
+  "username": "dec2",
+  "nome": "Marco",
+  "cognome": "Rinaldi",
+  "email": "dec2@treento.example.org",
+  "ruolo": "dec",
+  "attivo": true,
+  "passwordDaVariabile": "SEED_PASSWORD",
+  "primoAccessoCompletato": true
+ }
+]
