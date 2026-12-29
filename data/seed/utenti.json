@@ -14,7 +14,7 @@
   "nome": "Giulia",
   "cognome": "Conti",
   "email": "rup@treento.example.org",
-  "ruolo": "RUP",
+  "ruolo": "rup",
   "attivo": true,
   "passwordDaVariabile": "SEED_PASSWORD",
   "primoAccessoCompletato": true
@@ -24,7 +24,7 @@
   "nome": "Laura",
   "cognome": "Ferrari",
   "email": "dec1@treento.example.org",
-  "ruolo": "DEC",
+  "ruolo": "dec",
   "attivo": true,
   "passwordDaVariabile": "SEED_PASSWORD",
   "primoAccessoCompletato": true
@@ -34,7 +34,7 @@
   "nome": "Marco",
   "cognome": "Rinaldi",
   "email": "dec2@treento.example.org",
-  "ruolo": "DEC",
+  "ruolo": "dec",
   "attivo": true,
   "passwordDaVariabile": "SEED_PASSWORD",
   "primoAccessoCompletato": true

@@ -116,11 +116,79 @@
   }
  ],
  "categorieElemento": [
-  "albero",
-  "fontana",
-  "aiuola",
-  "panchina",
-  "gioco"
+  {
+   "nome": "albero",
+   "frequenze": [
+    {
+     "tipoLavoro": "potatura",
+     "giorni": 365,
+     "finestra": {
+      "dal": "11-15",
+      "al": "03-15"
+     }
+    },
+    {
+     "tipoLavoro": "controllo stabilità",
+     "giorni": 730,
+     "finestra": {
+      "dal": "01-01",
+      "al": "12-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "fontana",
+   "frequenze": [
+    {
+     "tipoLavoro": "pulizia",
+     "giorni": 30,
+     "finestra": {
+      "dal": "04-15",
+      "al": "11-15"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "aiuola",
+   "frequenze": [
+    {
+     "tipoLavoro": "pulizia",
+     "giorni": 30,
+     "finestra": {
+      "dal": "04-01",
+      "al": "10-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "panchina",
+   "frequenze": [
+    {
+     "tipoLavoro": "riparazione",
+     "giorni": 365,
+     "finestra": {
+      "dal": "03-01",
+      "al": "05-31"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "gioco",
+   "frequenze": [
+    {
+     "tipoLavoro": "controllo giochi",
+     "giorni": 30,
+     "finestra": {
+      "dal": "01-01",
+      "al": "12-31"
+     }
+    }
+   ]
+  }
  ],
  "tipiLavoro": [
   "sfalcio",
@@ -196,6 +264,17 @@
    "documentiRichiesti": [
     "scheda del prodotto fitosanitario (PDF)"
    ]
+  },
+  {
+   "tipoLavoro": "controllo stabilità",
+   "campiObbligatori": [
+    "zona",
+    "contratto",
+    "voci",
+    "scadenza",
+    "descrizione"
+   ],
+   "documentiRichiesti": []
   }
  ]
 }

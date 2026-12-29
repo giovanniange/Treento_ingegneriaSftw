@@ -1,5 +1,5 @@
-lxml
-numpy
-scipy
-shapely>=2
-pyproj
+lxml>=5
+numpy>=1.26
+scipy>=1.11
+shapely>=2.0
+pyproj>=3.6

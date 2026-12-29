@@ -26,7 +26,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -37,12 +37,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -61,7 +60,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -71,8 +70,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -82,7 +84,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -95,7 +101,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -108,7 +118,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -120,7 +134,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [
@@ -225,7 +239,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -236,12 +250,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -260,7 +273,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -270,8 +283,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -281,7 +297,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -294,7 +314,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -307,7 +331,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -319,7 +347,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [
@@ -424,7 +452,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -435,12 +463,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -459,7 +486,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -469,8 +496,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -480,7 +510,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -493,7 +527,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -506,7 +544,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -518,7 +560,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [
@@ -623,7 +665,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -634,12 +676,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -658,7 +699,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -668,8 +709,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -679,7 +723,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -692,7 +740,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -705,7 +757,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -717,7 +773,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [
@@ -822,7 +878,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -833,12 +889,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -857,7 +912,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -867,8 +922,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -878,7 +936,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -891,7 +953,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -904,7 +970,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -916,7 +986,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [
@@ -1021,7 +1091,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -1032,12 +1102,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -1056,7 +1125,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -1066,8 +1135,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -1077,7 +1149,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -1090,7 +1166,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -1103,7 +1183,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -1115,7 +1199,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [
@@ -1220,7 +1304,7 @@
      "dal": "04-01",
      "al": "10-31"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "SIEPI",
@@ -1231,12 +1315,11 @@
      "giardino",
      "area verde"
     ],
-    "frequenzaGiorni": null,
     "scadenze": [
      "06-30",
      "10-31"
     ],
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FOGLIE",
@@ -1255,7 +1338,7 @@
      "dal": "10-15",
      "al": "12-15"
     },
-    "margineGiorni": 0
+    "margine": null
    },
    {
     "codice": "FONT-CHIUS",
@@ -1265,8 +1348,11 @@
     "scadenze": [
      "11-15"
     ],
-    "margineGiorni": 15,
-    "notaMargine": "anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)"
+    "margine": {
+     "giorni": 15,
+     "direzione": "anticipo"
+    },
+    "notaMargine": "in caso di gelo precoce (CLAR-03)"
    },
    {
     "codice": "FONT-APERT",
@@ -1276,7 +1362,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 15
+    "margine": {
+     "giorni": 15,
+     "direzione": "posticipo"
+    },
+    "notaMargine": "in caso di gelo tardivo"
    },
    {
     "codice": "IRR-APERT",
@@ -1289,7 +1379,11 @@
     "scadenze": [
      "04-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "IRR-CHIUS",
@@ -1302,7 +1396,11 @@
     "scadenze": [
      "10-15"
     ],
-    "margineGiorni": 10
+    "margine": {
+     "giorni": 10,
+     "direzione": "entrambe"
+    },
+    "notaMargine": "secondo l'andamento della stagione"
    },
    {
     "codice": "GIOCHI-ISP",
@@ -1314,7 +1412,7 @@
      "dal": "01-01",
      "al": "12-31"
     },
-    "margineGiorni": 0
+    "margine": null
    }
   ],
   "lavorazioniAMisura": [

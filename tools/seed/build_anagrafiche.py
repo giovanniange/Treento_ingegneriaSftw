@@ -1,12 +1,22 @@
 """Dati di esempio per ditte, contratti, account del personale e configurazione iniziale di Treento.
 
-Tutti i nomi, le partite IVA e gli indirizzi email sono inventati. Gli indirizzi usano il dominio
+Tutti i nomi, le partite IVA e gli indirizzi email sono inventati. Le partite IVA (00000000001…) sono volutamente
+non valide, così non possono coincidere con quelle di aziende reali. Gli indirizzi usano il dominio
 riservato example.org (RFC 2606), quindi nessun ordine o sollecito di prova può arrivare a una persona reale.
 """
-import json, os
+import json
+import os
+
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'seed')
 os.makedirs(out, exist_ok=True)
-lotti = json.load(open(os.path.join(out, 'lotti.json')))
+with open(os.path.join(out, 'lotti.json'), encoding='utf-8') as f:
+    lotti = json.load(f)
+
+
+def margine(giorni, direzione):
+    """Margine entro cui il DEC può spostare una scadenza (CLAR-03): 'anticipo', 'posticipo' o 'entrambe'."""
+    return dict(giorni=giorni, direzione=direzione) if giorni else None
+
 
 ditte = []
 nomi = ['Verdealpe Servizi S.r.l.', 'Giardini dell\'Adige Soc. Coop.', 'Ortoverde Manutenzioni S.r.l.', 'Prati e Viali S.n.c.',
@@ -23,21 +33,21 @@ TUTTE = ['parco', 'giardino', 'area verde', 'area gioco', 'area cani', 'viale al
 CON_PRATO = ['parco', 'giardino', 'area verde', 'area gioco', 'area cani']
 a_corpo = [
     dict(codice='SFALCIO', descrizione='Sfalcio dei prati', tipoLavoro='sfalcio', tipologieZona=CON_PRATO,
-         frequenzaGiorni=30, finestra=dict(dal='04-01', al='10-31'), margineGiorni=0),
+         frequenzaGiorni=30, finestra=dict(dal='04-01', al='10-31'), margine=None),
     dict(codice='SIEPI', descrizione='Potatura di siepi e arbusti', tipoLavoro='potatura', tipologieZona=['parco', 'giardino', 'area verde'],
-         frequenzaGiorni=None, scadenze=['06-30', '10-31'], margineGiorni=0),
+         scadenze=['06-30', '10-31'], margine=None),
     dict(codice='FOGLIE', descrizione='Raccolta delle foglie', tipoLavoro='pulizia', tipologieZona=TUTTE,
-         frequenzaGiorni=15, finestra=dict(dal='10-15', al='12-15'), margineGiorni=0),
+         frequenzaGiorni=15, finestra=dict(dal='10-15', al='12-15'), margine=None),
     dict(codice='FONT-CHIUS', descrizione='Chiusura delle fontane', tipoLavoro='chiusura fontane', categoriaElemento='fontana',
-         scadenze=['11-15'], margineGiorni=15, notaMargine='anticipabile fino a 15 giorni in caso di gelo precoce (CLAR-03)'),
+         scadenze=['11-15'], margine=margine(15, 'anticipo'), notaMargine='in caso di gelo precoce (CLAR-03)'),
     dict(codice='FONT-APERT', descrizione='Riapertura delle fontane', tipoLavoro='apertura fontane', categoriaElemento='fontana',
-         scadenze=['04-15'], margineGiorni=15),
+         scadenze=['04-15'], margine=margine(15, 'posticipo'), notaMargine='in caso di gelo tardivo'),
     dict(codice='IRR-APERT', descrizione='Apertura degli impianti irrigui', tipoLavoro='apertura impianti irrigui', tipologieZona=['parco', 'giardino'],
-         scadenze=['04-15'], margineGiorni=10),
+         scadenze=['04-15'], margine=margine(10, 'entrambe'), notaMargine='secondo l\'andamento della stagione'),
     dict(codice='IRR-CHIUS', descrizione='Chiusura degli impianti irrigui', tipoLavoro='chiusura impianti irrigui', tipologieZona=['parco', 'giardino'],
-         scadenze=['10-15'], margineGiorni=10),
+         scadenze=['10-15'], margine=margine(10, 'entrambe'), notaMargine='secondo l\'andamento della stagione'),
     dict(codice='GIOCHI-ISP', descrizione='Ispezione visiva dei giochi', tipoLavoro='controllo giochi', categoriaElemento='gioco',
-         frequenzaGiorni=30, finestra=dict(dal='01-01', al='12-31'), margineGiorni=0),
+         frequenzaGiorni=30, finestra=dict(dal='01-01', al='12-31'), margine=None),
 ]
 a_misura = [
     dict(codice='POT-ALB', descrizione='Potatura di un albero (altezza fino a 12 m)', tipoLavoro='potatura', unita='cad', prezzo=180.0),
@@ -70,9 +80,9 @@ contratti.append(dict(codice='C-STR', tipo='lavori e manutenzioni straordinarie'
 
 utenti = [
     dict(username='admin', nome='Paolo', cognome='Gentili', email='admin@treento.example.org', ruolo='amministratore'),
-    dict(username='rup', nome='Giulia', cognome='Conti', email='rup@treento.example.org', ruolo='RUP'),
-    dict(username='dec1', nome='Laura', cognome='Ferrari', email='dec1@treento.example.org', ruolo='DEC'),
-    dict(username='dec2', nome='Marco', cognome='Rinaldi', email='dec2@treento.example.org', ruolo='DEC'),
+    dict(username='rup', nome='Giulia', cognome='Conti', email='rup@treento.example.org', ruolo='rup'),
+    dict(username='dec1', nome='Laura', cognome='Ferrari', email='dec1@treento.example.org', ruolo='dec'),
+    dict(username='dec2', nome='Marco', cognome='Rinaldi', email='dec2@treento.example.org', ruolo='dec'),
 ]
 for u in utenti:
     u.update(attivo=True, passwordDaVariabile='SEED_PASSWORD', primoAccessoCompletato=True)
@@ -93,15 +103,25 @@ configurazione = dict(
         dict(nome='area cani', frequenze=[dict(tipoLavoro='sfalcio', giorni=30, finestra=dict(dal='04-01', al='10-31'))]),
         dict(nome='viale alberato', frequenze=[dict(tipoLavoro='potatura', giorni=365, finestra=dict(dal='11-15', al='03-15'))]),
     ],
-    categorieElemento=['albero', 'fontana', 'aiuola', 'panchina', 'gioco'],
+    # frequenze per categoria di elemento, usate dove il contratto non fissa tempistiche (RF-22, RF-24).
+    # Una finestra con 'dal' successivo ad 'al' scavalca la fine dell'anno (es. 15/11 → 15/03).
+    categorieElemento=[
+        dict(nome='albero', frequenze=[dict(tipoLavoro='potatura', giorni=365, finestra=dict(dal='11-15', al='03-15')),
+                                       dict(tipoLavoro='controllo stabilità', giorni=730, finestra=dict(dal='01-01', al='12-31'))]),
+        dict(nome='fontana', frequenze=[dict(tipoLavoro='pulizia', giorni=30, finestra=dict(dal='04-15', al='11-15'))]),
+        dict(nome='aiuola', frequenze=[dict(tipoLavoro='pulizia', giorni=30, finestra=dict(dal='04-01', al='10-31'))]),
+        dict(nome='panchina', frequenze=[dict(tipoLavoro='riparazione', giorni=365, finestra=dict(dal='03-01', al='05-31'))]),
+        dict(nome='gioco', frequenze=[dict(tipoLavoro='controllo giochi', giorni=30, finestra=dict(dal='01-01', al='12-31'))]),
+    ],
     tipiLavoro=['sfalcio', 'potatura', 'abbattimento', 'sostituzione', 'riparazione', 'trattamento', 'pulizia', 'controllo giochi',
                 'controllo stabilità', 'chiusura fontane', 'apertura fontane', 'apertura impianti irrigui', 'chiusura impianti irrigui'],
     modelliOrdine=[
         dict(tipoLavoro=t, campiObbligatori=['zona', 'contratto', 'voci', 'scadenza', 'descrizione'], documentiRichiesti=d)
         for t, d in [('potatura', []), ('abbattimento', ['relazione di stabilità (PDF)']), ('sostituzione', []),
-                     ('riparazione', []), ('trattamento', ['scheda del prodotto fitosanitario (PDF)'])]
+                     ('riparazione', []), ('trattamento', ['scheda del prodotto fitosanitario (PDF)']), ('controllo stabilità', [])]
     ],
 )
 for name, data in [('ditte', ditte), ('contratti', contratti), ('utenti', utenti), ('configurazione', configurazione)]:
-    json.dump(data, open(os.path.join(out, f'{name}.json'), 'w'), ensure_ascii=False, indent=1)
+    with open(os.path.join(out, f'{name}.json'), 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
 print(len(ditte), 'ditte', len(contratti), 'contratti', len(utenti), 'utenti')
